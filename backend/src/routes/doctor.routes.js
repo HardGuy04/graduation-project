@@ -8,6 +8,8 @@ import * as doctor from '../controllers/doctor.controller.js';
 import * as schedule from '../controllers/schedule.controller.js';
 import * as patient from '../controllers/patient.controller.js';
 import * as record from '../controllers/medicalRecord.controller.js';
+import * as invoice from '../controllers/invoice.controller.js';
+import * as fee from '../controllers/serviceFee.controller.js';
 import * as income from '../controllers/Income.controller.js';
 
 export const publicDoctorRouter = Router();
@@ -36,6 +38,15 @@ router.post('/medical-records', record.create);
 router.get('/medical-records/:id', record.get);
 router.patch('/medical-records/:id', record.update);
 router.put('/medical-records/:id/prescription', record.setPrescription);
+
+// Hóa đơn: bác sĩ lập & sửa hóa đơn của lịch mình, gửi Admin duyệt
+router.get('/invoices', invoice.list);
+router.post('/invoices', invoice.createByDoctor);
+router.get('/invoices/:id', invoice.get);
+router.patch('/invoices/:id', invoice.updateByDoctor);
+
+// Bảng giá dịch vụ (chọn nhanh khoản mục khi lập hóa đơn)
+router.get('/service-fees', fee.list);
 
 router.get('/incomes', income.listMine);
 

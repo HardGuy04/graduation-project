@@ -182,7 +182,7 @@ export function parsePatientInput(b) {
   };
 }
 
-/** Chèn users + patient + wallet trên connection đang trong transaction. */
+/** Chèn users + patient trên connection đang trong transaction. */
 export async function insertPatientAccount(conn, acc, pat) {
   const passwordHash = await bcrypt.hash(acc.password, BCRYPT_ROUNDS);
   const [u] = await conn.query(
@@ -194,7 +194,6 @@ export async function insertPatientAccount(conn, acc, pat) {
     'INSERT INTO patient (user_id, date_of_birth, gender, address) VALUES (?, ?, ?, ?)',
     [u.insertId, pat.dateOfBirth, pat.gender, pat.address],
   );
-  await conn.query('INSERT INTO wallet (patient_id) VALUES (?)', [p.insertId]);
   return { userId: u.insertId, patientId: p.insertId };
 }
 

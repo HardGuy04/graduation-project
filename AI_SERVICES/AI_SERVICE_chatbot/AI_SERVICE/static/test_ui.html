@@ -172,6 +172,21 @@
   }
   .input-bar button:hover { background: var(--primary-dark); }
   .input-bar button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  @media (max-width: 600px) {
+    body { align-items: stretch; }
+    .app {
+      height: 100dvh;
+      max-height: none;
+      border-radius: 0;
+    }
+    .messages { padding: 14px; }
+    .msg { max-width: 90%; }
+    .toolbar { gap: 6px; padding: 9px 10px; }
+    .toolbar select { max-width: 100%; }
+    .input-bar { padding: 10px; }
+    .input-bar button { padding: 0 16px; }
+  }
 </style>
 </head>
 <body>
@@ -215,95 +230,229 @@
   </div>
 
 <script>
-  const messagesEl = document.getElementById('messages');
-  const form = document.getElementById('chatForm');
-  const input = document.getElementById('messageInput');
-  const sendBtn = document.getElementById('sendBtn');
-  const endpointSelect = document.getElementById('endpointSelect');
-  const roleSelect = document.getElementById('roleSelect');
+  const API_BASE = "http://localhost:8000";
 
-  function addUserMessage(text) {
-    const div = document.createElement('div');
-    div.className = 'msg user';
-    div.innerHTML = `<div class="bubble"></div>`;
-    div.querySelector('.bubble').textContent = text;
-    messagesEl.appendChild(div);
-    scrollDown();
-  }
-
-  function addBotMessage(text, meta) {
-    const div = document.createElement('div');
-    div.className = 'msg bot';
-    const bubble = document.createElement('div');
-    bubble.className = 'bubble';
-    bubble.textContent = text;
-    div.appendChild(bubble);
-    if (meta) {
-      const metaEl = document.createElement('div');
-      metaEl.className = 'meta';
-      metaEl.innerHTML = meta;
-      div.appendChild(metaEl);
-    }
-    messagesEl.appendChild(div);
-    scrollDown();
-  }
-
-  function addTyping() {
-    const div = document.createElement('div');
-    div.className = 'msg bot';
-    div.id = 'typingIndicator';
-    div.innerHTML = `<div class="bubble typing"><span></span><span></span><span></span></div>`;
-    messagesEl.appendChild(div);
-    scrollDown();
-  }
-
-  function removeTyping() {
-    const el = document.getElementById('typingIndicator');
-    if (el) el.remove();
-  }
+  const messagesEl = document.getElementById("messages");
+  const form = document.getElementById("chatForm");
+  const input = document.getElementById("messageInput");
+  const sendBtn = document.getElementById("sendBtn");
+  const endpointSelect = document.getElementById("endpointSelect");
+  const roleSelect = document.getElementById("roleSelect");
 
   function scrollDown() {
     messagesEl.scrollTop = messagesEl.scrollHeight;
   }
 
+  function addUserMessage(text) {
+    const div = document.createElement("div");
+    div.className = "msg user";
+
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
+    bubble.textContent = text;
+
+    div.appendChild(bubble);
+    messagesEl.appendChild(div);
+    scrollDown();
+  }
+
+  function addBotMessage(text, meta = "") {
+    const div = document.createElement("div");
+    div.className = "msg bot";
+
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
+    bubble.textContent = text || "AI_SERVICE không trả về nội dung phản hồi.";
+    div.appendChild(bubble);
+
+    if (meta) {
+      const metaEl = document.createElement("div");
+      metaEl.className = "meta";
+      // Metadata is generated locally from known values, not from user input.
+      metaEl.innerHTML = meta;
+      div.appendChild(metaEl);
+    }
+
+    messagesEl.appendChild(div);
+    scrollDown();
+  }
+
+  function addTyping() {
+    removeTyping();
+
+    const div = document.createElement("div");
+    div.className = "msg bot";
+    div.id = "typingIndicator";
+    div.innerHTML =
+      '<div class="bubble typing"><span></span><span></span><span></span></div>';
+
+    messagesEl.appendChild(div);
+    scrollDown();
+  }
+
+  function removeTyping() {
+    const el = document.getElementById("typingIndicator");
+    if (el) el.remove();
+  }
+
+  function formatTime(value) {
+    if (!value) return new Date().toLocaleTimeString("vi-VN");
+    const date = new Date(value);
+    return Number.isNaN(date.getTime())
+      ? new Date().toLocaleTimeString("vi-VN")
+      : date.toLocaleTimeString("vi-VN");
+  }
+
+  async function readResponse(res) {
+    const contentType = res.headers.get("content-type") || "";
+
+    if (contentType.includes("application/json")) {
+      return await res.json();
+    }
+
+    const text = await res.text();
+    return { detail: text || `HTTP ${res.status}` };
+  }
+
+  function getErrorMessage(data, status) {
+    if (data && typeof data.detail === "string") return data.detail;
+    if (data && Array.isArray(data.detail)) {
+      return data.detail
+        .map((item) => item.msg || JSON.stringify(item))
+        .join("; ");
+    }
+    if (data && typeof data.message === "string") return data.message;
+    if (data && typeof data.error === "string") return data.error;
+    return `Yêu cầu thất bại (HTTP ${status}).`;
+  }
+
+  function extractReply(data, endpoint) {
+    if (endpoint === "/api/chatbot/ask") {
+      const reply = data?.data?.reply;
+      if (typeof reply !== "string" || !reply.trim()) {
+        throw new Error(
+          "Response từ /api/chatbot/ask không có data.reply hợp lệ. Hãy kiểm tra cấu trúc JSON của API."
+        );
+      }
+
+      const createdAt = data?.data?.createdAt;
+      const meta = `Nguồn dữ liệu: Back-end (mô phỏng) · ${formatTime(createdAt)}`;
+      return { reply, meta };
+    }
+
+    const reply = data?.reply;
+    if (typeof reply !== "string" || !reply.trim()) {
+      throw new Error(
+        "Response từ /internal/chatbot không có trường reply hợp lệ. Hãy kiểm tra cấu trúc JSON của API."
+      );
+    }
+
+    const allowedSources = ["rule_based", "ml_model", "fallback"];
+    const source = allowedSources.includes(data?.source)
+      ? data.source
+      : "ml_model";
+
+    const sourceLabels = {
+      rule_based: "RULE-BASED (DB)",
+      ml_model: "ML MODEL",
+      fallback: "FALLBACK"
+    };
+
+    const confidence =
+      typeof data?.confidence === "number"
+        ? ` · Độ tin cậy: ${(data.confidence * 100).toFixed(1)}%`
+        : "";
+
+    const intent = data?.intent
+      ? ` · Intent: ${escapeHtml(String(data.intent))}`
+      : "";
+
+    const meta =
+      `<span class="badge ${source}">${sourceLabels[source]}</span>` +
+      `${intent}${confidence}`;
+
+    return { reply, meta };
+  }
+
+  function escapeHtml(value) {
+    return value.replace(/[&<>"']/g, (char) => {
+      const entities = {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      };
+      return entities[char];
+    });
+  }
+
   async function sendMessage(text) {
-    if (!text.trim()) return;
-    addUserMessage(text);
-    input.value = '';
+    const message = String(text || "").trim();
+    if (!message || sendBtn.disabled) return;
+
+    addUserMessage(message);
+    input.value = "";
     sendBtn.disabled = true;
+    input.disabled = true;
+    endpointSelect.disabled = true;
+    roleSelect.disabled = true;
     addTyping();
 
     const endpoint = endpointSelect.value;
     const role = roleSelect.value;
+    const url = `${API_BASE}${endpoint}`;
 
     try {
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: text, role: role, userId: 1 }),
+      const res = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          message,
+          role,
+          userId: 1
+        })
       });
-      const data = await res.json();
+
+      const data = await readResponse(res);
       removeTyping();
 
-      let reply, meta;
-      if (endpoint === '/api/chatbot/ask') {
-        reply = data.data.reply;
-        meta = `Nguồn dữ liệu: Back-end (mô phỏng) · ${new Date(data.data.createdAt).toLocaleTimeString('vi-VN')}`;
-      } else {
-        reply = data.reply;
-        const badgeClass = data.source || 'ml_model';
-        const badgeText = {rule_based: 'RULE-BASED (DB)', ml_model: 'ML MODEL', fallback: 'FALLBACK'}[badgeClass] || badgeClass;
-        const conf = data.confidence != null ? ` · Độ tin cậy: ${(data.confidence*100).toFixed(1)}%` : '';
-        const intentTxt = data.intent ? ` · Intent: ${data.intent}` : '';
-        meta = `<span class="badge ${badgeClass}">${badgeText}</span>${intentTxt}${conf}`;
+      if (!res.ok) {
+        throw new Error(getErrorMessage(data, res.status));
       }
-      addBotMessage(reply, meta);
+
+      if (data?.success === false) {
+        throw new Error(
+          data?.message || data?.error || "AI_SERVICE xử lý yêu cầu không thành công."
+        );
+      }
+
+      const result = extractReply(data, endpoint);
+      addBotMessage(result.reply, result.meta);
     } catch (err) {
       removeTyping();
-      addBotMessage('Lỗi kết nối tới AI_SERVICE. Hãy chắc chắn server đang chạy (uvicorn main:app --reload --port 8000).');
-      console.error(err);
+
+      let messageText = err?.message || "Không xác định được nguyên nhân.";
+
+      if (
+        err instanceof TypeError &&
+        /fetch|network/i.test(messageText)
+      ) {
+        messageText =
+          `Không thể kết nối tới ${url}. ` +
+          "Hãy kiểm tra Uvicorn đang chạy ở port 8000, URL endpoint và cấu hình CORS.";
+      }
+
+      addBotMessage(`Lỗi: ${messageText}`);
+      console.error("AI_SERVICE request error:", err);
     } finally {
       sendBtn.disabled = false;
+      input.disabled = false;
+      endpointSelect.disabled = false;
+      roleSelect.disabled = false;
       input.focus();
     }
   }
@@ -312,9 +461,17 @@
     sendMessage(text);
   }
 
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
     sendMessage(input.value);
+  });
+
+  // Cho phép Enter gửi câu hỏi; Shift+Enter không áp dụng vì input là một dòng.
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      form.requestSubmit();
+    }
   });
 </script>
 </body>

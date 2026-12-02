@@ -226,14 +226,14 @@ CREATE TABLE `prescription_detail` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- ---------------------------------------------------------------------
--- 7. Hóa đơn & ví (tiền là DECIMAL; mọi biến động số dư ghi vào wallet_transaction)
+-- 7. Hóa đơn (tiền là DECIMAL; thanh toán qua VNPay hoặc tại quầy)
 -- ---------------------------------------------------------------------
 CREATE TABLE `invoice` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `appointment_id` bigint unsigned NOT NULL,
   `total_amount` decimal(12,2) NOT NULL DEFAULT '0.00',
   `payment_status` enum('UNPAID','PAID','REFUNDED') NOT NULL DEFAULT 'UNPAID',
-  `payment_method` enum('CASH','CARD','TRANSFER','WALLET') DEFAULT NULL,
+  `payment_method` enum('CASH','CARD','TRANSFER','VNPAY') DEFAULT NULL,
   `paid_at` datetime DEFAULT NULL,
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
@@ -250,32 +250,6 @@ CREATE TABLE `invoice_detail` (
   PRIMARY KEY (`id`),
   KEY `idx_idetail_invoice` (`invoice_id`),
   CONSTRAINT `fk_idetail_invoice` FOREIGN KEY (`invoice_id`) REFERENCES `invoice` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
-CREATE TABLE `wallet` (
-  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `patient_id` bigint unsigned NOT NULL,
-  `balance` decimal(12,2) NOT NULL DEFAULT '0.00',
-  `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  PRIMARY KEY (`id`),
-  UNIQUE KEY `uq_wallet_patient` (`patient_id`),
-  CONSTRAINT `fk_wallet_patient` FOREIGN KEY (`patient_id`) REFERENCES `patient` (`id`),
-  CONSTRAINT `ck_wallet_balance` CHECK ((`balance` >= 0))
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
-CREATE TABLE `wallet_transaction` (
-  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `wallet_id` bigint unsigned NOT NULL,
-  `invoice_id` bigint unsigned DEFAULT NULL,
-  `type` enum('TOPUP','PAYMENT','REFUND') NOT NULL,
-  `amount` decimal(12,2) NOT NULL,
-  `balance_after` decimal(12,2) NOT NULL,
-  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (`id`),
-  KEY `idx_wtx_wallet` (`wallet_id`,`created_at`),
-  KEY `fk_wtx_invoice` (`invoice_id`),
-  CONSTRAINT `fk_wtx_invoice` FOREIGN KEY (`invoice_id`) REFERENCES `invoice` (`id`),
-  CONSTRAINT `fk_wtx_wallet` FOREIGN KEY (`wallet_id`) REFERENCES `wallet` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- ---------------------------------------------------------------------
@@ -364,9 +338,6 @@ INSERT INTO `patient` (`id`, `user_id`, `date_of_birth`, `gender`, `address`) VA
   (9, 209, '1999-01-05', 'MALE', 'Tây Hồ, Hà Nội'),
   (10, 210, '1996-06-14', 'FEMALE', 'Cầu Giấy, Hà Nội');
 
-INSERT INTO `wallet` (`patient_id`, `balance`) VALUES
-  (1, 5000000.00), (2, 12000000.00), (3, 800000.00), (4, 3200000.00), (5, 20000000.00),
-  (6, 250000.00), (7, 1500000.00), (8, 6000000.00), (9, 4500000.00), (10, 7000000.00);
 
 INSERT INTO `doctor_schedule` (`id`, `doctor_id`, `day_of_week`, `start_time`, `end_time`, `slot_duration`, `max_patient`, `status`) VALUES
   (1, 1, 1, '08:00:00', '12:00:00', 30, 8, 'ACTIVE'),
@@ -442,7 +413,7 @@ INSERT INTO `invoice` (`id`, `appointment_id`, `total_amount`, `payment_status`,
   (901, 1001, 285000.00, 'PAID', 'CASH', DATE_SUB(TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -6 DAY), '10:00:00'), INTERVAL 7 HOUR), DATE_SUB(TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -6 DAY), '09:30:00'), INTERVAL 7 HOUR)),
   (902, 1002, 570000.00, 'PAID', 'CARD', DATE_SUB(TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -5 DAY), '16:00:00'), INTERVAL 7 HOUR), DATE_SUB(TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -5 DAY), '15:30:00'), INTERVAL 7 HOUR)),
   (903, 1003, 315000.00, 'PAID', 'TRANSFER', DATE_SUB(TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -4 DAY), '11:00:00'), INTERVAL 7 HOUR), DATE_SUB(TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -5 DAY), '14:30:00'), INTERVAL 7 HOUR)),
-  (904, 1004, 360000.00, 'PAID', 'WALLET', DATE_SUB(TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -4 DAY), '11:00:00'), INTERVAL 7 HOUR), DATE_SUB(TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -4 DAY), '10:30:00'), INTERVAL 7 HOUR)),
+  (904, 1004, 360000.00, 'PAID', 'CASH', DATE_SUB(TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -4 DAY), '11:00:00'), INTERVAL 7 HOUR), DATE_SUB(TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -4 DAY), '10:30:00'), INTERVAL 7 HOUR)),
   (905, 1005, 245000.00, 'UNPAID', NULL, NULL, DATE_SUB(TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -4 DAY), '16:00:00'), INTERVAL 7 HOUR)),
   (906, 1006, 350000.00, 'PAID', 'CASH', DATE_SUB(TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -3 DAY), '10:00:00'), INTERVAL 7 HOUR), DATE_SUB(TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -3 DAY), '09:45:00'), INTERVAL 7 HOUR)),
   (907, 1007, 430000.00, 'UNPAID', NULL, NULL, DATE_SUB(TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -3 DAY), '15:00:00'), INTERVAL 7 HOUR)),

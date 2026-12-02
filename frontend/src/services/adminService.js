@@ -209,8 +209,12 @@ export const adminService = {
   },
 
   async getInvoices(filters = {}) {
-    const status = filters.status ? String(filters.status).toUpperCase() : undefined;
-    const res = unwrap(await http.get("/admin/invoices", { params: { paymentStatus: status, limit: 100 } }));
+    // filters.status = trạng thái duyệt (PENDING/APPROVED/REJECTED); filters.paymentStatus = đã/chưa thanh toán
+    const approval = filters.status ? String(filters.status).toUpperCase() : undefined;
+    const payment = filters.paymentStatus ? String(filters.paymentStatus).toUpperCase() : undefined;
+    const res = unwrap(await http.get("/admin/invoices", {
+      params: { status: approval, paymentStatus: payment, limit: 100 },
+    }));
     return { success: true, data: res.data.map(toUiInvoice) };
   },
   async getInvoiceDetail(id) {
@@ -224,9 +228,49 @@ export const adminService = {
     }));
     return { success: true, data: toUiInvoice(res.data) };
   },
+  /**
+   * Sửa hóa đơn (quyền admin).
+   * - Hóa đơn PENDING/REJECTED: sau khi sửa sẽ quay lại trạng thái chờ duyệt.
+   * - Hóa đơn APPROVED chưa thanh toán: giữ nguyên trạng thái đã duyệt, chỉ cập nhật khoản mục/tổng tiền.
+   * - Hóa đơn đã thanh toán: bị từ chối (409).
+   */
+  async updateInvoice(id, payload) {
+    const res = unwrap(await http.patch(`/admin/invoices/${id}`, {
+      items: payload.items,
+    }));
+    return { success: true, data: toUiInvoice(res.data) };
+  },
+  /** Duyệt hóa đơn → bệnh nhân thấy và có thể thanh toán. */
+  async approveInvoice(id) {
+    const res = unwrap(await http.patch(`/admin/invoices/${id}/approve`));
+    return { success: true, data: toUiInvoice(res.data) };
+  },
+  /** Từ chối hóa đơn → bác sĩ sửa rồi gửi lại. */
+  async rejectInvoice(id, reason) {
+    const res = unwrap(await http.patch(`/admin/invoices/${id}/reject`, { reason }));
+    return { success: true, data: toUiInvoice(res.data) };
+  },
   async confirmPayment(id) {
     const res = unwrap(await http.patch(`/admin/invoices/${id}/pay`, { method: "CASH" }));
     return { success: true, data: toUiInvoice(res.data) };
+  },
+
+  // ── Bảng giá dịch vụ ───────────────────────────────────────────────────────
+  async getServiceFees() {
+    const res = unwrap(await http.get("/admin/service-fees"));
+    return { success: true, data: res.data };
+  },
+  async createServiceFee(payload) {
+    const res = unwrap(await http.post("/admin/service-fees", payload));
+    return { success: true, data: res.data };
+  },
+  async updateServiceFee(id, payload) {
+    const res = unwrap(await http.patch(`/admin/service-fees/${id}`, payload));
+    return { success: true, data: res.data };
+  },
+  async deleteServiceFee(id) {
+    await http.delete(`/admin/service-fees/${id}`);
+    return { success: true, data: null };
   },
 
   async getStatsOverview() {
@@ -241,6 +285,7 @@ export const adminService = {
         revenue: Number(d.revenueThisMonth || 0),
         pendingCount: d.pendingUpcoming ?? 0,
         unpaidCount: d.unpaidInvoices ?? 0,
+        pendingApprovalCount: d.pendingApproval ?? 0,
       },
     };
   },

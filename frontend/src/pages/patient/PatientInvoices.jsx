@@ -1,25 +1,22 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { toast } from "react-toastify";
 import {
-  HiOutlineCreditCard, HiOutlineCheckCircle, HiOutlineShieldCheck, HiOutlinePlus, HiOutlineReceiptTax,
-  HiOutlineXCircle, HiOutlineCash, HiOutlineExternalLink,
+  HiOutlineCreditCard, HiOutlineCheckCircle, HiOutlineShieldCheck,
+  HiOutlineReceiptTax, HiOutlineXCircle, HiOutlineExternalLink,
 } from "react-icons/hi";
 import { Button } from "@/components/kit/button";
-import { cn } from "@/lib/utils";
 import { Card, Tile } from "../../components/app/Surface";
 import { InvoiceBadge } from "../../components/app/Badge";
-import { FormRow, Input } from "../../components/app/Field";
+import { FormRow } from "../../components/app/Field";
 import { ComboboxField } from "../../components/app/ComboboxField";
 import { AppDialog } from "../../components/app/Dialog";
-import { Empty, ErrorNote, ErrorState, Loading } from "../../components/app/Feedback";
+import { Empty, ErrorState, Loading } from "../../components/app/Feedback";
 import { PageHeader } from "../../components/app/PageHeader";
 import { useAuth } from "../../context/AuthContext";
 import { patientService } from "../../services/patientService";
 import { formatCurrency, formatDate } from "../../utils/formatters";
 import { PAYMENT_METHOD_LABEL, VNPAY_BANK_OPTIONS, VNPAY_RESPONSE_MESSAGE } from "../../utils/constants";
 
-const QUICK_AMOUNTS = [500000, 1000000, 2000000, 5000000];
 const RETURN_KEYS = ["vnpay", "purpose", "code", "invoice", "wallet", "reason"];
 const RETURN_ERRORS = {
   INVALID_SIGNATURE: "Chữ ký giao dịch không hợp lệ, giao dịch không được ghi nhận.",
@@ -46,18 +43,15 @@ export default function PatientInvoices() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [list, setList] = useState([]);
-  const [balance, setBalance] = useState(null);
   const [payment, setPayment] = useState({ vnpayEnabled: false, minAmount: 10000 });
   const [payTarget, setPayTarget] = useState(null);
-  const [topUpOpen, setTopUpOpen] = useState(false);
   const [params, setParams] = useSearchParams();
   const [result, setResult] = useState(() => readVnpayReturn(params));
 
   async function load() {
     try {
-      const [i, w] = await Promise.all([patientService.getInvoices(user.id), patientService.getWalletBalance(user.id)]);
+      const i = await patientService.getInvoices(user.id);
       setList(i.data);
-      setBalance(w.data.balance);
       setError("");
     } catch (err) {
       setError(err.message || "Không tải được hóa đơn của bạn.");
@@ -89,7 +83,11 @@ export default function PatientInvoices() {
 
   return (
     <div className="space-y-8">
-      <PageHeader eyebrow="Thanh toán" title="Hóa đơn" description="Thanh toán hóa đơn khám bằng số dư ví MediPay hoặc trực tiếp qua cổng VNPay." />
+      <PageHeader
+        eyebrow="Thanh toán"
+        title="Hóa đơn"
+        description="Thanh toán hóa đơn khám bệnh qua cổng VNPay (quét mã QR, thẻ ATM nội địa) hoặc đến quầy tiếp đón để thanh toán tiền mặt."
+      />
 
       <section className="flex flex-col gap-6 rounded-card bg-banner p-6 text-foreground sm:flex-row sm:items-center sm:justify-between sm:p-8">
         <div className="flex items-center gap-4">
@@ -97,22 +95,26 @@ export default function PatientInvoices() {
             <HiOutlineShieldCheck aria-hidden className="h-6 w-6" />
           </span>
           <div>
-            <p className="text-sm text-muted-foreground">Số dư khả dụng · MediPay Wallet</p>
-            <p className="text-display-md tabular-nums">{formatCurrency(balance)}</p>
+            <p className="text-sm text-muted-foreground">Hình thức thanh toán</p>
+            <p className="text-display-md">VNPay QR · hoặc tiền mặt tại quầy</p>
+            <p className="mt-1 text-xs text-muted-foreground">
+              Giao dịch VNPay hết hạn sau 15 phút. Thanh toán tiền mặt vui lòng ra quầy tiếp đón.
+            </p>
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-3">
           {unpaid.length > 0 && (
             <span className="text-sm text-muted-foreground">{unpaid.length} hóa đơn chờ thanh toán</span>
           )}
-          <Button onClick={() => setTopUpOpen(true)}>
-            <HiOutlinePlus /> Nạp tiền
-          </Button>
         </div>
       </section>
 
       {list.length === 0 ? (
-        <Empty icon={HiOutlineReceiptTax} title="Bạn chưa có hóa đơn nào" />
+        <Empty
+          icon={HiOutlineReceiptTax}
+          title="Bạn chưa có hóa đơn nào"
+          description="Hóa đơn sẽ xuất hiện ở đây sau khi bác sĩ kết đơn và quầy tiếp đón duyệt xong."
+        />
       ) : (
         <ul className="grid gap-3">
           {list.map((inv) => (
@@ -145,20 +147,8 @@ export default function PatientInvoices() {
 
       <PayDialog
         invoice={payTarget}
-        balance={balance}
-        patientId={user.id}
         payment={payment}
         onClose={() => setPayTarget(null)}
-        onRequestTopUp={() => { setPayTarget(null); setTopUpOpen(true); }}
-        onSuccess={(newBalance) => { setBalance(newBalance); setPayTarget(null); load(); }}
-      />
-
-      <TopUpDialog
-        open={topUpOpen}
-        patientId={user.id}
-        payment={payment}
-        onClose={() => setTopUpOpen(false)}
-        onSuccess={(newBalance) => { setBalance(newBalance); setTopUpOpen(false); }}
       />
 
       <VnpayResultDialog result={result} onClose={() => setResult(null)} />
@@ -190,28 +180,6 @@ function FailureState({ title, children }) {
   );
 }
 
-function MethodOption({ selected, disabled, icon: Icon, title, description, onSelect }) {
-  return (
-    <Button
-      variant="outline"
-      aria-pressed={selected}
-      disabled={disabled}
-      onClick={onSelect}
-      className={cn(
-        "h-auto w-full items-stretch justify-start whitespace-normal rounded-tile p-4 text-left font-normal shadow-none",
-        "[&>span]:flex [&>span]:w-full [&>span]:items-start [&>span]:gap-3",
-        selected ? "border-accent bg-accent-soft ring-1 ring-accent hover:bg-accent-soft" : "hover:bg-card"
-      )}
-    >
-      <Icon aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
-      <span className="flex flex-col gap-0.5">
-        <span className="font-semibold text-foreground">{title}</span>
-        <span className="text-xs text-muted-foreground">{description}</span>
-      </span>
-    </Button>
-  );
-}
-
 function VnpayNote() {
   return (
     <p className="flex items-start gap-2 text-xs text-muted-foreground">
@@ -221,50 +189,18 @@ function VnpayNote() {
   );
 }
 
-function PayDialog({ invoice, balance, patientId, payment, onClose, onRequestTopUp, onSuccess }) {
-  const [method, setMethod] = useState("wallet");
+function PayDialog({ invoice, payment, onClose }) {
   const [bankCode, setBankCode] = useState("");
-  const [amount, setAmount] = useState("");
-  const [step, setStep] = useState("form");
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
-  const insufficient = invoice && balance < invoice.amount;
   const vnpayAllowed = payment.vnpayEnabled && invoice && invoice.amount >= payment.minAmount;
 
   useEffect(() => {
     if (!invoice) return;
-    setAmount(String(invoice.amount));
     setError("");
-    setStep("form");
     setBankCode("");
-    setMethod(balance < invoice.amount && vnpayAllowed ? "vnpay" : "wallet");
   }, [invoice]); // eslint-disable-line
-
-  async function handleWallet() {
-    setError("");
-    if (!invoice) return;
-    const numAmount = Number(amount);
-    if (!numAmount || numAmount <= 0) { setError("Vui lòng nhập số tiền hợp lệ"); return; }
-    if (numAmount !== invoice.amount) {
-      setError(`Số tiền phải khớp chính xác với hóa đơn: ${formatCurrency(invoice.amount)}`);
-      return;
-    }
-    if (balance < numAmount) {
-      setError("Số dư tài khoản không đủ để thực hiện giao dịch này");
-      return;
-    }
-    setSubmitting(true);
-    try {
-      const res = await patientService.payInvoice(invoice.id, numAmount, patientId);
-      setStep("success");
-      setTimeout(() => onSuccess(res.data.newBalance), 900);
-    } catch (err) {
-      setError(err.message || "Giao dịch thất bại, vui lòng thử lại");
-    } finally {
-      setSubmitting(false);
-    }
-  }
 
   async function handleVnpay() {
     setError("");
@@ -278,8 +214,6 @@ function PayDialog({ invoice, balance, patientId, payment, onClose, onRequestTop
     }
   }
 
-  const isWallet = method === "wallet";
-
   return (
     <AppDialog
       open={!!invoice}
@@ -287,79 +221,38 @@ function PayDialog({ invoice, balance, patientId, payment, onClose, onRequestTop
       title="Thanh toán hóa đơn"
       description={invoice ? `Hóa đơn #${invoice.id} · ${formatCurrency(invoice.amount)}` : undefined}
       size="sm"
-      footer={invoice && step !== "success" && (
-        <Button
-          className="w-full"
-          onClick={isWallet ? handleWallet : handleVnpay}
-          loading={submitting}
-          disabled={isWallet ? insufficient : !vnpayAllowed}
-        >
-          {isWallet ? "Xác nhận thanh toán" : "Thanh toán qua VNPay"}
+      footer={invoice && (
+        <Button className="w-full" onClick={handleVnpay} loading={submitting} disabled={!vnpayAllowed}>
+          Thanh toán qua VNPay
         </Button>
       )}
     >
       {invoice && (
-        step === "success" ? (
-          <SuccessState title="Thanh toán thành công!">
-            Đã thanh toán {formatCurrency(invoice.amount)} cho hóa đơn #{invoice.id}
-          </SuccessState>
-        ) : (
-          <div className="space-y-4">
-            <div className="grid gap-2" role="group" aria-label="Phương thức thanh toán">
-              <MethodOption
-                selected={isWallet}
-                icon={HiOutlineCash}
-                title="Ví MediPay"
-                description={`Số dư ${formatCurrency(balance)}`}
-                onSelect={() => { setMethod("wallet"); setError(""); }}
-              />
-              <MethodOption
-                selected={!isWallet}
-                disabled={!vnpayAllowed}
-                icon={HiOutlineCreditCard}
-                title="VNPay"
-                description={
-                  !payment.vnpayEnabled
-                    ? "Chưa cấu hình khóa VNPay sandbox trên máy chủ"
-                    : invoice.amount < payment.minAmount
-                      ? `VNPay chỉ nhận từ ${formatCurrency(payment.minAmount)}`
-                      : "QR, thẻ ATM nội địa hoặc thẻ quốc tế"
-                }
-                onSelect={() => { setMethod("vnpay"); setError(""); }}
-              />
-            </div>
+        <div className="space-y-4">
+          <Tile className="space-y-2.5">
+            <Row label="Số tiền hóa đơn" value={formatCurrency(invoice.amount)} />
+            <Row label="Nội dung" value={`Thanh toán HĐ #${invoice.id}`} muted />
+            <Row label="Cổng thanh toán" value="VNPay" muted />
+          </Tile>
 
-            {isWallet ? (
-              <>
-                <Tile className="space-y-2.5">
-                  <Row label="Số dư khả dụng" value={formatCurrency(balance)} />
-                  <Row label="Nội dung" value={`Thanh toán HĐ #${invoice.id}`} muted />
-                  <Row label="Số tiền hóa đơn" value={formatCurrency(invoice.amount)} />
-                </Tile>
+          <FormRow label="Hình thức tại VNPay" error={error}>
+            <ComboboxField options={VNPAY_BANK_OPTIONS} value={bankCode} onChange={setBankCode} placeholder="Chọn hình thức" />
+          </FormRow>
 
-                {insufficient && (
-                  <ErrorNote>
-                    Số dư ví hiện không đủ để thanh toán hóa đơn này.
-                    <Button variant="link" size="sm" onClick={onRequestTopUp} className="ml-1 h-auto min-h-0 text-destructive">
-                      Nạp tiền vào ví ngay →
-                    </Button>
-                  </ErrorNote>
-                )}
+          {!payment.vnpayEnabled && (
+            <p className="rounded-tile bg-destructive-soft px-3 py-2 text-xs text-destructive">
+              Cổng VNPay chưa được cấu hình trên máy chủ. Vui lòng đến quầy tiếp đón để thanh toán tiền mặt.
+            </p>
+          )}
 
-                <FormRow label="Số tiền thanh toán" error={error}>
-                  <Input type="number" inputMode="numeric" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="Nhập số tiền…" />
-                </FormRow>
-              </>
-            ) : (
-              <>
-                <FormRow label="Hình thức tại VNPay" error={error}>
-                  <ComboboxField options={VNPAY_BANK_OPTIONS} value={bankCode} onChange={setBankCode} placeholder="Chọn hình thức" />
-                </FormRow>
-                <VnpayNote />
-              </>
-            )}
-          </div>
-        )
+          {payment.vnpayEnabled && invoice.amount < payment.minAmount && (
+            <p className="rounded-tile bg-destructive-soft px-3 py-2 text-xs text-destructive">
+              VNPay chỉ nhận giao dịch từ {formatCurrency(payment.minAmount)}. Vui lòng đến quầy tiếp đón để thanh toán tiền mặt.
+            </p>
+          )}
+
+          {payment.vnpayEnabled && invoice.amount >= payment.minAmount && <VnpayNote />}
+        </div>
       )}
     </AppDialog>
   );
@@ -374,111 +267,17 @@ function Row({ label, value, muted }) {
   );
 }
 
-function TopUpDialog({ open, patientId, payment, onClose, onSuccess }) {
-  const [amount, setAmount] = useState("");
-  const [bankCode, setBankCode] = useState("");
-  const [step, setStep] = useState("form");
-  const [error, setError] = useState("");
-  const [submitting, setSubmitting] = useState(false);
-  const viaVnpay = payment.vnpayEnabled;
-
-  useEffect(() => {
-    if (open) { setAmount(""); setBankCode(""); setError(""); setStep("form"); }
-  }, [open]);
-
-  async function handleConfirm() {
-    setError("");
-    const numAmount = Number(amount);
-    if (!numAmount || numAmount <= 0) { setError("Vui lòng nhập số tiền hợp lệ"); return; }
-    if (viaVnpay && numAmount < payment.minAmount) {
-      setError(`VNPay chỉ nhận giao dịch từ ${formatCurrency(payment.minAmount)}`);
-      return;
-    }
-    setSubmitting(true);
-    try {
-      const res = await patientService.loadBalance(patientId, numAmount, { bankCode });
-      if (res.data.paymentUrl) {
-        window.location.assign(res.data.paymentUrl);
-        return;
-      }
-      setStep("success");
-      toast.success("Nạp tiền vào ví thành công");
-      setTimeout(() => onSuccess(Number(res.data.balance)), 900);
-    } catch (err) {
-      setError(err.message || "Nạp tiền thất bại, vui lòng thử lại");
-    }
-    setSubmitting(false);
-  }
-
-  return (
-    <AppDialog
-      open={open}
-      onClose={onClose}
-      title="Nạp tiền vào ví"
-      description={viaVnpay ? "Thanh toán an toàn qua cổng VNPay" : "Chưa cấu hình VNPay, giao dịch được ghi nhận mô phỏng"}
-      size="sm"
-      footer={step !== "success" && (
-        <Button className="w-full" onClick={handleConfirm} loading={submitting}>
-          {viaVnpay ? "Tiếp tục với VNPay" : "Xác nhận nạp tiền"}
-        </Button>
-      )}
-    >
-      {step === "success" ? (
-        <SuccessState title="Nạp tiền thành công!">
-          Đã cộng {formatCurrency(Number(amount))} vào ví MediPay Wallet
-        </SuccessState>
-      ) : (
-        <div className="space-y-5">
-          <div>
-            <p className="mb-2 text-sm font-semibold">Chọn nhanh số tiền</p>
-            <div className="grid grid-cols-2 gap-2" role="group" aria-label="Số tiền gợi ý">
-              {QUICK_AMOUNTS.map((v) => (
-                <Button
-                  key={v}
-                  variant={Number(amount) === v ? "default" : "outline"}
-                  aria-pressed={Number(amount) === v}
-                  onClick={() => setAmount(String(v))}
-                  className="tabular-nums"
-                >
-                  {formatCurrency(v)}
-                </Button>
-              ))}
-            </div>
-          </div>
-
-          <FormRow label="Hoặc nhập số tiền khác" error={error}>
-            <Input type="number" inputMode="numeric" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="Nhập số tiền muốn nạp…" />
-          </FormRow>
-
-          {viaVnpay ? (
-            <>
-              <FormRow label="Hình thức tại VNPay">
-                <ComboboxField options={VNPAY_BANK_OPTIONS} value={bankCode} onChange={setBankCode} placeholder="Chọn hình thức" />
-              </FormRow>
-              <VnpayNote />
-            </>
-          ) : (
-            <p className="text-center text-[11px] text-muted-foreground">Giao dịch mô phỏng cho mục đích demo, không phát sinh tiền thật.</p>
-          )}
-        </div>
-      )}
-    </AppDialog>
-  );
-}
-
 function VnpayResultDialog({ result, onClose }) {
   const ok = result?.status === "success";
   const isInvoice = result?.purpose === "invoice";
-  const subject = isInvoice ? `hóa đơn #${result?.invoiceId}` : "nạp ví";
+  const subject = isInvoice ? `hóa đơn #${result?.invoiceId}` : "giao dịch";
 
   let message = "";
   if (result) {
     if (ok) {
       message = isInvoice
-        ? result.toWallet
-          ? `Hóa đơn #${result.invoiceId} đã được thanh toán trước đó, số tiền từ VNPay đã được cộng vào ví của bạn.`
-          : `Hóa đơn #${result.invoiceId} đã được thanh toán qua VNPay.`
-        : "Số tiền đã được cộng vào ví MediPay của bạn.";
+        ? `Hóa đơn #${result.invoiceId} đã được thanh toán qua VNPay.`
+        : "Giao dịch đã được ghi nhận thành công.";
     } else if (result.status === "error") {
       message = RETURN_ERRORS[result.reason] || "Không xác nhận được kết quả từ VNPay.";
     } else {

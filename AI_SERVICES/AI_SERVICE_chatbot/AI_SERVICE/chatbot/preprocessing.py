@@ -57,5 +57,7 @@ def preprocess(text: str) -> str:
     Dùng chuỗi kết quả này làm đầu vào cho TfidfVectorizer.
     """
     tokens = tokenize(text)
-    tokens = remove_stopwords(tokens)
-    return " ".join(tokens)
+    kept = remove_stopwords(tokens)
+    # Nếu cả câu toàn stopword (ví dụ "xin chào") thì giữ nguyên token gốc,
+    # tránh biến câu chào hỏi thành chuỗi rỗng -> bị fallback oan.
+    return " ".join(kept or tokens)

@@ -122,6 +122,7 @@ export function toUiInvoice(inv) {
   return {
     ...inv,
     status: String(inv.paymentStatus || inv.status || "").toLowerCase(),
+    approvalStatus: String(inv.status || "approved").toLowerCase(),
     amount: Number(inv.totalAmount ?? inv.amount ?? 0),
     patientId: inv.patient?.id ?? inv.patientId,
     patientName: inv.patient?.fullName ?? inv.patientName,
@@ -148,7 +149,6 @@ export function toUiPatient(p) {
     ...p,
     status: String(p.status || "ACTIVE").toLowerCase(),
     gender: (p.gender || "").toLowerCase() || undefined,
-    walletBalance: p.walletBalance != null ? Number(p.walletBalance) : p.walletBalance,
   };
 }
 

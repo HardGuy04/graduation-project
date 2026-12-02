@@ -98,22 +98,6 @@ export const adminAccount = {
   id: 1, role: "admin", fullName: "Quản trị viên Mai Lan", email: "admin@medicare.vn", phone: "0900000000", status: "active",
 };
 
-// ---------------------------------------------------------------------------
-// VÍ THANH TOÁN ẢO CỦA BỆNH NHÂN (mô phỏng số dư tài khoản ngân hàng liên kết)
-// ---------------------------------------------------------------------------
-export const patientWallets = {
-  201: 5000000,
-  202: 12000000,
-  203: 800000,   // cố tình để thấp để demo trường hợp không đủ số dư
-  204: 3200000,
-  205: 20000000,
-  206: 250000,   // không đủ để trả hóa đơn #907 (430.000đ) — demo lỗi số dư
-  207: 1500000,
-  208: 6000000,
-  209: 4500000,
-  210: 7000000,
-};
-
 export const users = [adminAccount, ...doctors, ...patients];
 
 // credentials map — dùng cho mock đăng nhập, mật khẩu chung cho demo

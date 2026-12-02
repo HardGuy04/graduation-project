@@ -86,20 +86,6 @@ INSERT INTO `patient` (`id`, `user_id`, `date_of_birth`, `gender`, `address`) VA
   (10, 210, '1996-06-14', 'female', 'Cầu Giấy, Hà Nội')
 ON DUPLICATE KEY UPDATE `address` = VALUES(`address`);
 
--- ─────────────── WALLETS ────────────────────────────────────────────────────
-INSERT INTO `wallet` (`patient_id`, `balance`) VALUES
-  (1,  5000000),
-  (2,  12000000),
-  (3,  800000),
-  (4,  3200000),
-  (5,  20000000),
-  (6,  250000),
-  (7,  1500000),
-  (8,  6000000),
-  (9,  4500000),
-  (10, 7000000)
-ON DUPLICATE KEY UPDATE `balance` = VALUES(`balance`);
-
 -- ─────────────── DOCTOR SCHEDULES ───────────────────────────────────────────
 INSERT INTO `doctor_schedule` (`id`, `doctor_id`, `day_of_week`, `start_time`, `end_time`, `slot_duration`, `max_patients`, `room`) VALUES
   (1,  1, 1, '08:00', '12:00', 30, 8,  'Phòng khám 101'),

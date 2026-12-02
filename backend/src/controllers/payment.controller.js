@@ -16,7 +16,6 @@ export async function vnpayReturn(req, res) {
     target.searchParams.set('purpose', String(r.purpose).toLowerCase());
     if (r.invoiceId) target.searchParams.set('invoice', String(r.invoiceId));
     if (r.responseCode) target.searchParams.set('code', r.responseCode);
-    if (r.creditedToWallet) target.searchParams.set('wallet', '1');
   } catch (err) {
     target.searchParams.set('vnpay', 'error');
     target.searchParams.set('reason', err.code || 'UNKNOWN');

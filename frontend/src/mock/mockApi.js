@@ -12,7 +12,7 @@
 import {
   users, doctors, patients, adminAccount, specialties, rooms,
   doctorSchedules, appointments, medicalRecords, prescriptions, invoices,
-  incomes, credentials, doctorLeaves, patientWallets, notifications,
+  incomes, credentials, doctorLeaves, notifications,
 } from "./seedData";
 
 // deep-clone seed vào state có thể chỉnh sửa được trong phiên làm việc
@@ -30,7 +30,6 @@ const state = {
   invoices: clone(invoices),
   incomes: clone(incomes),
   leaves: clone(doctorLeaves),
-  wallets: clone(patientWallets),
   notifications: clone(notifications),
 };
 
@@ -280,23 +279,6 @@ export async function apiGetPatientInvoices(patientId) {
   return ok(list);
 }
 
-export async function apiGetWalletBalance(patientId) {
-  await delay(200);
-  return ok({ balance: state.wallets[Number(patientId)] ?? 0 });
-}
-
-export async function apiLoadBalance(patientId, amount) {
-  await delay(700);
-  const amt = Number(amount);
-  if (!amt || amt <= 0) throw new ApiError("Số tiền nạp không hợp lệ", 400);
-  const current = state.wallets[Number(patientId)] ?? 0;
-  state.wallets[Number(patientId)] = current + amt;
-  return ok({ balance: state.wallets[Number(patientId)] }, "Nạp tiền vào ví thành công (mô phỏng)");
-}
-
-// ---------------------------------------------------------------------------
-// NOTIFICATIONS (bệnh nhân)
-// ---------------------------------------------------------------------------
 export async function apiGetNotifications(patientId) {
   await delay(220);
   const list = state.notifications
@@ -318,22 +300,15 @@ export async function apiMarkAllNotificationsRead(patientId) {
   return ok(null, "Đã đánh dấu tất cả là đã đọc");
 }
 
-export async function apiPayInvoice(id, amount, patientId) {
-  await delay(900);
+export async function apiPayInvoiceVnpay(id, bankCode) {
+  await delay(600);
   const inv = state.invoices.find((x) => x.id === Number(id));
   if (!inv) throw new ApiError("Không tìm thấy hóa đơn", 404);
   if (inv.status === "paid") throw new ApiError("Hóa đơn đã được thanh toán trước đó", 400);
-  if (Number(amount) !== inv.amount) {
-    throw new ApiError(`Số tiền chuyển khoản phải khớp chính xác với số tiền hóa đơn (${inv.amount.toLocaleString("vi-VN")}đ)`, 400);
-  }
-  const balance = state.wallets[Number(patientId)] ?? 0;
-  if (balance < amount) {
-    throw new ApiError("Số dư tài khoản không đủ để thực hiện giao dịch này", 402);
-  }
-  state.wallets[Number(patientId)] = balance - amount;
   inv.status = "paid";
+  inv.paymentMethod = "VNPAY";
   inv.paidAt = new Date().toISOString().slice(0, 10);
-  return ok({ invoice: inv, newBalance: state.wallets[Number(patientId)] }, "Chuyển khoản thành công");
+  return ok({ paymentUrl: `https://sandbox.vnpayment.vn/paymentv2/vpcpay.html?vnp_TxnRef=${id}&bank=${bankCode || ""}` });
 }
 
 export async function apiGetProfile(userId) {

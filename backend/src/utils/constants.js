@@ -24,9 +24,10 @@ export const SCHEDULE_STATUS = Object.freeze(['ACTIVE', 'INACTIVE']);
 
 export const PAYMENT_STATUS = Object.freeze({ UNPAID: 'UNPAID', PAID: 'PAID', REFUNDED: 'REFUNDED' });
 
-export const PAYMENT_METHODS = Object.freeze(['CASH', 'CARD', 'TRANSFER', 'WALLET']);
+// Vòng duyệt hóa đơn (tách khỏi PAYMENT_STATUS — cái đó là thanh toán)
+export const INVOICE_STATUS = Object.freeze({ PENDING: 'PENDING', APPROVED: 'APPROVED', REJECTED: 'REJECTED' });
 
-export const WALLET_TX_TYPE = Object.freeze({ TOPUP: 'TOPUP', PAYMENT: 'PAYMENT', REFUND: 'REFUND' });
+export const PAYMENT_METHODS = Object.freeze(['CASH', 'CARD', 'TRANSFER', 'VNPAY']);
 
 // notification.type là varchar(30)
 export const NOTIFICATION_TYPE = Object.freeze({

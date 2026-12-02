@@ -1,6 +1,7 @@
 import {
   HiOutlineViewGrid, HiOutlineUserGroup, HiOutlineCalendar, HiOutlineClipboardList,
   HiOutlineCreditCard, HiOutlineChartBar, HiOutlineOfficeBuilding, HiOutlineCurrencyDollar, HiOutlineUser,
+  HiOutlineTag,
 } from "react-icons/hi";
 import AppShell from "./AppShell";
 
@@ -10,6 +11,7 @@ const navItems = [
   { value: "doctors", href: "/admin/doctors", label: "Bác sĩ", icon: HiOutlineUserGroup },
   { value: "patients", href: "/admin/patients", label: "Bệnh nhân", icon: HiOutlineClipboardList },
   { value: "invoices", href: "/admin/invoices", label: "Hóa đơn", icon: HiOutlineCreditCard },
+  { value: "service-fees", href: "/admin/service-fees", label: "Bảng giá", icon: HiOutlineTag },
   { value: "salary", href: "/admin/salary", label: "Lương", icon: HiOutlineCurrencyDollar },
   { value: "statistics", href: "/admin/statistics", label: "Thống kê", icon: HiOutlineChartBar },
   { value: "rooms", href: "/admin/rooms", label: "Phòng khám", icon: HiOutlineOfficeBuilding },

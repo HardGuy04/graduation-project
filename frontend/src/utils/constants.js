@@ -34,21 +34,39 @@ export const APPOINTMENT_STATUS_STYLE = {
   no_show: "bg-clay-50 text-clay-500 border-clay-400/30",
 };
 
+/** Trạng thái thanh toán của hóa đơn. */
 export const INVOICE_STATUS_LABEL = {
   unpaid: "Chưa thanh toán",
   paid: "Đã thanh toán",
+  refunded: "Đã hoàn tiền",
 };
+
+/** Vòng duyệt hóa đơn (bác sĩ lập → Admin duyệt → bệnh nhân thấy). */
+export const INVOICE_APPROVAL_LABEL = {
+  pending: "Chờ duyệt",
+  approved: "Đã duyệt",
+  rejected: "Bị từ chối",
+};
+
+export const INVOICE_APPROVAL_OPTIONS = [
+  { value: "", label: "Tất cả" },
+  { value: "pending", label: "Chờ duyệt" },
+  { value: "approved", label: "Đã duyệt" },
+  { value: "rejected", label: "Bị từ chối" },
+];
 
 export const PAYMENT_METHOD_LABEL = {
   CASH: "Tiền mặt",
   CARD: "Thẻ tại quầy",
   TRANSFER: "Chuyển khoản",
-  WALLET: "Ví MediPay",
   VNPAY: "VNPay",
 };
 
+// Lưu ý: 'VNPAYQR' KHÔNG được gửi lên VNPay (backend lọc ra) — mã này chỉ là
+// nhãn "quét QR" trên UI. Khi không chọn gì, backend bỏ vnp_BankCode và VNPay
+// tự hiện trang chọn phương thức (có App Ngân hàng/Ví điện tử VN PAY QR).
 export const VNPAY_BANK_OPTIONS = [
-  { value: "", label: "Chọn tại cổng VNPay" },
+  { value: "", label: "Chọn tại cổng VNPay (QR / thẻ nội địa / thẻ quốc tế)" },
   { value: "VNPAYQR", label: "Quét mã VNPAY-QR" },
   { value: "VNBANK", label: "Thẻ ATM / Tài khoản ngân hàng" },
   { value: "INTCARD", label: "Thẻ quốc tế (Visa, Master, JCB)" },

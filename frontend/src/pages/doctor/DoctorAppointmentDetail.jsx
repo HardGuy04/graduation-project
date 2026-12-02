@@ -19,15 +19,16 @@ import { Button } from "@/components/kit/button";
 import { cn } from "@/lib/utils";
 import Avatar from "../../components/ui/Avatar";
 import { Card, CardHeader, Tile } from "../../components/app/Surface";
-import { AppointmentBadge } from "../../components/app/Badge";
+import { AppointmentBadge, InvoiceApprovalBadge } from "../../components/app/Badge";
 import { FormRow, Input, Textarea } from "../../components/app/Field";
 import { DateFieldRHF } from "../../components/app/DateField";
 import { toISODate } from "@/lib/date";
 import { Empty, Loading } from "../../components/app/Feedback";
+import InvoiceItemsForm from "../../components/app/InvoiceItemsForm";
 import { doctorService } from "../../services/doctorService";
 import { aiService } from "../../services/aiService";
 import { useAuth } from "../../context/AuthContext";
-import { formatDate, formatDateLong } from "../../utils/formatters";
+import { formatCurrency, formatDate, formatDateLong } from "../../utils/formatters";
 
 export default function DoctorAppointmentDetail() {
   const { id } = useParams();
@@ -35,6 +36,7 @@ export default function DoctorAppointmentDetail() {
 
   const [loading, setLoading] = useState(true);
   const [appt, setAppt] = useState(null);
+  const [invoice, setInvoice] = useState(null);
   const [startingVisit, setStartingVisit] = useState(false);
 
   async function load() {
@@ -42,6 +44,13 @@ export default function DoctorAppointmentDetail() {
       setLoading(true);
       const res = await doctorService.getAppointmentDetail(id);
       setAppt(res.data);
+      // Hóa đơn của lịch này (nếu bác sĩ đã lập) — lấy riêng vì appointment chỉ trả id.
+      try {
+        const inv = await doctorService.getMyInvoices({ appointmentId: id });
+        setInvoice(inv.data[0] || null);
+      } catch {
+        setInvoice(null);
+      }
     } catch (error) {
       toast.error(error?.message || "Không thể tải thông tin lịch hẹn.");
     } finally {
@@ -105,7 +114,14 @@ export default function DoctorAppointmentDetail() {
       </Card>
 
       {appt.status === "completed" && appt.record ? (
-        <RecordSummary record={appt.record} prescription={appt.prescription} />
+        <>
+          <RecordSummary record={appt.record} prescription={appt.prescription} />
+          <InvoiceSection
+            appointmentId={appt.id}
+            invoice={invoice}
+            onChanged={() => load()}
+          />
+        </>
       ) : appt.status === "in_progress" ? (
         <MedicalRecordForm
           doctorId={user.id}
@@ -121,6 +137,131 @@ export default function DoctorAppointmentDetail() {
           description='Lịch hẹn cần ở trạng thái "Đang khám" để bác sĩ nhập triệu chứng, chẩn đoán và kê đơn thuốc.'
         />
       )}
+    </div>
+  );
+}
+
+/**
+ * Phần lập hóa đơn sau khi hoàn thành ca khám.
+ * - Chưa có hóa đơn: bác sĩ khai báo khoản mục → gửi quầy tiếp đón duyệt.
+ * - Đã có hóa đơn PENDING: đã gửi duyệt, không sửa được (chờ admin).
+ * - REJECTED: hiện lý do từ chối, cho phép sửa rồi gửi lại.
+ * - APPROVED: đã duyệt, bệnh nhân đã thấy.
+ */
+function InvoiceSection({ appointmentId, invoice, onChanged }) {
+  const [items, setItems] = useState([]);
+  const [fees, setFees] = useState([]);
+  const [error, setError] = useState("");
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    doctorService.getServiceFees().then((r) => setFees(r.data || [])).catch(() => setFees([]));
+  }, []);
+
+  // Nạp lại khoản mục cũ khi hóa đơn bị từ chối để bác sĩ sửa tiếp
+  useEffect(() => {
+    if (invoice?.approvalStatus === "rejected") {
+      setItems((invoice.items || []).map((it) => ({ label: it.label, amount: Number(it.amount) })));
+    }
+  }, [invoice]);
+
+  async function submit() {
+    setError("");
+    const clean = items.filter((it) => it.label?.trim() && Number(it.amount) > 0);
+    if (clean.length === 0) {
+      setError("Cần ít nhất một khoản mục có số tiền lớn hơn 0.");
+      return;
+    }
+    try {
+      setSaving(true);
+      if (invoice && invoice.approvalStatus === "rejected") {
+        await doctorService.updateInvoice(invoice.id, { items: clean });
+        toast.success("Đã gửi lại hóa đơn để quầy tiếp đón duyệt.");
+      } else {
+        await doctorService.createInvoice({ appointmentId, items: clean });
+        toast.success("Đã lập hóa đơn và gửi quầy tiếp đón duyệt.");
+      }
+      onChanged();
+    } catch (err) {
+      setError(err?.message || "Không tạo được hóa đơn.");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  // ── Đã có hóa đơn ──
+  if (invoice) {
+    const editable = invoice.approvalStatus === "rejected";
+    return (
+      <Card>
+        <CardHeader
+          title={`Hóa đơn #${invoice.id}`}
+          description={`Tổng ${formatCurrency(invoice.amount)} · ${invoice.items.length} khoản mục`}
+          action={<InvoiceApprovalBadge status={invoice.approvalStatus} />}
+        />
+
+        {invoice.approvalStatus === "rejected" && invoice.rejectedReason && (
+          <p className="mb-4 rounded-tile bg-destructive-soft px-4 py-3 text-sm text-destructive">
+            <strong>Quầy tiếp đón từ chối:</strong> {invoice.rejectedReason}
+          </p>
+        )}
+
+        {invoice.approvalStatus === "pending" && (
+          <p className="mb-4 rounded-tile bg-tile px-4 py-3 text-sm text-muted-foreground">
+            Hóa đơn đã gửi quầy tiếp đón. Bệnh nhân sẽ thấy và thanh toán sau khi được duyệt.
+          </p>
+        )}
+
+        {invoice.approvalStatus === "approved" && (
+          <p className="mb-4 rounded-tile bg-accent-soft px-4 py-3 text-sm text-accent">
+            Hóa đơn đã được duyệt. Bệnh nhân có thể thanh toán qua VNPay hoặc tại quầy.
+          </p>
+        )}
+
+        <div className="divide-y divide-border rounded-tile bg-tile/60">
+          {(invoice.items || []).map((it, i) => (
+            <div key={i} className="flex justify-between px-4 py-3 text-sm">
+              <span className="text-muted-foreground">{it.label}</span>
+              <span className="font-semibold tabular-nums">{formatCurrency(it.amount)}</span>
+            </div>
+          ))}
+        </div>
+
+        {editable && (
+          <div className="mt-5">
+            <InvoiceItemsForm
+              items={items}
+              onChange={setItems}
+              fees={fees}
+              error={error}
+              title="Sửa khoản mục hóa đơn"
+              description="Chỉnh sửa rồi gửi lại quầy tiếp đón duyệt."
+            />
+            <div className="mt-4 flex justify-end">
+              <Button onClick={submit} loading={saving}>Gửi lại để duyệt</Button>
+            </div>
+          </div>
+        )}
+      </Card>
+    );
+  }
+
+  // ── Chưa có hóa đơn: bác sĩ khai báo ──
+  return (
+    <div className="space-y-4">
+      <InvoiceItemsForm
+        items={items}
+        onChange={setItems}
+        fees={fees}
+        error={error}
+        title="Lập hóa đơn cho ca khám"
+        description="Khai báo các khoản mục tiền. Hóa đơn sẽ được gửi quầy tiếp đón duyệt trước khi bệnh nhân thanh toán."
+      />
+      <div className="flex justify-end">
+        <Button onClick={submit} loading={saving}>
+          <HiOutlineCheck /> Gửi hóa đơn để duyệt
+        </Button>
+      </div>
     </div>
   );
 }

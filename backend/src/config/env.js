@@ -48,13 +48,23 @@ const env = Object.freeze({
 
   FRONTEND_URL: process.env.FRONTEND_URL || 'http://localhost:5173',
 
-  // Dịch vụ AI (Python/FastAPI) chạy ở :8000 — luồng: FE -> BE (:5000) -> AI_SERVICE (:8000)
-  AI_SERVICE_URL: (process.env.AI_SERVICE_URL || 'http://localhost:8000').replace(/\/$/, ''),
+  // ── Dịch vụ AI (Python/FastAPI) — luồng: FE -> BE (:5000) -> AI service ──
+  // Hai module AI chạy SONG SONG trên hai cổng khác nhau:
+  //   AI_RECOMMEND_URL -> RECOMMEND_SYSTEM  (:8000) — CDSS: /internal/predict-disease,
+  //                                                    /internal/medicines-by-disease
+  //   AI_CHATBOT_URL   -> AI_SERVICE_chatbot (:8001) — chatbot tư vấn: /internal/chatbot
+  // Cả hai cùng dùng chung AI_INTERNAL_KEY để xác thực nội bộ.
+  AI_RECOMMEND_URL: (process.env.AI_RECOMMEND_URL || 'http://localhost:8000').replace(/\/$/, ''),
+  AI_CHATBOT_URL: (process.env.AI_CHATBOT_URL || 'http://localhost:8001').replace(/\/$/, ''),
+  // Biến cũ (AI_SERVICE_URL) giữ lại để tương thích — trỏ tới RECOMMEND_SYSTEM.
+  AI_SERVICE_URL: (process.env.AI_SERVICE_URL || process.env.AI_RECOMMEND_URL || 'http://localhost:8000').replace(/\/$/, ''),
   AI_INTERNAL_KEY: process.env.AI_INTERNAL_KEY || 'dev-internal-secret-key-change-in-prod',
 
   VNPAY_TMN_CODE: process.env.VNPAY_TMN_CODE || '',
   VNPAY_HASH_SECRET: process.env.VNPAY_HASH_SECRET || '',
   VNPAY_RETURN_URL: process.env.VNPAY_RETURN_URL || `http://localhost:${process.env.PORT || 5000}/api/payments/vnpay/return`,
+  // Cổng thanh toán: sandbox (môi trường test) hoặc production (thật).
+  VNPAY_PAY_URL: process.env.VNPAY_PAY_URL || 'https://sandbox.vnpayment.vn/paymentv2/vpcpay.html',
 });
 
 export default env;

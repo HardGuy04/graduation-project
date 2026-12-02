@@ -85,6 +85,7 @@ export default function AdminDashboard() {
           <ul className="space-y-2.5">
             {[
               { label: "Lịch chờ xác nhận", hint: "Bệnh nhân đặt online", value: overview.pendingCount, href: "/admin/appointments", tone: "bg-sky text-lavender-ink" },
+              { label: "Hóa đơn chờ duyệt", hint: "Bác sĩ vừa lập hóa đơn", value: overview.pendingApprovalCount, href: "/admin/invoices", tone: "bg-gold-50 text-gold-600" },
               { label: "Hóa đơn chưa thu", hint: "Cần đối soát thanh toán", value: overview.unpaidCount, href: "/admin/invoices", tone: "bg-destructive-soft text-destructive" },
               { label: "Bác sĩ đang hoạt động", hint: "Sẵn sàng tiếp nhận lịch", value: overview.totalDoctors, href: "/admin/doctors", tone: "bg-accent-soft text-accent" },
             ].map((row) => (

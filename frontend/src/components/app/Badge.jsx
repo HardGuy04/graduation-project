@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { APPOINTMENT_STATUS_LABEL, INVOICE_STATUS_LABEL } from "../../utils/constants";
+import { APPOINTMENT_STATUS_LABEL, INVOICE_STATUS_LABEL, INVOICE_APPROVAL_LABEL } from "../../utils/constants";
 
 const TONES = {
   solid: "bg-primary text-primary-foreground border-primary",
@@ -49,6 +49,21 @@ export function InvoiceBadge({ status, className }) {
   return (
     <Badge tone={status === "paid" ? "tile" : "outline"} dot className={className}>
       {INVOICE_STATUS_LABEL[status] || status}
+    </Badge>
+  );
+}
+
+const INVOICE_APPROVAL_TONE = {
+  pending: "sky",
+  approved: "mint",
+  rejected: "danger",
+};
+
+/** Trạng thái vòng duyệt của hóa đơn (bác sĩ lập → Admin duyệt). */
+export function InvoiceApprovalBadge({ status, className }) {
+  return (
+    <Badge tone={INVOICE_APPROVAL_TONE[status] || "muted"} dot className={className}>
+      {INVOICE_APPROVAL_LABEL[status] || status}
     </Badge>
   );
 }

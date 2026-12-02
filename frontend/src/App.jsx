@@ -19,6 +19,7 @@ import AdminAppointments from "./pages/admin/AdminAppointments";
 import AdminPatients from "./pages/admin/AdminPatients";
 import AdminPatientDetail from "./pages/admin/AdminPatientDetail";
 import AdminInvoices from "./pages/admin/AdminInvoices";
+import AdminServiceFees from "./pages/admin/AdminServiceFees";
 import AdminSalaryStatistics from "./pages/admin/AdminSalaryStatistics";
 import AdminStatistics from "./pages/admin/AdminStatistics";
 import AdminRooms from "./pages/admin/AdminRooms";
@@ -28,6 +29,7 @@ import DoctorDashboard from "./pages/doctor/DoctorDashboard";
 import DoctorAppointments from "./pages/doctor/DoctorAppointments";
 import DoctorAppointmentDetail from "./pages/doctor/DoctorAppointmentDetail";
 import DoctorPatients from "./pages/doctor/DoctorPatients";
+import DoctorInvoices from "./pages/doctor/DoctorInvoices";
 import DoctorSchedule from "./pages/doctor/DoctorSchedule";
 import DoctorProfile from "./pages/doctor/DoctorProfile";
 
@@ -60,7 +62,8 @@ const router = createBrowserRouter([
       { path: "doctors/:id", element: <AdminDoctorDetail />, handle: { title: "Chi tiết bác sĩ" } },
       { path: "patients", element: <AdminPatients />, handle: { title: "Bệnh nhân", subtitle: "Danh sách bệnh nhân đã đăng ký" } },
       { path: "patients/:id", element: <AdminPatientDetail />, handle: { title: "Hồ sơ bệnh nhân" } },
-      { path: "invoices", element: <AdminInvoices />, handle: { title: "Hóa đơn", subtitle: "Theo dõi thanh toán của bệnh nhân" } },
+      { path: "invoices", element: <AdminInvoices />, handle: { title: "Hóa đơn", subtitle: "Duyệt hóa đơn và theo dõi thanh toán của bệnh nhân" } },
+      { path: "service-fees", element: <AdminServiceFees />, handle: { title: "Bảng giá dịch vụ", subtitle: "Quản lý các khoản mục phí bác sĩ dùng khi lập hóa đơn" } },
       { path: "salary", element: <AdminSalaryStatistics />, handle: { title: "Lương bác sĩ", subtitle: "Thống kê chi trả lương hàng tháng theo bác sĩ" } },
       { path: "statistics", element: <AdminStatistics />, handle: { title: "Thống kê", subtitle: "Báo cáo hoạt động và doanh thu" } },
       { path: "rooms", element: <AdminRooms />, handle: { title: "Phòng khám", subtitle: "Trạng thái sử dụng các phòng khám" } },
@@ -79,6 +82,7 @@ const router = createBrowserRouter([
       { path: "appointments", element: <DoctorAppointments />, handle: { title: "Lịch hẹn của tôi" } },
       { path: "appointments/:id", element: <DoctorAppointmentDetail />, handle: { title: "Chi tiết lịch hẹn" } },
       { path: "patients", element: <DoctorPatients />, handle: { title: "Tra cứu bệnh nhân", subtitle: "Xem lịch sử khám của bệnh nhân bạn phụ trách" } },
+      { path: "invoices", element: <DoctorInvoices />, handle: { title: "Hóa đơn", subtitle: "Theo dõi hóa đơn bạn đã lập và vòng duyệt của quầy tiếp đón" } },
       { path: "schedule", element: <DoctorSchedule />, handle: { title: "Lịch làm việc" } },
       { path: "profile", element: <DoctorProfile />, handle: { title: "Hồ sơ cá nhân" } },
     ],

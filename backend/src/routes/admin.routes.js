@@ -10,6 +10,7 @@ import * as specialty from '../controllers/specialty.controller.js';
 import * as room from '../controllers/room.controller.js';
 import * as schedule from '../controllers/schedule.controller.js';
 import * as invoice from '../controllers/invoice.controller.js';
+import * as fee from '../controllers/serviceFee.controller.js';
 import * as stats from '../controllers/stats.controller.js';
 import * as income from '../controllers/Income.controller.js';
 
@@ -41,15 +42,21 @@ router.get('/leaves', schedule.allLeaves);
 
 router.get('/patients', patient.listAdmin);
 router.get('/patients/:id', patient.getAdmin);
-router.get('/patients/:id/wallet', invoice.patientWallet);
-router.get('/patients/:id/wallet/transactions', invoice.patientWalletTransactions);
-router.post('/patients/:id/wallet/topup', invoice.topupForPatient);
 
 // Hóa đơn
 router.get('/invoices', invoice.list);
 router.post('/invoices', invoice.create);
 router.get('/invoices/:id', invoice.get);
+router.patch('/invoices/:id', invoice.update);
+router.patch('/invoices/:id/approve', invoice.approve);
+router.patch('/invoices/:id/reject', invoice.reject);
 router.patch('/invoices/:id/pay', invoice.payOffline);
+
+// Bảng giá dịch vụ (bác sĩ chọn nhanh khoản mục khi lập hóa đơn)
+router.get('/service-fees', fee.list);
+router.post('/service-fees', fee.create);
+router.patch('/service-fees/:id', fee.update);
+router.delete('/service-fees/:id', fee.remove);
 
 // Báo cáo
 router.get('/stats/overview', stats.overview);

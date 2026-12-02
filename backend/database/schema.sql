@@ -218,19 +218,29 @@ CREATE TABLE `prescription_detail` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- ---------------------------------------------------------------------
--- 7. Hóa đơn & ví (tiền là DECIMAL; mọi biến động số dư ghi vào wallet_transaction)
+-- 7. Hóa đơn (tiền là DECIMAL; thanh toán qua VNPay hoặc tại quầy)
 -- ---------------------------------------------------------------------
 CREATE TABLE `invoice` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `appointment_id` bigint unsigned NOT NULL,
+  `status` enum('PENDING','APPROVED','REJECTED') NOT NULL DEFAULT 'APPROVED',
   `total_amount` decimal(12,2) NOT NULL DEFAULT '0.00',
   `payment_status` enum('UNPAID','PAID','REFUNDED') NOT NULL DEFAULT 'UNPAID',
-  `payment_method` enum('CASH','CARD','TRANSFER','WALLET') DEFAULT NULL,
+  `approved_by` bigint unsigned DEFAULT NULL,
+  `approved_at` datetime DEFAULT NULL,
+  `rejected_reason` varchar(255) DEFAULT NULL,
+  `submitted_by` bigint unsigned DEFAULT NULL,
+  `submitted_at` datetime DEFAULT NULL,
+  `payment_method` enum('CASH','CARD','TRANSFER','VNPAY') DEFAULT NULL,
   `paid_at` datetime DEFAULT NULL,
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_invoice_appointment` (`appointment_id`),
+  KEY `idx_invoice_status` (`status`, `created_at`),
+  KEY `idx_invoice_approved_by` (`approved_by`),
   CONSTRAINT `fk_invoice_appointment` FOREIGN KEY (`appointment_id`) REFERENCES `appointment` (`id`),
+  CONSTRAINT `fk_invoice_approved_by` FOREIGN KEY (`approved_by`) REFERENCES `users` (`id`) ON DELETE SET NULL,
+  CONSTRAINT `fk_invoice_submitted_by` FOREIGN KEY (`submitted_by`) REFERENCES `users` (`id`) ON DELETE SET NULL,
   CONSTRAINT `ck_invoice_total` CHECK ((`total_amount` >= 0))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
@@ -244,34 +254,23 @@ CREATE TABLE `invoice_detail` (
   CONSTRAINT `fk_idetail_invoice` FOREIGN KEY (`invoice_id`) REFERENCES `invoice` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
-CREATE TABLE `wallet` (
+-- ---------------------------------------------------------------------
+-- 8. Bảng giá dịch vụ (bác sĩ chọn nhanh khoản mục khi lập hóa đơn)
+-- ---------------------------------------------------------------------
+CREATE TABLE `service_fee` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `patient_id` bigint unsigned NOT NULL,
-  `balance` decimal(12,2) NOT NULL DEFAULT '0.00',
-  `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  PRIMARY KEY (`id`),
-  UNIQUE KEY `uq_wallet_patient` (`patient_id`),
-  CONSTRAINT `fk_wallet_patient` FOREIGN KEY (`patient_id`) REFERENCES `patient` (`id`),
-  CONSTRAINT `ck_wallet_balance` CHECK ((`balance` >= 0))
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
-CREATE TABLE `wallet_transaction` (
-  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `wallet_id` bigint unsigned NOT NULL,
-  `invoice_id` bigint unsigned DEFAULT NULL,
-  `type` enum('TOPUP','PAYMENT','REFUND') NOT NULL,
-  `amount` decimal(12,2) NOT NULL,
-  `balance_after` decimal(12,2) NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `price` decimal(12,2) NOT NULL DEFAULT '0.00',
+  `category` varchar(100) DEFAULT NULL,
+  `is_active` tinyint(1) NOT NULL DEFAULT '1',
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
-  KEY `idx_wtx_wallet` (`wallet_id`,`created_at`),
-  KEY `fk_wtx_invoice` (`invoice_id`),
-  CONSTRAINT `fk_wtx_invoice` FOREIGN KEY (`invoice_id`) REFERENCES `invoice` (`id`),
-  CONSTRAINT `fk_wtx_wallet` FOREIGN KEY (`wallet_id`) REFERENCES `wallet` (`id`)
+  UNIQUE KEY `uq_service_fee_name` (`name`),
+  CONSTRAINT `ck_service_fee_price` CHECK ((`price` >= 0))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- ---------------------------------------------------------------------
--- 8. Thông báo (chỉ dành cho bệnh nhân)
+-- 9. Thông báo (chỉ dành cho bệnh nhân)
 -- ---------------------------------------------------------------------
 CREATE TABLE `notification` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,

@@ -74,18 +74,14 @@ try {
     const invoices = await selectIds(conn, 'SELECT id FROM invoice WHERE appointment_id IN (?)', appts);
     const records = await selectIds(conn, 'SELECT id FROM medical_record WHERE appointment_id IN (?)', appts);
     const prescriptions = await selectIds(conn, 'SELECT id FROM prescription WHERE medical_record_id IN (?)', records);
-    const wallets = await selectIds(conn, 'SELECT id FROM wallet WHERE patient_id IN (?)', patients);
-    const wtx = [
-      ...await selectIds(conn, 'SELECT id FROM wallet_transaction WHERE wallet_id IN (?)', wallets),
-      ...await selectIds(conn, 'SELECT id FROM wallet_transaction WHERE invoice_id IN (?)', invoices),
-    ].filter((x, i, a) => a.indexOf(x) === i);
     const notifs = [
       ...await selectIds(conn, 'SELECT id FROM notification WHERE patient_id IN (?)', patients),
       ...await selectIds(conn, 'SELECT id FROM notification WHERE appointment_id IN (?)', appts),
     ].filter((x, i, a) => a.indexOf(x) === i);
 
     // Thứ tự xóa: bảng con trước bảng cha (đa số FK không có ON DELETE CASCADE)
-    await del(conn, 'wallet_transaction', 'id', wtx, c);
+    await del(conn, 'payment_intent', 'invoice_id', invoices, c);
+    await del(conn, 'payment_intent', 'patient_id', patients, c);
     await del(conn, 'invoice_detail', 'invoice_id', invoices, c);
     await del(conn, 'invoice', 'id', invoices, c);
     await del(conn, 'prescription_detail', 'prescription_id', prescriptions, c);
@@ -93,7 +89,6 @@ try {
     await del(conn, 'medical_record', 'id', records, c);
     await del(conn, 'notification', 'id', notifs, c);
     await del(conn, 'appointment', 'id', appts, c);
-    await del(conn, 'wallet', 'id', wallets, c);
     await del(conn, 'doctor_schedule', 'doctor_id', doctors, c);
     await del(conn, 'doctor_leave', 'doctor_id', doctors, c);
     await del(conn, 'income', 'doctor_id', doctors, c);

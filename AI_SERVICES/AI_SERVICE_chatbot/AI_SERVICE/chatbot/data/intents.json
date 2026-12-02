@@ -3,107 +3,1687 @@
     {
       "tag": "greeting",
       "patterns": [
-        "xin chào", "chào bạn", "chào chatbot", "hi", "hello",
-        "alo", "cho hỏi chút", "chào phòng khám"
+        "xin chào",
+        "chào bạn",
+        "chào chatbot",
+        "hi",
+        "hello",
+        "alo",
+        "cho hỏi chút",
+        "chào phòng khám",
+        "chào buổi sáng",
+        "chào buổi tối",
+        "xin chào phòng khám ơi",
+        "hey",
+        "bạn ơi",
+        "có ai ở đó không",
+        "alo alo có ai không",
+        "chào bạn nhé",
+        "chào phòng khám ạ",
+        "xin chào mọi người",
+        "chào bạn ơi cho mình hỏi",
+        "hello bạn",
+        "good morning"
       ],
       "response": "Xin chào! Tôi là trợ lý ảo của phòng khám. Tôi có thể giúp bạn tra cứu chuyên khoa, lịch làm việc bác sĩ, thông tin phòng khám, hoặc giải đáp một số kiến thức y tế thông thường. Bạn cần hỗ trợ gì ạ?"
     },
     {
       "tag": "thanks",
       "patterns": [
-        "cảm ơn", "cám ơn bạn", "thank you", "cảm ơn nhiều nhé", "thanks"
+        "cảm ơn",
+        "cám ơn bạn",
+        "thank you",
+        "cảm ơn nhiều nhé",
+        "thanks",
+        "cảm ơn bạn nhiều",
+        "ok cảm ơn",
+        "cảm ơn đã hỗ trợ",
+        "cảm ơn chatbot",
+        "cảm ơn nha",
+        "tuyệt vời cảm ơn bạn",
+        "cảm ơn bạn đã giải đáp",
+        "xin cảm ơn",
+        "cảm ơn rất nhiều",
+        "thank bạn nhiều"
       ],
       "response": "Không có gì ạ, rất vui vì đã giúp được bạn. Nếu cần thêm thông tin gì, cứ hỏi tôi nhé!"
     },
     {
       "tag": "goodbye",
       "patterns": [
-        "tạm biệt", "bye", "hẹn gặp lại", "tôi phải đi rồi"
+        "tạm biệt",
+        "bye",
+        "hẹn gặp lại",
+        "tôi phải đi rồi",
+        "chào tạm biệt",
+        "bye bye",
+        "hẹn gặp lại bạn",
+        "mình đi đây",
+        "thôi mình out đây",
+        "kết thúc cuộc trò chuyện",
+        "tạm biệt bạn nhé",
+        "chào bạn mình đi nhé",
+        "hẹn gặp lại nhé",
+        "mình thoát đây"
       ],
       "response": "Tạm biệt bạn, chúc bạn nhiều sức khỏe. Hẹn gặp lại tại phòng khám!"
     },
     {
       "tag": "bot_identity",
       "patterns": [
-        "bạn là ai", "bạn là chatbot đúng không", "bạn có phải là bác sĩ không",
-        "bạn có thể làm gì", "bạn giúp được gì cho tôi"
+        "bạn là ai",
+        "bạn là chatbot đúng không",
+        "bạn có thể làm gì",
+        "bạn giúp được gì cho tôi",
+        "chatbot này do ai tạo ra",
+        "bạn là người hay máy",
+        "bạn hoạt động như thế nào",
+        "bạn có thể tư vấn bệnh không",
+        "bạn biết những gì",
+        "bạn có thông minh không",
+        "bạn là robot à",
+        "bạn là máy hay là người thật",
+        "bạn là trí tuệ nhân tạo phải không",
+        "bạn là ai vậy",
+        "bạn có phải bác sĩ thật hay là chatbot",
+        "ai đang trả lời tôi đấy",
+        "bạn là trợ lý ảo à"
       ],
       "response": "Tôi là trợ lý ảo (chatbot) của phòng khám, không phải bác sĩ. Tôi có thể cung cấp thông tin về chuyên khoa, lịch làm việc bác sĩ, thông tin phòng khám và một số kiến thức y tế phổ thông. Với các vấn đề sức khỏe cụ thể, bạn nên đặt lịch khám trực tiếp với bác sĩ."
     },
     {
       "tag": "fever",
       "patterns": [
-        "bị sốt phải làm sao", "sốt cao nên làm gì", "triệu chứng sốt",
-        "sốt nhẹ có nguy hiểm không", "cách hạ sốt tại nhà"
+        "bị sốt phải làm sao",
+        "sốt cao nên làm gì",
+        "triệu chứng sốt",
+        "sốt nhẹ có nguy hiểm không",
+        "cách hạ sốt tại nhà",
+        "sốt về đêm",
+        "sốt 39 độ",
+        "đo nhiệt kế thấy sốt",
+        "người nóng sốt ớn lạnh",
+        "sốt kèm đau người",
+        "sốt bao lâu thì khỏi",
+        "người lớn bị sốt phải làm sao",
+        "mình bị sốt hai ngày rồi",
+        "sốt cao liên tục",
+        "bị sốt có nên đi khám không",
+        "mình đang sốt người nóng"
       ],
       "response": "Khi bị sốt, bạn nên nghỉ ngơi, uống nhiều nước, mặc quần áo thoáng mát và có thể chườm ấm để hạ nhiệt. Nếu sốt trên 38.5°C kéo dài, kèm co giật, khó thở hoặc không hạ sau 2-3 ngày, bạn nên đến phòng khám để được bác sĩ thăm khám trực tiếp."
     },
     {
       "tag": "sore_throat",
       "patterns": [
-        "đau họng phải làm sao", "viêm họng có nguy hiểm không",
-        "bị đau rát cổ họng", "ho và đau họng"
+        "đau họng phải làm sao",
+        "viêm họng có nguy hiểm không",
+        "bị đau rát cổ họng",
+        "ho và đau họng",
+        "rát họng nuốt đau",
+        "họng đỏ sưng amidan",
+        "viêm amidan",
+        "khàn tiếng mất giọng",
+        "nuốt nước bọt đau",
+        "cổ họng ngứa vướng",
+        "mình bị đau họng và nuốt khó",
+        "họng sưng đau",
+        "đau họng ho khan",
+        "viêm họng lâu ngày"
       ],
       "response": "Đau họng thường do viêm họng, cảm cúm hoặc thay đổi thời tiết. Bạn nên súc miệng nước muối ấm, uống nhiều nước ấm, giữ ấm cổ họng. Nếu đau họng kéo dài trên 5-7 ngày, sốt cao hoặc khó nuốt, bạn nên đến khám chuyên khoa Tai Mũi Họng."
     },
     {
       "tag": "headache",
       "patterns": [
-        "đau đầu phải làm sao", "nhức đầu thường xuyên", "đau nửa đầu",
-        "chóng mặt đau đầu"
+        "đau đầu phải làm sao",
+        "nhức đầu thường xuyên",
+        "đau nửa đầu",
+        "chóng mặt đau đầu",
+        "đau đầu âm ỉ",
+        "đau đầu vùng thái dương",
+        "nhức đầu buổi sáng",
+        "đau đầu khi làm việc máy tính",
+        "đau đầu kèm buồn nôn",
+        "đau đầu căng thẳng",
+        "đau đầu dữ dội phải làm sao",
+        "nhức đầu liên tục",
+        "đau đầu một bên",
+        "đau đầu hoa mắt"
       ],
       "response": "Đau đầu có thể do căng thẳng, mất ngủ, thiếu nước hoặc nhiều nguyên nhân khác. Bạn nên nghỉ ngơi ở nơi yên tĩnh, uống đủ nước và tránh dùng thiết bị điện tử liên tục. Nếu đau đầu dữ dội, kéo dài hoặc kèm theo mờ mắt, nôn ói, bạn nên đến khám sớm để được chẩn đoán chính xác."
     },
     {
       "tag": "stomachache",
       "patterns": [
-        "đau bụng phải làm sao", "đau dạ dày", "đầy bụng khó tiêu",
-        "buồn nôn đau bụng", "tiêu chảy nên làm gì"
+        "đau bụng phải làm sao",
+        "đau dạ dày",
+        "đầy bụng khó tiêu",
+        "buồn nôn đau bụng",
+        "đau thượng vị",
+        "đau bụng dưới",
+        "ăn xong bị đau bụng",
+        "bụng sôi ọc ọc",
+        "đau bụng quanh rốn",
+        "đau bụng âm ỉ sau khi ăn",
+        "đau bụng quặn từng cơn",
+        "đau vùng bụng trên",
+        "bụng đau khó chịu"
       ],
       "response": "Đau bụng nhẹ có thể do rối loạn tiêu hóa hoặc ăn uống không phù hợp, bạn nên ăn nhẹ, tránh đồ cay nóng nhiều dầu mỡ và uống đủ nước. Nếu đau bụng dữ dội, kéo dài, kèm sốt cao hoặc nôn ói nhiều, bạn cần đến phòng khám ngay để được kiểm tra kịp thời."
     },
     {
       "tag": "skin_rash",
       "patterns": [
-        "nổi mẩn ngứa", "da bị dị ứng", "phát ban ngoài da", "nổi mụn ngứa"
+        "nổi mẩn ngứa",
+        "da bị dị ứng",
+        "phát ban ngoài da",
+        "nổi mụn ngứa",
+        "da nổi mề đay",
+        "ngứa khắp người",
+        "da đỏ ngứa rát",
+        "nổi ban đỏ",
+        "dị ứng da do mỹ phẩm",
+        "bị chàm da",
+        "mình bị nổi mề đay",
+        "nổi mẩn đỏ khắp người",
+        "da ngứa nổi nốt đỏ",
+        "nổi ban trên da"
       ],
       "response": "Các vấn đề về da như mẩn ngứa, phát ban có thể do dị ứng thời tiết, thực phẩm hoặc mỹ phẩm. Bạn nên tránh gãi mạnh, giữ vùng da sạch và khô thoáng. Nếu tình trạng không cải thiện sau vài ngày hoặc lan rộng, bạn nên đến khám chuyên khoa Da liễu."
     },
     {
       "tag": "back_pain",
       "patterns": [
-        "đau lưng phải làm sao", "đau vai gáy", "đau khớp gối", "nhức mỏi xương khớp"
+        "đau lưng phải làm sao",
+        "đau vai gáy",
+        "đau khớp gối",
+        "nhức mỏi xương khớp",
+        "đau thắt lưng",
+        "đau cổ vai gáy do ngồi máy tính",
+        "đau gối khi lên cầu thang",
+        "cứng khớp buổi sáng",
+        "đau khớp vai",
+        "đau cột sống",
+        "thoát vị đĩa đệm",
+        "đau lưng khi ngồi lâu",
+        "đau lưng dưới",
+        "đau nhức vai gáy",
+        "đau khớp gối khi đi bộ",
+        "đau mỏi lưng cổ"
       ],
       "response": "Đau lưng, đau khớp thường liên quan đến tư thế sinh hoạt hoặc vận động sai cách. Bạn nên hạn chế ngồi/đứng quá lâu một tư thế, tập các bài giãn cơ nhẹ nhàng. Nếu đau kéo dài, tê bì tay chân hoặc ảnh hưởng vận động, bạn nên khám chuyên khoa Cơ xương khớp."
     },
     {
       "tag": "insomnia",
       "patterns": [
-        "mất ngủ phải làm sao", "khó ngủ về đêm", "ngủ không sâu giấc"
+        "mất ngủ phải làm sao",
+        "khó ngủ về đêm",
+        "ngủ không sâu giấc",
+        "trằn trọc không ngủ được",
+        "hay thức giấc nửa đêm",
+        "ngủ ít nên mệt",
+        "thức trắng đêm",
+        "làm sao để ngủ ngon",
+        "mình bị mất ngủ nhiều đêm",
+        "khó đi vào giấc ngủ",
+        "ngủ không ngon giấc",
+        "thức giấc lúc 3 giờ sáng"
       ],
       "response": "Để cải thiện giấc ngủ, bạn nên hạn chế dùng điện thoại trước khi ngủ, giữ phòng ngủ yên tĩnh và đi ngủ đúng giờ. Nếu tình trạng mất ngủ kéo dài trên 2 tuần và ảnh hưởng đến sinh hoạt, bạn nên trao đổi với bác sĩ để được tư vấn phù hợp."
     },
     {
       "tag": "when_to_see_doctor",
       "patterns": [
-        "khi nào nên đi khám bác sĩ", "triệu chứng nào cần khám ngay",
-        "dấu hiệu nguy hiểm cần đi viện"
+        "khi nào nên đi khám bác sĩ",
+        "triệu chứng nào cần khám ngay",
+        "dấu hiệu nguy hiểm cần đi viện",
+        "bao giờ thì cần đi khám",
+        "triệu chứng nặng cần đến phòng khám ngay",
+        "có nên đi khám không",
+        "khi nào cần nhập viện",
+        "khi nào cần khám gấp",
+        "khi nào cần nhập viện gấp",
+        "triệu chứng nào là nguy hiểm",
+        "bệnh nặng đến mức nào thì đi khám",
+        "có nên đi khám ngay không"
       ],
       "response": "Bạn nên đến khám ngay nếu có các dấu hiệu như: sốt cao không hạ, khó thở, đau ngực, nôn ói liên tục, chảy máu bất thường, hoặc các triệu chứng kéo dài không thuyên giảm sau vài ngày tự chăm sóc tại nhà."
     },
     {
       "tag": "nutrition_advice",
       "patterns": [
-        "ăn uống thế nào cho tốt", "chế độ dinh dưỡng hợp lý", "nên ăn gì để khỏe mạnh"
+        "ăn uống thế nào cho tốt",
+        "chế độ dinh dưỡng hợp lý",
+        "nên ăn gì để khỏe mạnh",
+        "nên ăn gì khi bị ốm",
+        "thực đơn lành mạnh",
+        "bổ sung vitamin thế nào",
+        "uống bao nhiêu nước một ngày",
+        "ăn kiêng thế nào cho đúng",
+        "chế độ ăn cho người cao tuổi",
+        "ăn gì cho khỏe",
+        "nên bổ sung gì mỗi ngày",
+        "chế độ ăn uống lành mạnh",
+        "uống nước bao nhiêu là đủ"
       ],
       "response": "Một chế độ ăn cân bằng nên có đủ rau xanh, trái cây, đạm từ thịt cá và uống đủ 1.5-2 lít nước mỗi ngày. Hạn chế đồ ăn nhiều dầu mỡ, đường và muối. Nếu bạn có bệnh lý nền, nên hỏi ý kiến bác sĩ để có chế độ dinh dưỡng phù hợp riêng."
     },
     {
       "tag": "emergency_advice",
       "patterns": [
-        "cấp cứu ở đâu", "trường hợp khẩn cấp phải gọi ai", "tai nạn cần làm gì"
+        "cấp cứu ở đâu",
+        "trường hợp khẩn cấp phải gọi ai",
+        "tai nạn cần làm gì",
+        "số điện thoại cấp cứu",
+        "gọi 115",
+        "có người bị ngất phải làm gì",
+        "bị bỏng xử lý sao",
+        "sơ cứu khi chảy máu",
+        "người nhà khó thở đột ngột",
+        "bị tai nạn giao thông",
+        "gọi cấp cứu số mấy",
+        "số cấp cứu là bao nhiêu",
+        "tình huống nguy hiểm phải làm gì",
+        "người thân ngất xỉu"
       ],
       "response": "Trong trường hợp khẩn cấp đe dọa tính mạng (khó thở nặng, ngất xỉu, chảy máu nhiều, tai nạn nghiêm trọng...), bạn nên gọi ngay 115 (cấp cứu) hoặc đến cơ sở y tế/bệnh viện gần nhất, không nên chỉ chờ tư vấn qua chatbot."
+    },
+    {
+      "tag": "affirm",
+      "patterns": [
+        "vâng",
+        "dạ vâng ạ",
+        "ok bạn",
+        "được rồi",
+        "đồng ý",
+        "đúng rồi",
+        "chính xác",
+        "có nhé",
+        "vâng đúng rồi",
+        "ừ được",
+        "ok nhé",
+        "đúng vậy ạ"
+      ],
+      "response": "Vâng ạ! Bạn cần tôi hỗ trợ thêm điều gì không?"
+    },
+    {
+      "tag": "deny",
+      "patterns": [
+        "không cần đâu",
+        "thôi không sao",
+        "không phải vậy",
+        "không có gì thêm",
+        "không ạ",
+        "chưa cần",
+        "không phải đâu",
+        "thôi khỏi",
+        "mình không cần nữa",
+        "không đâu ạ"
+      ],
+      "response": "Dạ không sao ạ. Nếu cần hỗ trợ gì thêm, bạn cứ nhắn cho tôi nhé!"
+    },
+    {
+      "tag": "contact_staff",
+      "patterns": [
+        "tôi muốn gặp nhân viên",
+        "cho tôi nói chuyện với lễ tân",
+        "chuyển cho người thật",
+        "chatbot trả lời sai rồi",
+        "tôi cần hỗ trợ trực tiếp",
+        "tôi muốn khiếu nại",
+        "góp ý về dịch vụ",
+        "cho mình gặp nhân viên hỗ trợ",
+        "kết nối với tổng đài viên",
+        "tôi muốn phản ánh với quản lý",
+        "nhờ người thật trả lời giúp"
+      ],
+      "response": "Nếu bạn cần hỗ trợ trực tiếp hoặc muốn góp ý, vui lòng liên hệ lễ tân phòng khám qua hotline 1900 1234 hoặc đến quầy tiếp đón trong giờ làm việc. Tôi sẽ ghi nhận phản hồi của bạn để cải thiện."
+    },
+    {
+      "tag": "out_of_scope_diagnosis",
+      "patterns": [
+        "tôi bị bệnh gì vậy",
+        "chẩn đoán giúp tôi",
+        "bạn kê đơn thuốc cho tôi đi",
+        "tôi có bị ung thư không",
+        "cho tôi xin đơn thuốc",
+        "bạn khám bệnh online cho tôi được không",
+        "xem triệu chứng rồi kết luận bệnh giúp tôi",
+        "bạn chẩn đoán bệnh cho mình đi",
+        "đoán xem tôi bị bệnh gì",
+        "bạn có thể kê thuốc cho mình không",
+        "kết luận giúp tôi bị bệnh nặng không"
+      ],
+      "response": "Tôi không thể chẩn đoán bệnh hay kê đơn thuốc, vì cần bác sĩ thăm khám trực tiếp mới đưa ra kết luận chính xác. Bạn có thể đặt lịch khám với bác sĩ phù hợp, hoặc cho tôi biết triệu chứng để tôi gợi ý chuyên khoa nên khám."
+    },
+    {
+      "tag": "out_of_scope_other",
+      "patterns": [
+        "hôm nay thời tiết thế nào",
+        "kể chuyện cười đi",
+        "giá vàng hôm nay",
+        "bạn biết hát không",
+        "tỉ số bóng đá hôm qua",
+        "dịch giúp tôi sang tiếng anh",
+        "tối nay ăn gì",
+        "gợi ý quán ăn ngon",
+        "viết bài thơ giúp tôi",
+        "tính giúp tôi 2 cộng 2",
+        "ai là tổng thống mỹ",
+        "chơi game không"
+      ],
+      "response": "Xin lỗi, tôi chỉ hỗ trợ các nội dung liên quan đến phòng khám: chuyên khoa, bác sĩ, đặt lịch, hóa đơn và kiến thức y tế phổ thông. Bạn cần hỗ trợ nội dung nào trong số này ạ?"
+    },
+    {
+      "tag": "clinic_hours",
+      "patterns": [
+        "phòng khám mở cửa lúc mấy giờ",
+        "giờ làm việc của phòng khám",
+        "mấy giờ phòng khám đóng cửa",
+        "phòng khám có làm việc chủ nhật không",
+        "phòng khám nghỉ ngày nào",
+        "cuối tuần phòng khám có mở không",
+        "phòng khám làm việc ca sáng ca chiều thế nào",
+        "ngày lễ phòng khám có khám không",
+        "phòng khám mở cửa sáng mấy giờ",
+        "giờ khám buổi chiều bắt đầu lúc nào",
+        "thứ bảy phòng khám có làm không",
+        "giờ hành chính của phòng khám"
+      ],
+      "response": "Phòng khám làm việc từ thứ 2 đến thứ 7: ca sáng 7:30 - 11:30, ca chiều 13:30 - 17:00. Chủ nhật và ngày lễ phòng khám nghỉ. Giờ làm việc của từng bác sĩ có thể khác nhau, bạn nên xem lịch bác sĩ khi đặt lịch."
+    },
+    {
+      "tag": "clinic_address",
+      "patterns": [
+        "phòng khám ở đâu",
+        "địa chỉ phòng khám",
+        "đường đi đến phòng khám",
+        "phòng khám nằm ở quận nào",
+        "chỉ đường tới phòng khám giúp tôi",
+        "phòng khám gần trạm xe buýt nào",
+        "cho xin địa chỉ để đến khám",
+        "phòng khám nằm ở đường nào",
+        "địa chỉ cụ thể của phòng khám là gì",
+        "phòng khám ở tỉnh nào thành phố nào",
+        "đi đến phòng khám bằng xe buýt thế nào",
+        "vị trí phòng khám trên bản đồ"
+      ],
+      "response": "Phòng khám nằm tại số 1 Đường Sức Khỏe, Hà Nội (địa chỉ minh họa). Bạn có thể tìm 'Phòng khám' trên Google Maps để được chỉ đường, hoặc gọi hotline 1900 1234 để được hướng dẫn."
+    },
+    {
+      "tag": "clinic_contact",
+      "patterns": [
+        "số điện thoại phòng khám",
+        "hotline phòng khám",
+        "email liên hệ phòng khám",
+        "làm sao để liên lạc với phòng khám",
+        "cho xin số điện thoại lễ tân",
+        "tôi muốn gọi điện cho phòng khám",
+        "số hotline của phòng khám là gì",
+        "gọi điện cho phòng khám số nào",
+        "cho mình xin email phòng khám",
+        "thông tin liên hệ của phòng khám",
+        "zalo của phòng khám"
+      ],
+      "response": "Bạn có thể liên hệ phòng khám qua hotline 1900 1234 hoặc email lienhe@phongkham.vn trong giờ làm việc."
+    },
+    {
+      "tag": "clinic_services",
+      "patterns": [
+        "phòng khám có những dịch vụ gì",
+        "phòng khám khám được những bệnh nào",
+        "dịch vụ của phòng khám gồm những gì",
+        "phòng khám có khám tổng quát không",
+        "phòng khám chuyên về gì",
+        "bên bạn có những loại hình khám nào",
+        "phòng khám cung cấp những dịch vụ nào",
+        "bên mình khám được những gì",
+        "phòng khám đa khoa có những dịch vụ gì",
+        "các loại dịch vụ y tế tại đây"
+      ],
+      "response": "Phòng khám cung cấp dịch vụ khám chữa bệnh ngoại trú theo 6 chuyên khoa: Nội tổng quát, Nhi khoa, Da liễu, Tai Mũi Họng, Tim mạch, Cơ xương khớp. Bạn có thể đặt lịch trực tuyến để chọn bác sĩ và khung giờ phù hợp."
+    },
+    {
+      "tag": "clinic_fee",
+      "patterns": [
+        "chi phí khám bệnh là bao nhiêu",
+        "giá khám bệnh",
+        "phí khám của bác sĩ",
+        "khám một lần hết bao nhiêu tiền",
+        "bảng giá dịch vụ",
+        "khám bệnh có đắt không",
+        "tiền khám bao nhiêu",
+        "bảng giá khám của phòng khám thế nào",
+        "phí khám chuyên khoa là bao nhiêu",
+        "khám tim mạch giá bao nhiêu",
+        "giá tiền một lần khám",
+        "chi phí khám nhi khoa",
+        "giá một lần khám da liễu",
+        "giá khám từng chuyên khoa"
+      ],
+      "response": "Chi phí khám phụ thuộc vào chuyên khoa và dịch vụ phát sinh trong buổi khám. Hóa đơn sẽ được lập sau khi bác sĩ hoàn tất ca khám; bạn có thể xem chi tiết từng khoản trong mục Hóa đơn. Để biết bảng giá cụ thể, vui lòng liên hệ lễ tân qua hotline 1900 1234."
+    },
+    {
+      "tag": "insurance_bhyt",
+      "patterns": [
+        "phòng khám có nhận bảo hiểm y tế không",
+        "khám bằng thẻ bhyt được không",
+        "bảo hiểm có thanh toán không",
+        "dùng bảo hiểm bảo lãnh được không",
+        "thẻ bảo hiểm y tế có dùng được không",
+        "phòng khám có dùng thẻ bảo hiểm y tế không",
+        "có áp dụng bảo hiểm y tế không",
+        "khám có được bảo hiểm chi trả không",
+        "bhyt có dùng được ở đây không"
+      ],
+      "response": "Hiện hệ thống chưa hỗ trợ thanh toán qua bảo hiểm y tế. Bạn vui lòng liên hệ lễ tân qua hotline 1900 1234 để được tư vấn chi tiết về việc áp dụng bảo hiểm."
+    },
+    {
+      "tag": "lab_test_scope",
+      "patterns": [
+        "phòng khám có xét nghiệm máu không",
+        "chụp x quang ở đâu",
+        "có siêu âm không",
+        "làm xét nghiệm có cần đặt lịch không",
+        "tôi muốn chụp ct mri",
+        "kết quả xét nghiệm bao lâu có",
+        "bên mình có chụp x quang không",
+        "phòng khám có làm xét nghiệm không",
+        "có chụp cộng hưởng từ không",
+        "làm siêu âm ở phòng khám được không",
+        "đo điện tim ở đâu"
+      ],
+      "response": "Hệ thống hiện chưa quản lý các dịch vụ xét nghiệm và chẩn đoán hình ảnh. Nếu bác sĩ chỉ định cận lâm sàng trong buổi khám, bạn sẽ được hướng dẫn nơi thực hiện. Bạn có thể hỏi trực tiếp lễ tân qua hotline 1900 1234."
+    },
+    {
+      "tag": "inpatient_scope",
+      "patterns": [
+        "phòng khám có nhận nằm viện không",
+        "có giường bệnh nội trú không",
+        "tôi cần nhập viện điều trị",
+        "có phòng bệnh nằm lại qua đêm không",
+        "bệnh nhân có được nằm lại viện không",
+        "phòng khám có phòng lưu bệnh không",
+        "có nội trú không",
+        "có nhận bệnh nhân ở lại điều trị không"
+      ],
+      "response": "Phòng khám chỉ cung cấp dịch vụ khám ngoại trú, không có giường bệnh nội trú. Trường hợp cần nhập viện, bác sĩ sẽ tư vấn chuyển bạn đến bệnh viện phù hợp."
+    },
+    {
+      "tag": "buy_medicine",
+      "patterns": [
+        "mua thuốc ở đâu",
+        "phòng khám có bán thuốc không",
+        "nhà thuốc của phòng khám ở đâu",
+        "tôi muốn mua thuốc theo đơn",
+        "lấy thuốc theo đơn bác sĩ ở đâu",
+        "mua thuốc theo toa ở chỗ nào",
+        "phòng khám có nhà thuốc không",
+        "lấy thuốc ở đâu sau khi khám",
+        "mua thuốc bác sĩ kê ở đâu"
+      ],
+      "response": "Hệ thống hiện không quản lý bán thuốc. Sau khi khám, bạn nhận đơn thuốc điện tử trong mục Lịch sử khám bệnh và có thể mua thuốc theo đơn tại nhà thuốc bạn tin tưởng."
+    },
+    {
+      "tag": "list_specialties",
+      "patterns": [
+        "phòng khám có những chuyên khoa nào",
+        "danh sách chuyên khoa",
+        "có bao nhiêu chuyên khoa",
+        "các khoa của phòng khám gồm những gì",
+        "cho tôi xem các chuyên khoa",
+        "bên bạn khám chuyên khoa nào",
+        "phòng khám có những khoa nào",
+        "có khoa nào",
+        "danh mục các chuyên khoa",
+        "liệt kê các khoa của phòng khám",
+        "các khoa khám bệnh",
+        "danh sách các khoa tại phòng khám",
+        "các khoa tại phòng khám"
+      ],
+      "response": "Phòng khám hiện có 6 chuyên khoa: Nội tổng quát, Nhi khoa, Da liễu, Tai Mũi Họng, Tim mạch, Cơ xương khớp. Bạn muốn xem bác sĩ của chuyên khoa nào ạ?"
+    },
+    {
+      "tag": "specialty_internal",
+      "patterns": [
+        "nội tổng quát khám những bệnh gì",
+        "khoa nội tổng quát là gì",
+        "khám nội tổng quát gồm những gì",
+        "khám sức khỏe tổng quát ở khoa nào",
+        "khám sức khỏe định kỳ",
+        "khi nào nên khám nội tổng quát",
+        "khoa nội tổng quát chữa những gì",
+        "nội tổng quát là khoa gì",
+        "chưa biết khám khoa nào thì chọn nội tổng quát được không"
+      ],
+      "response": "Nội tổng quát khám và điều trị các bệnh thường gặp như cảm cúm, rối loạn tiêu hóa, huyết áp, tiểu đường, mệt mỏi kéo dài... và là nơi phù hợp để khám sức khỏe tổng quát khi bạn chưa rõ nên chọn chuyên khoa nào."
+    },
+    {
+      "tag": "specialty_pediatrics",
+      "patterns": [
+        "nhi khoa khám cho trẻ mấy tuổi",
+        "khoa nhi khám những bệnh gì",
+        "khám nhi cho bé ở đâu",
+        "phòng khám có khám trẻ em không",
+        "con tôi cần khám chuyên khoa nhi",
+        "khoa nhi chữa những bệnh gì",
+        "nhi khoa nhận trẻ bao nhiêu tuổi",
+        "trẻ sơ sinh có khám ở nhi khoa không"
+      ],
+      "response": "Nhi khoa chăm sóc sức khỏe cho trẻ em, khám các bệnh thường gặp như sốt, ho, viêm họng, tiêu hóa, dị ứng ở trẻ... Bạn nên đặt lịch cho bé và đi cùng người giám hộ."
+    },
+    {
+      "tag": "specialty_dermatology",
+      "patterns": [
+        "da liễu khám những bệnh gì",
+        "khoa da liễu là gì",
+        "khám da liễu cho mụn và dị ứng",
+        "bệnh về da khám ở khoa nào",
+        "khám da liễu có cần chuẩn bị gì không",
+        "khoa da liễu chữa những gì",
+        "da liễu là khoa gì",
+        "da liễu có chữa nấm da không"
+      ],
+      "response": "Da liễu khám và điều trị các bệnh về da, tóc, móng như mụn, viêm da, mề đay, nấm da, chàm, dị ứng da... Khi đi khám, bạn nên để da tự nhiên, không bôi thuốc hay mỹ phẩm quá nhiều trước giờ khám."
+    },
+    {
+      "tag": "specialty_ent",
+      "patterns": [
+        "tai mũi họng khám những bệnh gì",
+        "khoa tai mũi họng là gì",
+        "viêm xoang khám khoa nào",
+        "ù tai khám ở đâu",
+        "ngạt mũi kéo dài nên khám khoa nào",
+        "khoa tai mũi họng chữa những gì",
+        "tai mũi họng là khoa gì",
+        "tai mũi họng có khám viêm amidan không"
+      ],
+      "response": "Tai Mũi Họng khám và điều trị các bệnh về tai, mũi, họng như viêm họng, viêm amidan, viêm xoang, viêm mũi dị ứng, ù tai, nghe kém..."
+    },
+    {
+      "tag": "specialty_cardiology",
+      "patterns": [
+        "tim mạch khám những bệnh gì",
+        "khoa tim mạch là gì",
+        "khám tim mạch gồm những gì",
+        "huyết áp cao khám khoa nào",
+        "khi nào nên khám tim mạch",
+        "khoa tim mạch chữa những gì",
+        "tim mạch là khoa gì",
+        "khoa tim mạch khám những triệu chứng nào"
+      ],
+      "response": "Tim mạch khám và theo dõi các vấn đề về tim và mạch máu như tăng huyết áp, đau thắt ngực, rối loạn nhịp tim, mỡ máu cao... Người có tiền sử tim mạch trong gia đình nên khám định kỳ."
+    },
+    {
+      "tag": "specialty_musculoskeletal",
+      "patterns": [
+        "cơ xương khớp khám những bệnh gì",
+        "khoa cơ xương khớp là gì",
+        "thoái hóa khớp khám khoa nào",
+        "khám cơ xương khớp có cần chụp phim không",
+        "bệnh gout khám ở đâu",
+        "khoa cơ xương khớp chữa những gì",
+        "cơ xương khớp là khoa gì",
+        "khoa xương khớp chữa thoát vị đĩa đệm không"
+      ],
+      "response": "Cơ xương khớp khám và điều trị các bệnh về xương, khớp, cơ và cột sống như thoái hóa khớp, thoát vị đĩa đệm, viêm khớp, gout, đau vai gáy... Bạn nên mang theo kết quả chẩn đoán hình ảnh cũ (nếu có)."
+    },
+    {
+      "tag": "which_specialty",
+      "patterns": [
+        "đau đầu nên khám khoa nào",
+        "bị đau lưng đi khám chuyên khoa gì",
+        "triệu chứng này nên khám chuyên khoa nào",
+        "tôi không biết nên chọn khoa nào",
+        "ho kéo dài khám chuyên khoa nào",
+        "đau ngực khám khoa nào",
+        "nổi mẩn đi khám khoa gì",
+        "con bị sốt khám khoa nào",
+        "đau họng thì khám chuyên khoa nào",
+        "đau họng thì nên đi khoa nào",
+        "ho thì đi khoa nào",
+        "sốt khám khoa gì",
+        "đau bụng đi khoa nào",
+        "nổi mụn đi khoa nào",
+        "tim đập nhanh nên đi khoa nào",
+        "đau khớp nên đi khoa nào",
+        "mệt mỏi nên đi khoa nào",
+        "đau đầu chóng mặt đi khoa nào",
+        "triệu chứng này đi khoa nào",
+        "ho nhiều thì khám khoa nào",
+        "triệu chứng ho khám khoa nào"
+      ],
+      "response": "Gợi ý chung: sốt, mệt mỏi, rối loạn tiêu hóa, chưa rõ nguyên nhân - Nội tổng quát; đau họng, nghẹt mũi, viêm xoang, ù tai - Tai Mũi Họng; đau ngực, hồi hộp, huyết áp - Tim mạch; mẩn ngứa, mụn, dị ứng da - Da liễu; đau lưng, đau khớp, đau vai gáy - Cơ xương khớp; trẻ em - Nhi khoa. Nếu chưa chắc chắn, bạn có thể chọn Nội tổng quát để bác sĩ hướng dẫn tiếp."
+    },
+    {
+      "tag": "find_doctor",
+      "type": "dynamic",
+      "action": "get_doctors_by_specialty",
+      "patterns": [
+        "có bác sĩ tim mạch không",
+        "danh sách bác sĩ của phòng khám",
+        "bác sĩ nào khám da liễu",
+        "cho tôi xem bác sĩ nhi khoa",
+        "phòng khám có những bác sĩ nào",
+        "tìm bác sĩ tai mũi họng",
+        "bác sĩ nào giỏi về cơ xương khớp",
+        "có bác sĩ nữ không",
+        "bác sĩ nào khám tim mạch",
+        "danh sách bác sĩ tim mạch",
+        "tôi muốn khám với bác sĩ da liễu",
+        "bác sĩ khoa nội tổng quát là ai",
+        "cho mình xem các bác sĩ nhi",
+        "phòng khám có bác sĩ chuyên khoa tai mũi họng không",
+        "có bác sĩ nam không",
+        "tên các bác sĩ hiện có"
+      ],
+      "response": "Các bác sĩ phù hợp với yêu cầu của bạn: {doctor_list}. Bạn có thể chọn bác sĩ khi đặt lịch khám để xem khung giờ còn trống."
+    },
+    {
+      "tag": "doctor_schedule",
+      "type": "dynamic",
+      "action": "get_doctor_schedule",
+      "patterns": [
+        "lịch làm việc của bác sĩ",
+        "bác sĩ làm việc vào những ngày nào",
+        "bác sĩ nào khám vào thứ bảy",
+        "ca sáng có bác sĩ nào làm việc",
+        "lịch khám của bác sĩ tuần này",
+        "bác sĩ làm việc mấy giờ",
+        "xem lịch trực của bác sĩ",
+        "bác sĩ Hà làm việc những buổi nào",
+        "bác sĩ làm việc thứ mấy trong tuần",
+        "bác sĩ nhi trực ngày nào",
+        "lịch ca sáng ca chiều của bác sĩ",
+        "bác sĩ này làm việc vào thứ mấy"
+      ],
+      "response": "Lịch làm việc của bác sĩ {doctor_name}: {schedule}. Bạn có thể đặt lịch để xem các khung giờ còn trống cụ thể."
+    },
+    {
+      "tag": "doctor_on_leave",
+      "type": "dynamic",
+      "action": "get_doctor_leaves",
+      "patterns": [
+        "bác sĩ có nghỉ ngày mai không",
+        "hôm nay bác sĩ nào nghỉ",
+        "bác sĩ nghỉ phép khi nào",
+        "tuần sau bác sĩ có đi làm không",
+        "bác sĩ nghỉ vào ngày tôi đặt lịch",
+        "bác sĩ nghỉ phép hôm nào vậy",
+        "bác sĩ nghỉ những ngày nào trong tháng",
+        "bác sĩ có đi làm vào thứ hai không",
+        "ngày mai bác sĩ có nghỉ không"
+      ],
+      "response": "Các ngày nghỉ sắp tới của bác sĩ {doctor_name}: {leave_days}. Khi bác sĩ nghỉ, hệ thống sẽ không cho đặt lịch vào ngày đó."
+    },
+    {
+      "tag": "doctor_available_today",
+      "type": "dynamic",
+      "action": "get_doctors_today",
+      "patterns": [
+        "hôm nay có bác sĩ nào đang khám không",
+        "bây giờ có bác sĩ nào trống không",
+        "hôm nay đến khám được không",
+        "hôm nay còn bác sĩ nào còn chỗ",
+        "khám trong ngày hôm nay được không",
+        "hôm nay có bác sĩ nào khám",
+        "hôm nay bác sĩ nào đang làm việc",
+        "hôm nay có ai khám bệnh không",
+        "hôm nay phòng khám có bác sĩ trực không"
+      ],
+      "response": "Hôm nay các bác sĩ đang làm việc: {doctor_list}. Bạn nên đặt lịch trước để được sắp xếp khung giờ phù hợp."
+    },
+    {
+      "tag": "doctor_info",
+      "type": "dynamic",
+      "action": "get_doctor_info",
+      "patterns": [
+        "bác sĩ này có kinh nghiệm mấy năm",
+        "trình độ của bác sĩ",
+        "bác sĩ tốt nghiệp ở đâu",
+        "cho tôi biết thông tin về bác sĩ",
+        "học vị của bác sĩ là gì",
+        "bác sĩ này thuộc chuyên khoa nào",
+        "bác sĩ này bao nhiêu năm kinh nghiệm",
+        "bác sĩ có bằng cấp gì",
+        "kinh nghiệm làm việc của bác sĩ",
+        "bác sĩ có học vị tiến sĩ không"
+      ],
+      "response": "Thông tin bác sĩ {doctor_name}: chuyên khoa {specialty}, học vị {degree}, kinh nghiệm {experience} năm."
+    },
+    {
+      "tag": "choose_doctor_advice",
+      "patterns": [
+        "nên chọn bác sĩ nào",
+        "tôi không biết chọn bác sĩ nào",
+        "bác sĩ nào phù hợp với tôi",
+        "chọn bác sĩ sao cho đúng",
+        "tư vấn giúp tôi chọn bác sĩ",
+        "làm sao chọn được bác sĩ phù hợp",
+        "tư vấn giúp mình nên khám bác sĩ nào",
+        "nên khám bác sĩ nam hay bác sĩ nữ"
+      ],
+      "response": "Bạn nên chọn bác sĩ theo chuyên khoa phù hợp với triệu chứng, sau đó xem thông tin kinh nghiệm và lịch làm việc để chọn người phù hợp. Nếu chưa rõ, hãy chọn chuyên khoa Nội tổng quát để được hướng dẫn."
+    },
+    {
+      "tag": "book_appointment",
+      "patterns": [
+        "tôi muốn đặt lịch khám",
+        "đặt lịch khám giúp tôi",
+        "đăng ký khám bệnh",
+        "tôi muốn khám bệnh",
+        "làm sao để đặt lịch khám",
+        "hướng dẫn đặt lịch khám online",
+        "đặt hẹn với bác sĩ",
+        "tôi muốn hẹn khám vào tuần sau",
+        "dat lich kham",
+        "muốn đặt lịch hẹn",
+        "cho mình đặt lịch với bác sĩ nhé",
+        "mình muốn đặt hẹn khám bệnh",
+        "đặt lịch online ở đâu",
+        "mình cần đặt lịch khám cho ngày mai",
+        "đặt lịch khám như thế nào",
+        "dat lich hen bac si",
+        "em muốn hẹn bác sĩ khám vào thứ tư",
+        "muốn hẹn bác sĩ khám ngày mai"
+      ],
+      "response": "Để đặt lịch, bạn đăng nhập rồi chọn Đặt lịch khám: chọn chuyên khoa hoặc bác sĩ, chọn ngày, chọn khung giờ còn trống, nhập lý do khám và gửi yêu cầu. Lịch hẹn sẽ ở trạng thái Chờ xác nhận cho đến khi phòng khám xác nhận."
+    },
+    {
+      "tag": "booking_confirm_time",
+      "patterns": [
+        "đặt lịch xong bao lâu thì được xác nhận",
+        "khi nào lịch hẹn được duyệt",
+        "sao chưa thấy xác nhận lịch",
+        "lịch hẹn của tôi chờ xác nhận bao lâu",
+        "bao lâu thì có phản hồi lịch khám",
+        "đặt xong khi nào thì được duyệt lịch",
+        "chờ duyệt lịch mất bao lâu",
+        "gửi yêu cầu rồi bao giờ có kết quả",
+        "lịch chưa được xác nhận",
+        "chưa duyệt lịch mình đặt",
+        "lịch đặt chưa được duyệt"
+      ],
+      "response": "Lịch hẹn sẽ được lễ tân xác nhận trong giờ làm việc, thường trong thời gian ngắn. Bạn sẽ nhận thông báo trong hệ thống khi lịch được xác nhận hoặc từ chối. Nếu chờ quá lâu, hãy gọi hotline 1900 1234."
+    },
+    {
+      "tag": "booking_no_account",
+      "patterns": [
+        "chưa có tài khoản có đặt lịch được không",
+        "đặt lịch không cần đăng ký được không",
+        "tôi không có tài khoản muốn đặt lịch",
+        "đặt lịch qua điện thoại được không",
+        "chưa đăng ký tài khoản thì có đặt lịch được không",
+        "mình không có tài khoản có đặt lịch qua web được không",
+        "đặt lịch không cần tài khoản"
+      ],
+      "response": "Để đặt lịch trực tuyến, bạn cần đăng ký tài khoản (rất nhanh). Nếu không muốn dùng tài khoản, bạn có thể gọi hotline 1900 1234 hoặc đến quầy lễ tân để được đặt lịch giúp."
+    },
+    {
+      "tag": "booking_for_other",
+      "patterns": [
+        "đặt lịch cho con tôi",
+        "đặt lịch giúp người thân",
+        "tôi đặt lịch khám cho bố mẹ",
+        "một tài khoản đặt cho nhiều người được không",
+        "đặt lịch hộ người khác",
+        "mình đặt lịch giúp con gái",
+        "đặt lịch cho mẹ mình",
+        "đặt lịch khám cho em bé",
+        "đặt khám hộ ông bà"
+      ],
+      "response": "Bạn có thể đặt lịch giúp người thân bằng cách ghi rõ tên và lý do khám của người đó trong phần lý do khám. Khi đến khám, vui lòng đi cùng hoặc báo đúng tên người khám cho lễ tân."
+    },
+    {
+      "tag": "walk_in",
+      "patterns": [
+        "đến trực tiếp không đặt lịch có được khám không",
+        "tôi đến khám luôn có cần hẹn trước không",
+        "đi khám không cần đặt lịch được không",
+        "ra quầy đăng ký khám tại chỗ",
+        "đến trực tiếp không hẹn trước được không",
+        "không đặt lịch mà đến thẳng có được không",
+        "đăng ký khám trực tiếp tại quầy được không"
+      ],
+      "response": "Bạn có thể đến quầy lễ tân để đăng ký khám trực tiếp, lễ tân sẽ tạo lịch hẹn giúp bạn tùy theo khung giờ còn trống. Đặt lịch online trước sẽ giúp giảm thời gian chờ."
+    },
+    {
+      "tag": "available_slots",
+      "type": "dynamic",
+      "action": "get_available_slots",
+      "patterns": [
+        "bác sĩ còn khung giờ trống nào",
+        "xem giờ còn trống ngày mai",
+        "ngày 20 còn chỗ khám không",
+        "buổi sáng thứ hai còn giờ nào",
+        "tôi muốn xem khung giờ khám trống",
+        "còn khung giờ nào trống vào sáng mai",
+        "mai bác sĩ còn giờ trống nào",
+        "xem các giờ còn chỗ của bác sĩ",
+        "chiều thứ sáu còn giờ khám không"
+      ],
+      "response": "Các khung giờ còn trống của bác sĩ {doctor_name} ngày {date}: {slots}."
+    },
+    {
+      "tag": "my_appointments",
+      "type": "dynamic",
+      "action": "get_my_appointments",
+      "patterns": [
+        "lịch hẹn của tôi",
+        "xem lịch khám của tôi",
+        "tôi đã đặt lịch chưa",
+        "lịch khám sắp tới của tôi",
+        "kiểm tra trạng thái lịch hẹn của tôi",
+        "tôi có lịch hẹn nào không",
+        "lịch hẹn tôi đặt hôm qua đâu",
+        "mình đang có những lịch hẹn nào",
+        "cho mình xem lịch hẹn đã đặt",
+        "lịch hẹn của mình đến đâu rồi",
+        "mình đã đặt những lịch nào",
+        "tôi đang có mấy cuộc hẹn",
+        "mấy cuộc hẹn sắp tới của tôi"
+      ],
+      "response": "Các lịch hẹn của bạn: {appointments}."
+    },
+    {
+      "tag": "appointment_status_meaning",
+      "patterns": [
+        "chờ xác nhận nghĩa là gì",
+        "trạng thái đã xác nhận là sao",
+        "các trạng thái của lịch hẹn",
+        "trạng thái đang khám nghĩa là gì",
+        "lịch hẹn hoàn thành là gì",
+        "lịch hẹn đang ở trạng thái chờ xác nhận có nghĩa gì",
+        "trạng thái lịch hẹn có những loại nào",
+        "đã xác nhận khác hoàn thành thế nào"
+      ],
+      "response": "Các trạng thái lịch hẹn: Chờ xác nhận (đã gửi yêu cầu, chờ lễ tân duyệt), Đã xác nhận (đã được duyệt), Đang khám (bác sĩ đang khám), Hoàn thành (đã khám xong), Hủy hoặc Từ chối (lịch không được thực hiện)."
+    },
+    {
+      "tag": "cancel_appointment",
+      "patterns": [
+        "tôi muốn hủy lịch hẹn",
+        "hủy lịch khám giúp tôi",
+        "làm sao để hủy lịch",
+        "tôi không đi khám được nữa",
+        "bỏ lịch hẹn ngày mai",
+        "huy lich kham",
+        "mình cần hủy cuộc hẹn hôm thứ sáu",
+        "mình không đến khám được xin hủy lịch",
+        "cho mình hủy lịch đã đặt",
+        "xóa lịch hẹn đã đặt",
+        "hủy lịch ở đâu",
+        "cho em xin hủy hẹn",
+        "xin hủy hẹn chiều nay",
+        "xin hủy lịch hẹn"
+      ],
+      "response": "Bạn vào mục Lịch hẹn của tôi, chọn lịch muốn hủy và nhấn Hủy lịch. Việc hủy chỉ thực hiện được khi lịch còn trong thời gian cho phép. Nếu không tự hủy được, hãy gọi hotline 1900 1234."
+    },
+    {
+      "tag": "reschedule_appointment",
+      "patterns": [
+        "tôi muốn đổi lịch hẹn",
+        "dời lịch khám sang ngày khác",
+        "đổi giờ khám được không",
+        "đổi bác sĩ cho lịch hẹn",
+        "tôi muốn chuyển lịch sang tuần sau",
+        "mình muốn dời cuộc hẹn sang chiều",
+        "đổi cuộc hẹn sang ngày khác",
+        "mình bận xin đổi lịch hẹn",
+        "chuyển lịch khám sang bác sĩ khác",
+        "doi lich kham"
+      ],
+      "response": "Để đổi lịch, bạn có thể hủy lịch cũ rồi đặt lịch mới với ngày giờ hoặc bác sĩ mong muốn, hoặc liên hệ lễ tân để được điều chỉnh. Việc đổi lịch chỉ áp dụng khi còn trong thời gian quy định."
+    },
+    {
+      "tag": "cancel_policy",
+      "patterns": [
+        "hủy lịch trước bao lâu thì được",
+        "hủy lịch có mất phí không",
+        "quy định hủy lịch hẹn",
+        "hủy sát giờ khám có được không",
+        "thời gian cho phép hủy lịch",
+        "hủy muộn thì có bị phạt không",
+        "hủy trễ có sao không",
+        "hủy lịch trong ngày được không",
+        "phải hủy trước mấy tiếng"
+      ],
+      "response": "Bạn nên hủy hoặc đổi lịch càng sớm càng tốt để phòng khám sắp xếp cho người khác. Thời gian cho phép hủy được hiển thị tại mục Lịch hẹn của tôi; hủy sát giờ có thể không thực hiện được trên hệ thống, khi đó vui lòng gọi hotline 1900 1234."
+    },
+    {
+      "tag": "missed_appointment",
+      "patterns": [
+        "tôi lỡ không đến khám đúng hẹn",
+        "đến muộn so với giờ hẹn có sao không",
+        "quên lịch hẹn thì sao",
+        "tôi đến trễ 15 phút có được khám không",
+        "bỏ lỡ buổi khám phải làm sao",
+        "mình đến muộn hơn giờ hẹn",
+        "mình quên mất lịch hẹn rồi",
+        "lỡ hẹn thì đặt lại thế nào",
+        "tôi đến trễ so với lịch hẹn",
+        "đến trễ lịch hẹn"
+      ],
+      "response": "Nếu bạn lỡ hẹn hoặc đến muộn, hãy liên hệ lễ tân để được sắp xếp lại khung giờ phù hợp. Để thuận tiện, bạn nên đến sớm hơn giờ hẹn khoảng 10-15 phút."
+    },
+    {
+      "tag": "appointment_rejected",
+      "patterns": [
+        "tại sao lịch hẹn của tôi bị từ chối",
+        "lịch khám bị hủy bởi phòng khám",
+        "vì sao không được xác nhận lịch",
+        "lịch hẹn bị từ chối phải làm sao",
+        "vì sao lịch hẹn của mình bị từ chối",
+        "lịch bị từ chối thì làm gì",
+        "lý do lịch hẹn không được duyệt"
+      ],
+      "response": "Lịch hẹn có thể bị từ chối khi bác sĩ nghỉ, khung giờ bị trùng hoặc cần điều chỉnh. Bạn vui lòng xem thông báo để biết lý do và đặt lại lịch với khung giờ khác."
+    },
+    {
+      "tag": "followup_visit",
+      "type": "dynamic",
+      "action": "get_followup_date",
+      "patterns": [
+        "khi nào tôi cần tái khám",
+        "lịch tái khám của tôi",
+        "bác sĩ dặn tái khám ngày nào",
+        "ngày hẹn tái khám là khi nào",
+        "tôi có lịch tái khám không",
+        "bao giờ mình phải quay lại khám lại",
+        "khi nào quay lại tái khám",
+        "hẹn tái khám lần sau là ngày nào",
+        "bác sĩ dặn mấy ngày nữa khám lại",
+        "bao lâu nữa tôi phải tái khám",
+        "còn bao lâu nữa đến ngày tái khám"
+      ],
+      "response": "Ngày tái khám bác sĩ dặn trong lần khám gần nhất của bạn: {follow_up_date}. Bạn có thể đặt lịch tái khám trước để chọn được khung giờ thuận tiện."
+    },
+    {
+      "tag": "what_to_bring",
+      "patterns": [
+        "đi khám cần mang theo gì",
+        "cần chuẩn bị gì trước khi đi khám",
+        "mang giấy tờ gì khi đến khám",
+        "có cần nhịn ăn trước khi khám không",
+        "mang theo đơn thuốc cũ được không",
+        "đến khám cần mang theo gì",
+        "đi khám cần chuẩn bị những giấy tờ gì",
+        "mang cái gì đến buổi khám"
+      ],
+      "response": "Bạn nên mang theo giấy tờ tùy thân, các đơn thuốc và kết quả khám, xét nghiệm trước đây (nếu có) và nói rõ các thuốc đang dùng hoặc tiền sử dị ứng. Với các trường hợp cần nhịn ăn, bác sĩ sẽ dặn riêng."
+    },
+    {
+      "tag": "arrive_early_waiting",
+      "patterns": [
+        "nên đến sớm bao lâu trước giờ hẹn",
+        "đến khám có phải chờ lâu không",
+        "thời gian chờ khám là bao lâu",
+        "khám một lần mất bao lâu",
+        "mỗi lần khám kéo dài bao lâu",
+        "đến sớm trước giờ hẹn bao lâu",
+        "mỗi ca khám mất khoảng bao lâu",
+        "chờ đến lượt có lâu không"
+      ],
+      "response": "Bạn nên đến sớm khoảng 10-15 phút để làm thủ tục. Mỗi lượt khám thường kéo dài theo khung giờ đã đặt (thường khoảng 30 phút), và việc đặt lịch trước giúp bạn hạn chế phải chờ lâu."
+    },
+    {
+      "tag": "medical_history",
+      "type": "dynamic",
+      "action": "get_my_medical_records",
+      "patterns": [
+        "xem lịch sử khám bệnh của tôi",
+        "hồ sơ bệnh án của tôi",
+        "các lần khám trước của tôi",
+        "kết quả khám lần trước",
+        "chẩn đoán lần khám gần nhất của tôi",
+        "tôi đã khám những gì trước đây",
+        "cho mình xem lại các lần khám trước",
+        "xem hồ sơ khám bệnh cũ",
+        "lịch sử khám bệnh",
+        "kết quả khám bệnh trước đây của mình"
+      ],
+      "response": "Lịch sử khám bệnh gần đây của bạn: {records}. Bạn có thể xem chi tiết tại mục Lịch sử khám bệnh."
+    },
+    {
+      "tag": "my_prescription",
+      "type": "dynamic",
+      "action": "get_my_prescription",
+      "patterns": [
+        "đơn thuốc của tôi",
+        "bác sĩ kê cho tôi thuốc gì",
+        "xem lại đơn thuốc lần trước",
+        "tôi uống thuốc gì theo đơn",
+        "đơn thuốc gần nhất của tôi",
+        "đơn thuốc bác sĩ cho mình lần trước là gì",
+        "xem lại thuốc đã được kê",
+        "mình được kê những thuốc nào",
+        "toa thuốc của mình"
+      ],
+      "response": "Đơn thuốc gần nhất của bạn: {prescription}. Hãy dùng thuốc đúng liều và hướng dẫn của bác sĩ."
+    },
+    {
+      "tag": "medical_record_privacy",
+      "patterns": [
+        "hồ sơ bệnh án có được bảo mật không",
+        "ai có thể xem thông tin sức khỏe của tôi",
+        "thông tin cá nhân của tôi có an toàn không",
+        "bác sĩ nào xem được hồ sơ của tôi",
+        "hồ sơ của mình có ai khác xem được không",
+        "thông tin bệnh án có bị lộ không",
+        "dữ liệu sức khỏe của tôi có được bảo mật không"
+      ],
+      "response": "Hồ sơ bệnh án của bạn được bảo mật. Chỉ bạn, bác sĩ trực tiếp khám cho bạn và quản trị viên được cấp quyền mới truy cập được thông tin này."
+    },
+    {
+      "tag": "how_to_take_medicine",
+      "patterns": [
+        "uống thuốc sau ăn là sao",
+        "uống thuốc trước hay sau bữa ăn",
+        "quên uống thuốc thì làm sao",
+        "có nên uống thuốc với sữa không",
+        "uống thuốc cách nhau bao lâu",
+        "uống thuốc lúc đói được không",
+        "thuốc này uống trước ăn hay sau ăn",
+        "uống thuốc như thế nào cho đúng",
+        "uống thuốc ngày mấy lần",
+        "quên liều thuốc thì sao",
+        "uống thuốc vào lúc nào trong ngày",
+        "thuốc uống vào buổi nào"
+      ],
+      "response": "Hãy dùng thuốc đúng theo hướng dẫn trên đơn của bác sĩ hoặc trên nhãn thuốc. 'Sau ăn' thường là sau bữa ăn khoảng 30 phút. Nếu quên một liều, không tự uống gấp đôi, nên hỏi bác sĩ hoặc dược sĩ để được hướng dẫn cụ thể."
+    },
+    {
+      "tag": "medicine_side_effects",
+      "patterns": [
+        "thuốc có tác dụng phụ không",
+        "uống thuốc xong bị buồn nôn",
+        "thuốc gây buồn ngủ không",
+        "uống thuốc xong nổi mẩn",
+        "tác dụng không mong muốn của thuốc",
+        "uống thuốc xong thấy ngứa người",
+        "thuốc làm mình buồn ngủ",
+        "uống thuốc bị đau bụng có sao không",
+        "uống thuốc xong bị chóng mặt"
+      ],
+      "response": "Một số thuốc có thể gây tác dụng phụ như buồn nôn, buồn ngủ, đau bụng hoặc nổi mẩn. Nếu bạn thấy khó thở, phù mặt, nổi mề đay nhiều hoặc triệu chứng bất thường, hãy ngừng thuốc và đến cơ sở y tế ngay. Với các triệu chứng nhẹ, nên liên hệ bác sĩ đã kê đơn."
+    },
+    {
+      "tag": "medicine_allergy",
+      "patterns": [
+        "tôi bị dị ứng thuốc phải làm sao",
+        "dị ứng penicillin",
+        "có tiền sử dị ứng thuốc có khám được không",
+        "báo bác sĩ về dị ứng thuốc thế nào",
+        "mình dị ứng với một loại kháng sinh",
+        "mình bị dị ứng thuốc có khám được không",
+        "tôi từng bị sốc thuốc"
+      ],
+      "response": "Nếu bạn từng dị ứng với thuốc, hãy thông báo cho bác sĩ trước khi khám và ghi rõ tên thuốc cùng phản ứng đã gặp để tránh bị kê trùng thuốc gây dị ứng."
+    },
+    {
+      "tag": "paracetamol_info",
+      "patterns": [
+        "paracetamol là thuốc gì",
+        "paracetamol dùng để làm gì",
+        "uống thuốc hạ sốt khi nào",
+        "thuốc giảm đau hạ sốt thông dụng",
+        "uống paracetamol có hại gan không",
+        "thuốc hạ sốt uống lúc nào thì phù hợp",
+        "paracetamol có tác dụng gì",
+        "thuốc giảm đau paracetamol dùng thế nào",
+        "có nên uống thuốc hạ sốt liên tục không",
+        "paracetamol uống thế nào",
+        "cách uống paracetamol",
+        "thuốc paracetamol uống ra sao",
+        "uống paracetamol bao nhiêu lần",
+        "liều dùng paracetamol"
+      ],
+      "response": "Paracetamol là thuốc giảm đau, hạ sốt thông dụng. Bạn cần dùng đúng liều ghi trên nhãn hoặc theo chỉ định của bác sĩ, không tự ý dùng quá liều hay kết hợp nhiều thuốc cùng chứa paracetamol. Với trẻ em, hãy hỏi bác sĩ hoặc dược sĩ về liều theo cân nặng."
+    },
+    {
+      "tag": "antibiotic_info",
+      "patterns": [
+        "có nên tự uống kháng sinh không",
+        "kháng sinh uống bao lâu thì ngưng",
+        "uống kháng sinh khi bị cảm có được không",
+        "kháng sinh có cần uống đủ liều không",
+        "kháng sinh có nên tự mua không",
+        "uống kháng sinh khi nào thì dừng",
+        "mình có nên uống kháng sinh khi cảm"
+      ],
+      "response": "Kháng sinh chỉ dùng khi có nhiễm khuẩn và phải theo chỉ định của bác sĩ. Không tự mua uống, không dừng sớm hoặc dùng thừa, vì dễ gây kháng thuốc và tác dụng phụ."
+    },
+    {
+      "tag": "my_invoices",
+      "type": "dynamic",
+      "action": "get_my_invoices",
+      "patterns": [
+        "hóa đơn của tôi",
+        "tôi còn hóa đơn nào chưa thanh toán",
+        "xem hóa đơn khám bệnh",
+        "hóa đơn lần khám gần nhất",
+        "kiểm tra tiền khám tôi cần trả",
+        "khám xong mình cần trả bao nhiêu",
+        "mình nợ bao nhiêu tiền khám",
+        "số tiền mình phải thanh toán",
+        "xem các hóa đơn của mình",
+        "hóa đơn nào mình chưa trả"
+      ],
+      "response": "Các hóa đơn của bạn: {invoices}."
+    },
+    {
+      "tag": "invoice_when_issued",
+      "patterns": [
+        "khi nào có hóa đơn",
+        "khám xong bao lâu thì có hóa đơn",
+        "tại sao chưa thấy hóa đơn",
+        "ai lập hóa đơn cho tôi",
+        "hóa đơn gồm những khoản nào",
+        "bao giờ hóa đơn được tạo",
+        "vì sao khám xong chưa có hóa đơn",
+        "hóa đơn gồm những khoản phí nào"
+      ],
+      "response": "Hóa đơn được lập sau khi bác sĩ hoàn tất ca khám và chuyển lịch hẹn sang Hoàn thành. Bạn sẽ thấy hóa đơn trong mục Hóa đơn, gồm các khoản phí khám và dịch vụ phát sinh."
+    },
+    {
+      "tag": "pay_vnpay",
+      "patterns": [
+        "thanh toán bằng vnpay như thế nào",
+        "hướng dẫn thanh toán online",
+        "tôi muốn thanh toán hóa đơn",
+        "trả tiền qua thẻ ngân hàng được không",
+        "có thanh toán qua qr không",
+        "thanh toán qua vnpay có an toàn không",
+        "trả tiền bằng vnpay làm thế nào",
+        "thanh toán hóa đơn bằng vnpay",
+        "mình muốn trả tiền online",
+        "quét mã qr vnpay thanh toán"
+      ],
+      "response": "Để thanh toán online, bạn vào mục Hóa đơn, chọn hóa đơn chưa thanh toán và nhấn Thanh toán qua VNPAY. Hệ thống sẽ chuyển bạn sang cổng VNPAY để chọn ngân hàng và xác thực OTP; sau khi thành công, hóa đơn được cập nhật Đã thanh toán."
+    },
+    {
+      "tag": "payment_methods",
+      "patterns": [
+        "phòng khám nhận những hình thức thanh toán nào",
+        "trả bằng tiền mặt được không",
+        "có chuyển khoản không",
+        "thanh toán tại quầy được không",
+        "có thanh toán bằng thẻ visa không",
+        "mình trả tiền mặt tại quầy được chứ",
+        "có những cách trả tiền nào",
+        "chuyển khoản ngân hàng được không",
+        "có quẹt thẻ tại quầy không"
+      ],
+      "response": "Bạn có thể thanh toán online qua VNPAY hoặc thanh toán tiền mặt trực tiếp tại quầy lễ tân; lễ tân sẽ xác nhận đã thu tiền trên hệ thống."
+    },
+    {
+      "tag": "payment_failed",
+      "patterns": [
+        "thanh toán thất bại phải làm sao",
+        "bị trừ tiền nhưng hóa đơn chưa cập nhật",
+        "thanh toán lỗi không chuyển trạng thái",
+        "giao dịch vnpay bị hủy",
+        "đã chuyển tiền mà vẫn chờ thanh toán",
+        "bị trừ tiền ngân hàng mà hệ thống vẫn báo chưa thanh toán",
+        "đã thanh toán rồi mà hóa đơn vẫn chưa thanh toán",
+        "trừ tiền hai lần",
+        "vnpay báo lỗi khi thanh toán",
+        "thanh toán xong không thấy cập nhật"
+      ],
+      "response": "Nếu giao dịch thất bại, hóa đơn vẫn ở trạng thái Chờ thanh toán và bạn có thể thanh toán lại. Nếu tài khoản đã bị trừ tiền nhưng hóa đơn chưa cập nhật, hãy lưu mã giao dịch và liên hệ hotline 1900 1234 để được kiểm tra."
+    },
+    {
+      "tag": "refund_policy",
+      "patterns": [
+        "hoàn tiền như thế nào",
+        "tôi muốn hoàn lại tiền khám",
+        "hủy lịch có được trả lại tiền không",
+        "thanh toán nhầm có hoàn tiền không",
+        "mình muốn lấy lại tiền đã thanh toán",
+        "được hoàn tiền không",
+        "chuyển nhầm tiền thì làm sao hoàn"
+      ],
+      "response": "Trường hợp cần hoàn tiền (thanh toán nhầm hoặc lịch khám không thực hiện được), vui lòng liên hệ lễ tân qua hotline 1900 1234 kèm mã hóa đơn để được kiểm tra và hỗ trợ."
+    },
+    {
+      "tag": "wallet_balance",
+      "type": "dynamic",
+      "action": "get_wallet_balance",
+      "patterns": [
+        "số dư ví của tôi",
+        "kiểm tra số dư tài khoản",
+        "trong ví còn bao nhiêu tiền",
+        "xem số dư ví thanh toán",
+        "trong ví của mình còn bao nhiêu",
+        "ví của mình còn bao nhiêu tiền",
+        "số dư hiện tại"
+      ],
+      "response": "Số dư ví thanh toán của bạn hiện là {balance}."
+    },
+    {
+      "tag": "wallet_topup",
+      "patterns": [
+        "nạp tiền vào ví như thế nào",
+        "tôi muốn nạp tiền",
+        "cách nạp tiền vào tài khoản",
+        "ví hết tiền phải nạp sao",
+        "làm sao để nạp thêm tiền vào ví",
+        "nạp tiền ví ở đâu",
+        "mình muốn nạp thêm tiền vào tài khoản"
+      ],
+      "response": "Bạn vào mục Ví thanh toán, chọn Nạp tiền, nhập số tiền cần nạp và làm theo hướng dẫn. Số dư sẽ được cập nhật ngay sau khi nạp thành công."
+    },
+    {
+      "tag": "register_account",
+      "patterns": [
+        "đăng ký tài khoản như thế nào",
+        "tôi muốn tạo tài khoản mới",
+        "làm sao để đăng ký",
+        "đăng ký cần những thông tin gì",
+        "tạo tài khoản bệnh nhân",
+        "mình muốn tạo tài khoản mới",
+        "mình chưa có tài khoản đăng ký thế nào",
+        "đăng ký thành viên"
+      ],
+      "response": "Bạn chọn Đăng ký, nhập họ tên, ngày sinh, giới tính, số điện thoại, địa chỉ cùng thông tin đăng nhập, rồi xác nhận để tạo tài khoản bệnh nhân."
+    },
+    {
+      "tag": "login_issue",
+      "patterns": [
+        "không đăng nhập được",
+        "quên mật khẩu phải làm sao",
+        "đăng nhập báo sai mật khẩu",
+        "lấy lại mật khẩu",
+        "tôi quên tên đăng nhập",
+        "đăng nhập bị lỗi",
+        "mình quên mất mật khẩu đăng nhập",
+        "không vào được tài khoản",
+        "đăng nhập không được",
+        "quên mật khẩu"
+      ],
+      "response": "Hãy kiểm tra lại tên đăng nhập và mật khẩu (chú ý chữ hoa, chữ thường). Nếu bạn quên mật khẩu, hãy liên hệ lễ tân qua hotline 1900 1234 để được hỗ trợ đặt lại."
+    },
+    {
+      "tag": "change_password",
+      "patterns": [
+        "đổi mật khẩu như thế nào",
+        "tôi muốn thay mật khẩu mới",
+        "cập nhật mật khẩu",
+        "đổi mật khẩu ở đâu",
+        "mình muốn đổi mật khẩu cũ sang mật khẩu mới",
+        "thay đổi mật khẩu đăng nhập",
+        "đặt mật khẩu mới",
+        "tôi cần đổi lại mật khẩu",
+        "đổi lại mật khẩu mới"
+      ],
+      "response": "Bạn vào Hồ sơ cá nhân, chọn đổi mật khẩu, nhập mật khẩu hiện tại rồi mật khẩu mới và xác nhận."
+    },
+    {
+      "tag": "update_profile",
+      "patterns": [
+        "sửa thông tin cá nhân",
+        "đổi số điện thoại",
+        "cập nhật địa chỉ nhà",
+        "đổi ảnh đại diện",
+        "thay đổi email tài khoản",
+        "chỉnh sửa hồ sơ cá nhân",
+        "mình muốn sửa số điện thoại trong hồ sơ",
+        "cập nhật thông tin cá nhân ở đâu",
+        "mình đổi nơi ở mới muốn sửa địa chỉ",
+        "thay ảnh đại diện"
+      ],
+      "response": "Bạn vào Hồ sơ cá nhân để cập nhật số điện thoại, địa chỉ, ngày sinh, giới tính và ảnh đại diện, sau đó lưu lại."
+    },
+    {
+      "tag": "account_locked",
+      "patterns": [
+        "tài khoản của tôi bị khóa",
+        "vì sao tôi bị khóa tài khoản",
+        "mở khóa tài khoản như thế nào",
+        "tôi muốn xóa tài khoản",
+        "tài khoản mình không dùng được vì bị khóa",
+        "mình muốn đóng tài khoản",
+        "xin mở khóa tài khoản"
+      ],
+      "response": "Tài khoản có thể bị khóa khi vi phạm quy định sử dụng. Bạn vui lòng liên hệ quản trị viên hoặc lễ tân qua hotline 1900 1234 để được kiểm tra, mở khóa hoặc hỗ trợ xóa tài khoản."
+    },
+    {
+      "tag": "notification_help",
+      "patterns": [
+        "tôi nhận thông báo ở đâu",
+        "làm sao để nhận nhắc lịch khám",
+        "tại sao tôi không nhận được thông báo",
+        "thông báo lịch hẹn nằm ở đâu",
+        "đánh dấu đã đọc thông báo",
+        "mình không thấy thông báo lịch hẹn",
+        "thông báo ở chỗ nào",
+        "chuông thông báo không hiện",
+        "sao không nhận được nhắc lịch"
+      ],
+      "response": "Bạn nhận thông báo trong hệ thống khi bấm vào biểu tượng chuông (lịch được xác nhận, bị hủy hoặc sắp đến giờ khám). Nếu không thấy, hãy tải lại trang và kiểm tra bạn đang đăng nhập đúng tài khoản."
+    },
+    {
+      "tag": "cough",
+      "patterns": [
+        "ho khan kéo dài",
+        "ho có đờm phải làm sao",
+        "ho về đêm",
+        "ho nhiều không ngủ được",
+        "ho mãi không khỏi",
+        "bị ho lâu ngày",
+        "mình ho mấy tuần nay",
+        "ho dai dẳng",
+        "ho nhiều ngày không khỏi",
+        "ho khan từng cơn",
+        "ho kèm đờm",
+        "ho khan mấy ngày nay",
+        "ho khan nhiều ngày"
+      ],
+      "response": "Ho thường do viêm đường hô hấp, dị ứng hoặc thay đổi thời tiết. Bạn nên uống nước ấm, giữ ấm cổ họng và tránh khói bụi. Nếu ho kéo dài trên 2 tuần, ho ra máu, khó thở hoặc sốt cao, bạn nên đến khám sớm."
+    },
+    {
+      "tag": "cold_flu",
+      "patterns": [
+        "sổ mũi nghẹt mũi",
+        "bị cảm lạnh phải làm sao",
+        "cảm cúm có lây không",
+        "hắt hơi liên tục",
+        "cảm cúm bao lâu thì khỏi",
+        "chảy nước mũi nhiều",
+        "bị cảm sổ mũi",
+        "chảy mũi hắt hơi",
+        "mình bị cảm cúm",
+        "ngạt mũi nhức mỏi"
+      ],
+      "response": "Cảm lạnh, cảm cúm thường tự thuyên giảm sau vài ngày. Bạn nên nghỉ ngơi, uống đủ nước, giữ ấm và rửa tay thường xuyên. Nếu sốt cao, khó thở hoặc triệu chứng kéo dài trên 7-10 ngày, bạn nên đi khám."
+    },
+    {
+      "tag": "diarrhea",
+      "patterns": [
+        "bị tiêu chảy phải làm sao",
+        "đi ngoài nhiều lần trong ngày",
+        "tiêu chảy có nên uống oresol",
+        "đi phân lỏng kéo dài",
+        "tiêu chảy kèm nôn",
+        "mình tiêu chảy cả ngày",
+        "đi ngoài phân lỏng nhiều lần",
+        "bị đi ngoài liên tục",
+        "tiêu chảy uống gì"
+      ],
+      "response": "Khi tiêu chảy, quan trọng nhất là bù nước và điện giải (ví dụ dung dịch oresol pha đúng hướng dẫn), ăn nhẹ dễ tiêu. Nếu tiêu chảy kéo dài, phân có máu, sốt cao hoặc dấu hiệu mất nước (khát nhiều, tiểu ít, mệt lả), bạn cần đến khám ngay."
+    },
+    {
+      "tag": "constipation",
+      "patterns": [
+        "bị táo bón phải làm sao",
+        "đi vệ sinh khó",
+        "mấy ngày không đi ngoài",
+        "táo bón kéo dài",
+        "mình bị táo bón",
+        "khó đi đại tiện",
+        "nhiều ngày chưa đi vệ sinh"
+      ],
+      "response": "Để cải thiện táo bón, bạn nên ăn nhiều rau xanh, trái cây, chất xơ, uống đủ nước và vận động nhẹ. Nếu táo bón kéo dài, đau bụng nhiều hoặc có máu trong phân, bạn nên đi khám."
+    },
+    {
+      "tag": "heartburn",
+      "patterns": [
+        "ợ chua ợ nóng",
+        "trào ngược dạ dày phải làm sao",
+        "nóng rát vùng ngực sau ăn",
+        "ợ hơi đầy hơi sau bữa ăn",
+        "ợ chua nhiều sau bữa ăn",
+        "bị ợ chua",
+        "nóng rát sau xương ức",
+        "ợ nóng buổi tối",
+        "ợ chua sau khi ăn",
+        "ợ chua sau ăn"
+      ],
+      "response": "Ợ chua, trào ngược thường liên quan đến ăn quá no, đồ cay, chua, cà phê hoặc nằm ngay sau ăn. Bạn nên chia nhỏ bữa ăn, tránh nằm sau ăn khoảng 2-3 giờ. Nếu triệu chứng thường xuyên hoặc kèm khó nuốt, sụt cân, nên khám để được tư vấn."
+    },
+    {
+      "tag": "nausea_vomiting",
+      "patterns": [
+        "buồn nôn và nôn ói",
+        "nôn nhiều lần phải làm sao",
+        "bị nôn sau khi ăn",
+        "ói mửa liên tục",
+        "mình buồn nôn",
+        "nôn liên tục không ăn được",
+        "cứ ăn vào là nôn"
+      ],
+      "response": "Khi buồn nôn hoặc nôn, bạn nên uống từng ngụm nhỏ nước hoặc dung dịch bù nước và ăn nhẹ. Nếu nôn liên tục, nôn ra máu, kèm đau bụng dữ dội hoặc mất nước, hãy đến cơ sở y tế ngay."
+    },
+    {
+      "tag": "chest_pain_heart",
+      "patterns": [
+        "đau ngực trái",
+        "tim đập nhanh hồi hộp",
+        "đau tức ngực khó thở",
+        "đánh trống ngực",
+        "hay bị hồi hộp",
+        "đau ngực và hồi hộp",
+        "tim đập loạn nhịp",
+        "tức ngực khi gắng sức",
+        "đau thắt ngực",
+        "tim đập nhanh khó thở",
+        "tim đập nhanh kèm khó thở"
+      ],
+      "response": "Đau tức ngực, hồi hộp, tim đập nhanh có thể do căng thẳng nhưng cũng có thể liên quan đến tim mạch. Nếu đau ngực dữ dội, lan ra tay hoặc hàm, khó thở, vã mồ hôi hoặc ngất, hãy gọi 115 ngay. Nếu triệu chứng nhẹ nhưng lặp lại, bạn nên đặt lịch khám chuyên khoa Tim mạch."
+    },
+    {
+      "tag": "high_blood_pressure",
+      "patterns": [
+        "huyết áp cao phải làm sao",
+        "chỉ số huyết áp bao nhiêu là cao",
+        "cách hạ huyết áp tại nhà",
+        "người bị cao huyết áp nên ăn gì",
+        "đo huyết áp thấy cao",
+        "đo huyết áp thấy 160",
+        "huyết áp cao có sao không",
+        "bị cao huyết áp kiêng gì",
+        "huyết áp không ổn định",
+        "huyết áp của tôi cao",
+        "huyết áp tôi cao quá",
+        "huyết áp của mình cao"
+      ],
+      "response": "Người tăng huyết áp nên giảm muối, hạn chế rượu bia, tập thể dục đều và theo dõi huyết áp thường xuyên. Không tự ý dùng hoặc ngừng thuốc huyết áp. Bạn nên khám chuyên khoa Tim mạch để được đánh giá và điều trị phù hợp."
+    },
+    {
+      "tag": "diabetes_info",
+      "patterns": [
+        "tiểu đường có triệu chứng gì",
+        "người bị tiểu đường nên ăn gì",
+        "đường huyết cao phải làm sao",
+        "khát nước tiểu nhiều có phải tiểu đường",
+        "mình khát nước và tiểu nhiều",
+        "chỉ số đường huyết cao",
+        "bệnh tiểu đường ăn kiêng thế nào",
+        "dấu hiệu bệnh tiểu đường"
+      ],
+      "response": "Các dấu hiệu gợi ý tiểu đường gồm khát nhiều, tiểu nhiều, sụt cân, mệt mỏi. Chẩn đoán cần xét nghiệm đường huyết. Bạn nên khám Nội tổng quát để được đánh giá và hướng dẫn chế độ ăn, vận động phù hợp."
+    },
+    {
+      "tag": "dizziness_fatigue",
+      "patterns": [
+        "hay bị chóng mặt",
+        "người mệt mỏi không có sức",
+        "bị choáng khi đứng dậy",
+        "mệt mỏi kéo dài",
+        "hoa mắt chóng mặt",
+        "mình hay bị chóng mặt",
+        "người uể oải mệt mỏi",
+        "đứng lên là choáng váng",
+        "thiếu sức lực cả ngày"
+      ],
+      "response": "Chóng mặt, mệt mỏi có thể do thiếu ngủ, thiếu nước, huyết áp thấp hoặc thiếu máu. Bạn nên nghỉ ngơi, uống đủ nước và ăn uống đầy đủ. Nếu triệu chứng thường xuyên, kèm ngất hoặc đau ngực, bạn nên đi khám Nội tổng quát."
+    },
+    {
+      "tag": "stress_anxiety",
+      "patterns": [
+        "hay lo lắng căng thẳng",
+        "stress kéo dài phải làm sao",
+        "cảm thấy áp lực nặng nề",
+        "tâm trạng buồn chán lâu ngày",
+        "mình hay lo âu",
+        "căng thẳng công việc kéo dài",
+        "áp lực tâm lý nhiều",
+        "hay buồn bã chán nản"
+      ],
+      "response": "Căng thẳng kéo dài ảnh hưởng đến cả thể chất và tinh thần. Bạn có thể thử nghỉ ngơi hợp lý, vận động, trò chuyện với người thân. Nếu tình trạng kéo dài và ảnh hưởng đến sinh hoạt, hãy trao đổi với bác sĩ hoặc chuyên gia tâm lý để được hỗ trợ."
+    },
+    {
+      "tag": "acne",
+      "patterns": [
+        "mụn trứng cá nhiều",
+        "nổi mụn ở mặt phải làm sao",
+        "mụn bọc mụn viêm",
+        "cách chăm sóc da bị mụn",
+        "mặt nổi nhiều mụn",
+        "mụn trứng cá ở mặt",
+        "trị mụn như thế nào",
+        "mụn ẩn mụn đầu đen"
+      ],
+      "response": "Với da mụn, bạn nên rửa mặt dịu nhẹ 2 lần mỗi ngày, không nặn mụn, hạn chế mỹ phẩm bít tắc. Nếu mụn viêm nhiều, đau hoặc để lại sẹo, bạn nên đặt lịch khám chuyên khoa Da liễu."
+    },
+    {
+      "tag": "allergy_general",
+      "patterns": [
+        "bị dị ứng phấn hoa",
+        "hắt hơi ngứa mũi khi giao mùa",
+        "dị ứng thức ăn hải sản",
+        "dị ứng thời tiết",
+        "mình bị dị ứng phấn hoa",
+        "dị ứng lông thú",
+        "dị ứng bụi nhà",
+        "hắt hơi khi gặp bụi"
+      ],
+      "response": "Dị ứng có thể do phấn hoa, bụi, thức ăn hoặc thời tiết. Bạn nên tránh tác nhân gây dị ứng đã biết. Nếu có khó thở, sưng mặt môi hoặc nổi mề đay toàn thân, hãy đến cơ sở y tế ngay."
+    },
+    {
+      "tag": "child_fever",
+      "patterns": [
+        "bé bị sốt phải làm sao",
+        "con tôi sốt cao",
+        "trẻ sốt 38 độ",
+        "em bé sốt về đêm",
+        "cách hạ sốt cho trẻ",
+        "em bé nhà mình sốt",
+        "con mình bị sốt",
+        "bé sốt có nên đi khám",
+        "trẻ sốt cao co giật"
+      ],
+      "response": "Khi trẻ sốt, hãy cho bé nghỉ ngơi, mặc đồ thoáng, uống đủ nước và theo dõi nhiệt độ. Việc dùng thuốc hạ sốt cho trẻ cần theo cân nặng và chỉ định, bạn nên hỏi bác sĩ hoặc dược sĩ. Hãy đưa bé đi khám ngay nếu bé sốt cao kéo dài, co giật, li bì hoặc khó thở; với trẻ nhỏ dưới 3 tháng, cần đi khám ngay khi có sốt."
+    },
+    {
+      "tag": "child_cough_cold",
+      "patterns": [
+        "bé bị ho sổ mũi",
+        "trẻ ho nhiều về đêm",
+        "con tôi nghẹt mũi khó bú",
+        "trẻ bị viêm họng",
+        "con mình ho và chảy mũi",
+        "bé ho chảy nước mũi",
+        "trẻ ho sổ mũi",
+        "bé ho kèm sốt nhẹ"
+      ],
+      "response": "Với trẻ ho, sổ mũi, bạn nên vệ sinh mũi bằng nước muối sinh lý, giữ ấm, cho uống đủ nước. Đưa bé đi khám Nhi khoa nếu bé thở nhanh, khò khè, bỏ bú hoặc sốt cao."
+    },
+    {
+      "tag": "vaccination_scope",
+      "patterns": [
+        "tiêm chủng cho trẻ ở đâu",
+        "phòng khám có tiêm vắc xin không",
+        "lịch tiêm phòng cho bé",
+        "tiêm ngừa cúm",
+        "phòng khám có tiêm vắc xin cho trẻ không",
+        "có tiêm chủng không",
+        "tiêm phòng cho trẻ sơ sinh ở đâu"
+      ],
+      "response": "Hệ thống hiện chưa hỗ trợ dịch vụ tiêm chủng. Bạn vui lòng liên hệ hotline 1900 1234 hoặc các cơ sở tiêm chủng để được tư vấn lịch tiêm phù hợp."
+    },
+    {
+      "tag": "pregnancy_scope",
+      "patterns": [
+        "tôi đang mang thai nên khám ở đâu",
+        "khám thai định kỳ",
+        "phụ nữ mang thai bị ốm phải làm sao",
+        "khoa sản phụ khoa",
+        "mình đang có bầu cần khám",
+        "mang bầu bị đau bụng",
+        "khám thai ở đâu"
+      ],
+      "response": "Phòng khám hiện chưa có chuyên khoa Sản phụ khoa. Nếu bạn đang mang thai, hãy đến cơ sở chuyên khoa sản để được theo dõi; với các triệu chứng như ra máu, đau bụng dữ dội, bạn cần đi khám ngay."
+    },
+    {
+      "tag": "toothache_eye_scope",
+      "patterns": [
+        "đau răng phải làm sao",
+        "khám mắt ở đâu",
+        "nhổ răng khôn",
+        "mắt bị đỏ ngứa",
+        "khám răng hàm mặt",
+        "mình bị đau răng",
+        "khám răng ở đâu",
+        "mắt mình bị mờ cần khám",
+        "chuyên khoa mắt ở đâu"
+      ],
+      "response": "Phòng khám hiện chưa có chuyên khoa Răng Hàm Mặt và Mắt. Bạn nên đến cơ sở chuyên khoa tương ứng. Nếu đau dữ dội, sưng mặt hoặc có tai nạn vùng mắt, hãy đến cơ sở cấp cứu gần nhất."
+    },
+    {
+      "tag": "food_poisoning",
+      "patterns": [
+        "ngộ độc thực phẩm có dấu hiệu gì",
+        "ăn đồ lạ bị đau bụng nôn",
+        "ăn hải sản bị ngộ độc",
+        "ngộ độc thức ăn xử lý sao",
+        "ăn xong nôn và đau bụng nghi ngộ độc",
+        "nghi ngộ độc thực phẩm",
+        "cả nhà ăn xong cùng bị nôn",
+        "ngộ độc sau khi ăn"
+      ],
+      "response": "Ngộ độc thực phẩm thường gây đau bụng, nôn, tiêu chảy sau ăn vài giờ. Bạn cần bù nước, nghỉ ngơi và đến cơ sở y tế nếu nôn nhiều, sốt cao, đi ngoài ra máu, mệt lả hoặc có người cùng ăn cũng bị triệu chứng."
+    },
+    {
+      "tag": "dengue_warning",
+      "patterns": [
+        "sốt xuất huyết có dấu hiệu gì",
+        "sốt xuất huyết khi nào nguy hiểm",
+        "bị sốt xuất huyết phải làm sao",
+        "sốt kèm xuất huyết dưới da",
+        "sốt xuất huyết nguy hiểm khi nào",
+        "dấu hiệu sốt xuất huyết nặng",
+        "sốt xuất huyết kiêng gì"
+      ],
+      "response": "Sốt xuất huyết thường sốt cao liên tục 2-7 ngày, đau đầu, đau cơ, có thể xuất huyết. Bạn cần đi khám ngay nếu có đau bụng nhiều, nôn liên tục, chảy máu chân răng hoặc mũi, mệt lả, tay chân lạnh. Không tự ý dùng thuốc giảm đau nhóm gây chảy máu."
+    },
+    {
+      "tag": "exercise_advice",
+      "patterns": [
+        "nên tập thể dục như thế nào",
+        "mỗi ngày nên vận động bao lâu",
+        "tập thể dục cho người lớn tuổi",
+        "bài tập tốt cho sức khỏe",
+        "tập thể dục thế nào cho tốt",
+        "mỗi ngày nên đi bộ bao nhiêu",
+        "vận động thế nào để khỏe"
+      ],
+      "response": "Bạn nên vận động vừa sức đều đặn như đi bộ nhanh, đạp xe, bơi lội khoảng 150 phút mỗi tuần, kết hợp giãn cơ. Người có bệnh nền nên hỏi bác sĩ trước khi bắt đầu chế độ tập mới."
+    },
+    {
+      "tag": "disease_prevention",
+      "patterns": [
+        "phòng ngừa cảm cúm thế nào",
+        "cách giữ gìn sức khỏe mùa lạnh",
+        "làm sao để tăng sức đề kháng",
+        "phòng bệnh mùa dịch",
+        "làm sao để ít bị ốm",
+        "phòng bệnh mùa mưa",
+        "cách tăng đề kháng cho cơ thể",
+        "phòng tránh cảm cúm"
+      ],
+      "response": "Để phòng bệnh, bạn nên rửa tay thường xuyên, ăn uống đủ chất, ngủ đủ giấc, tập thể dục, đeo khẩu trang nơi đông người khi cần và tiêm phòng theo khuyến cáo."
     }
   ]
 }

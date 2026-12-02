@@ -21,7 +21,7 @@ export async function predictDisease({ symptoms, diagnosis, patient, topK = 5 })
   const timer = setTimeout(() => controller.abort(), 15000); // 15s timeout
 
   try {
-    const res = await fetch(`${env.AI_SERVICE_URL}/internal/predict-disease`, {
+    const res = await fetch(`${env.AI_RECOMMEND_URL}/internal/predict-disease`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -89,7 +89,7 @@ export async function getMedicinesByDisease({ disease }) {
   const timer = setTimeout(() => controller.abort(), 10000);
 
   try {
-    const res = await fetch(`${env.AI_SERVICE_URL}/internal/medicines-by-disease?disease=${encodeURIComponent(disText)}`, {
+    const res = await fetch(`${env.AI_RECOMMEND_URL}/internal/medicines-by-disease?disease=${encodeURIComponent(disText)}`, {
       method: 'GET',
       headers: {
         'X-Internal-Key': env.AI_INTERNAL_KEY,

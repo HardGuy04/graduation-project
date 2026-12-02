@@ -1,4 +1,4 @@
-import { AppointmentBadge, InvoiceBadge, Badge } from "../app/Badge";
+import { AppointmentBadge, InvoiceBadge, InvoiceApprovalBadge, Badge } from "../app/Badge";
 import { ROOM_STATUS_LABEL } from "../../utils/constants";
 
 export function AppointmentStatusBadge({ status, className }) {
@@ -7,6 +7,10 @@ export function AppointmentStatusBadge({ status, className }) {
 
 export function InvoiceStatusBadge({ status, className }) {
   return <InvoiceBadge status={status} className={className} />;
+}
+
+export function InvoiceApprovalStatusBadge({ status, className }) {
+  return <InvoiceApprovalBadge status={status} className={className} />;
 }
 
 const ROOM_TONE = { available: "mint", in_use: "sky", maintenance: "danger", inactive: "muted" };

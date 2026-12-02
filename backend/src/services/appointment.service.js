@@ -33,8 +33,8 @@ const SELECT_APPT = `
     JOIN users du ON du.id = d.user_id
     LEFT JOIN specialty s ON s.id = d.specialty_id
     LEFT JOIN room r ON r.id = a.room_id
-    LEFT JOIN medical_record mr ON mr.appointment_id = a.id
-    LEFT JOIN invoice i ON i.appointment_id = a.id`;
+         LEFT JOIN medical_record mr ON mr.appointment_id = a.id
+         LEFT JOIN invoice i ON i.appointment_id = a.id`;
 
 /** Mốc hệ thống tự đóng lịch chưa được xử lý (PENDING → hủy, CONFIRMED → không đến); null nếu không áp dụng. */
 function autoCloseAt(status, startAt) {

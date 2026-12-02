@@ -57,7 +57,8 @@ export async function overview() {
   const [[money]] = await pool.query(
     `SELECT COALESCE(SUM(CASE WHEN paid_at >= ? THEN total_amount END), 0) AS revenue_month,
             COALESCE(SUM(CASE WHEN paid_at >= ? AND paid_at < ? THEN total_amount END), 0) AS revenue_today,
-            (SELECT COUNT(*) FROM invoice WHERE payment_status = 'UNPAID') AS unpaid_invoices
+            (SELECT COUNT(*) FROM invoice WHERE payment_status = 'UNPAID' AND status = 'APPROVED') AS unpaid_invoices,
+            (SELECT COUNT(*) FROM invoice WHERE status = 'PENDING') AS pending_approval
        FROM invoice WHERE payment_status = 'PAID' AND paid_at >= ?`,
     [v.toMysql(monthStart), v.toMysql(dayStart), v.toMysql(dayEnd), v.toMysql(monthStart)],
   );
@@ -70,6 +71,7 @@ export async function overview() {
     revenueToday: String(money.revenue_today),
     revenueThisMonth: String(money.revenue_month),
     unpaidInvoices: num(money.unpaid_invoices),
+    pendingApproval: num(money.pending_approval),
   };
 }
 

@@ -55,3 +55,35 @@ test('Tham số không phải vnp_ (ví dụ do proxy thêm vào) không làm h�
   const q = urlToQuery(sample());
   assert.equal(verifyVnp({ ...q, utm_source: 'x' }), true);
 });
+
+/**
+ * Regression: gửi vnp_BankCode=VNPAYQR lên VNPay sandbox bị từ chối với
+ * code=76 ("không hỗ trợ phương thức thanh toán") và chặn luôn trang thanh toán.
+ * Vì vậy backend KHÔNG được gửi mã này lên; khi không gửi gì, VNPay tự hiện
+ * trang chọn phương thức (có App Ngân hàng/Ví điện tử VN PAY QR).
+ */
+const withBankCode = (bankCode) => urlToQuery(buildPaymentUrl({
+  txnRef: '7' + Date.now(),
+  cents: 150_000 * 100,
+  orderInfo: 'Thanh toan hoa don 12 MediCare Hub',
+  ip: '127.0.0.1',
+  bankCode,
+  createdAt: new Date('2026-10-30T17:30:00Z'),
+  expiresAt: new Date('2026-10-30T17:45:00Z'),
+}));
+
+test('VNPAYQR không được gửi lên VNPay (tránh lỗi code=76)', () => {
+  const q = withBankCode('VNPAYQR');
+  assert.equal(q.vnp_BankCode, undefined);
+  assert.equal('vnp_BankCode' in q, false);
+});
+
+test('Để trống hình thức -> không gửi vnp_BankCode, để VNPay tự hiện phương thức', () => {
+  const q = withBankCode('');
+  assert.equal('vnp_BankCode' in q, false);
+});
+
+test('VNBANK và INTCARD vẫn được gửi lên VNPay', () => {
+  assert.equal(withBankCode('VNBANK').vnp_BankCode, 'VNBANK');
+  assert.equal(withBankCode('INTCARD').vnp_BankCode, 'INTCARD');
+});

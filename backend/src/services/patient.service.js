@@ -101,13 +101,12 @@ export async function getForDoctor(doctorId, id) {
   return serializeForDoctor(rows[0]);
 }
 
-/** Hồ sơ bệnh nhân cho admin: thông tin cá nhân + số dư ví + tóm tắt lịch sử khám. */
+/** Hồ sơ bệnh nhân cho admin: thông tin cá nhân + tóm tắt lịch sử khám. */
 export async function getAdmin(id) {
   const pid = v.id(id, 'id');
   const [rows] = await pool.query(
-    `SELECT ${COLS}, w.balance AS wallet_balance
+    `SELECT ${COLS}
        FROM patient p JOIN users u ON u.id = p.user_id
-       LEFT JOIN wallet w ON w.patient_id = p.id
       WHERE p.id = ?`,
     [pid],
   );
@@ -122,7 +121,6 @@ export async function getAdmin(id) {
   );
   return {
     ...serialize(rows[0]),
-    walletBalance: rows[0].wallet_balance,
     appointmentSummary: {
       total: summary.total, done: Number(summary.done), cancelled: Number(summary.cancelled), noShow: Number(summary.noShow),
     },

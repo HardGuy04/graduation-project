@@ -38,3 +38,14 @@ def get_response_for_tag(tag: str) -> str:
         tag,
         "Xin lỗi, tôi chưa có thông tin về vấn đề này. Bạn vui lòng liên hệ trực tiếp lễ tân để được hỗ trợ thêm.",
     )
+
+
+@lru_cache(maxsize=1)
+def _intents_by_tag() -> Dict[str, dict]:
+    return {intent["tag"]: intent for intent in load_intents()["intents"]}
+
+
+def is_dynamic(tag: str) -> bool:
+    """Intent có "type": "dynamic" là intent cần dữ liệu từ DB (câu trả lời trong JSON chỉ là mẫu
+    có placeholder như {appointments}), KHÔNG được trả thẳng cho người dùng."""
+    return _intents_by_tag().get(tag, {}).get("type") == "dynamic"

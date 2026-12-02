@@ -1,6 +1,6 @@
 import http, { unwrap } from "../api/http";
 import {
-  toUiAppointment, toUiRecord, toUiSchedule, toUiLeave, toUiPrescription,
+  toUiAppointment, toUiRecord, toUiSchedule, toUiLeave, toUiPrescription, toUiInvoice,
   apptStatusToApi, dowToApi,
 } from "../api/adapters";
 
@@ -81,6 +81,39 @@ export const doctorService = {
       })),
     }));
     return { success: true, data: toUiPrescription(res.data.prescription) };
+  },
+
+  // ── Hóa đơn: bác sĩ lập & gửi Admin duyệt ────────────────────────────────
+  async getMyInvoices(filters = {}) {
+    // filters.status = trạng thái duyệt (UI lowercase → API uppercase)
+    const status = filters.status ? String(filters.status).toUpperCase() : undefined;
+    const res = unwrap(await http.get("/doctor/invoices", {
+      params: { status, appointmentId: filters.appointmentId, limit: 100 },
+    }));
+    return { success: true, data: res.data.map(toUiInvoice) };
+  },
+  async getInvoiceDetail(id) {
+    const res = unwrap(await http.get(`/doctor/invoices/${id}`));
+    return { success: true, data: toUiInvoice(res.data) };
+  },
+  /** Lập hóa đơn cho lịch đã khám xong → trạng thái chờ duyệt. */
+  async createInvoice(payload) {
+    const res = unwrap(await http.post("/doctor/invoices", {
+      appointmentId: payload.appointmentId,
+      items: payload.items,
+    }));
+    return { success: true, data: toUiInvoice(res.data) };
+  },
+  /** Sửa hóa đơn (khi bị từ chối hoặc vừa lập) rồi gửi lại Admin duyệt. */
+  async updateInvoice(id, payload) {
+    const res = unwrap(await http.patch(`/doctor/invoices/${id}`, { items: payload.items }));
+    return { success: true, data: toUiInvoice(res.data) };
+  },
+
+  // ── Bảng giá dịch vụ (chọn nhanh khoản mục) ────────────────────────────────
+  async getServiceFees() {
+    const res = unwrap(await http.get("/doctor/service-fees", { params: { onlyActive: true } }));
+    return { success: true, data: res.data };
   },
 
   async getMySchedule() {

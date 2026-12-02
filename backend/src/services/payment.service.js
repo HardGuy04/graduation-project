@@ -1,23 +1,35 @@
-// Cổng thanh toán VNPay (API v2.1.0, sandbox): nạp ví và thanh toán hóa đơn trực tiếp.
-// Chưa cấu hình VNPAY_TMN_CODE / VNPAY_HASH_SECRET thì nạp ví mô phỏng như cũ, thanh toán hóa đơn qua VNPay bị tắt.
-// Idempotent: UPDATE payment_intent ... WHERE status='PENDING' + affectedRows, nên return URL và IPN gọi trùng không cộng tiền hai lần.
+// Cổng thanh toán VNPay (API v2.1.0, sandbox): bệnh nhân trả hóa đơn trực tiếp.
+// Chưa cấu hình VNPAY_TMN_CODE / VNPAY_HASH_SECRET thì thanh toán hóa đơn bị tắt (503).
+// Idempotent: UPDATE payment_intent ... WHERE status='PENDING' + affectedRows, nên return URL và IPN gọi trùng không ghi nhận hai lần.
 import crypto from 'node:crypto';
-import pool, { withTransaction } from '../config/db.js';
+import { withTransaction } from '../config/db.js';
 import env from '../config/env.js';
 import AppError from '../utils/AppError.js';
 import * as v from '../utils/validate.js';
 import { NOTIFICATION_TYPE, PAYMENT_STATUS } from '../utils/constants.js';
 import { notify } from './notification.service.js';
-import { topup as simulateTopup } from './invoice.service.js';
 
-const VNP_PAY_URL = 'https://sandbox.vnpayment.vn/paymentv2/vpcpay.html';
 const VNP_TZ_MINUTES = 7 * 60; // VNPay yêu cầu vnp_CreateDate / vnp_ExpireDate theo GMT+7
 const EXPIRE_MINUTES = 15;
 const MIN_CENTS = 10_000 * 100; // VNPay không nhận giao dịch dưới 10.000đ
 const MAX_CENTS = 50_000_000 * 100;
-const BANK_CODES = ['VNPAYQR', 'VNBANK', 'INTCARD'];
 
-export const PURPOSE = Object.freeze({ TOPUP: 'TOPUP', INVOICE: 'INVOICE' });
+// Mã ngân hàng được phép gửi thẳng qua vnp_BankCode.
+//   ''         -> KHÔNG gửi vnp_BankCode: VNPay tự hiện trang chọn phương thức
+//                 (App Ngân hàng/Ví điện tử VN PAY QR, thẻ nội địa, thẻ quốc tế).
+//   'VNPAYQR'  -> MÃ ĐẶC BIỆT: chỉ dùng làm "nhãn QR" phía UI, KHÔNG gửi lên VNPay.
+//   'VNBANK'   -> thẻ nội địa / tài khoản ngân hàng (mã terminal).
+//   'INTCARD'  -> thẻ quốc tế (Visa/Master/JCB).
+// Lưu ý: terminal sandbox chỉ bật VNBANK + INTCARD; gửi vnp_BankCode=VNPAYQR sẽ bị
+// VNPay trả lỗi code=76 ("không hỗ trợ phương thức thanh toán") và không mở được
+// trang thanh toán.
+const BANK_CODES = ['', 'VNPAYQR', 'VNBANK', 'INTCARD'];
+
+// Những mã được phép đưa thẳng vào tham số vnp_BankCode gửi VNPay.
+// 'VNPAYQR' bị loại có chủ đích (xem giải thích ở trên).
+const VNPAY_SENDABLE_BANK_CODES = new Set(['VNBANK', 'INTCARD']);
+
+export const PURPOSE = Object.freeze({ INVOICE: 'INVOICE' });
 
 export function vnpayEnabled() {
   return Boolean(env.VNPAY_TMN_CODE && env.VNPAY_HASH_SECRET);
@@ -72,11 +84,14 @@ function buildPaymentUrl({ txnRef, cents, orderInfo, ip, bankCode, createdAt, ex
     vnp_IpAddr: String(ip || '').replace(/^::ffff:/, '') || '127.0.0.1',
     vnp_CreateDate: vnpTime(createdAt),
     vnp_ExpireDate: vnpTime(expiresAt),
-    vnp_BankCode: bankCode || undefined,
+    // Chỉ gửi mã ngân hàng mà terminal thực sự hỗ trợ. Bỏ trống -> VNPay hiện
+    // trang chọn phương thức (có cả VN PAY QR). 'VNPAYQR' không được gửi vì
+    // VNPay trả code=76 và chặn luôn trang thanh toán.
+    vnp_BankCode: VNPAY_SENDABLE_BANK_CODES.has(bankCode) ? bankCode : undefined,
   };
   const sorted = sortVnp(params);
   const qs = Object.entries(sorted).map(([k, val]) => `${k}=${val}`).join('&');
-  return `${VNP_PAY_URL}?${qs}&vnp_SecureHash=${signVnp(params)}`;
+  return `${env.VNPAY_PAY_URL}?${qs}&vnp_SecureHash=${signVnp(params)}`;
 }
 
 function parseBankCode(b) {
@@ -102,32 +117,7 @@ async function createIntent(conn, { patientId, invoiceId = null, purpose, amount
 
 // ── Tạo giao dịch ───────────────────────────────────────────────────────────
 
-/** Bệnh nhân nạp ví: có khóa VNPay thì trả URL thanh toán; không thì mô phỏng. */
-export async function patientTopup(patientId, b, { ip } = {}) {
-  if (!vnpayEnabled()) return simulateTopup(patientId, b);
-  const pid = v.id(patientId, 'patientId');
-  const cents = v.money(b.amount, 'amount');
-  if (cents < MIN_CENTS || cents > MAX_CENTS) {
-    throw new AppError(400, 'INVALID_INPUT', 'Số tiền nạp qua VNPay phải từ 10.000đ đến 50.000.000đ');
-  }
-  const bankCode = parseBankCode(b);
-  const amount = v.centsToDecimal(cents);
-  const txnRef = newTxnRef(pid);
-  const createdAt = new Date();
-  const expiresAt = new Date(createdAt.getTime() + EXPIRE_MINUTES * 60_000);
-  try {
-    await createIntent(pool, { patientId: pid, purpose: PURPOSE.TOPUP, amount, txnRef, createdAt, expiresAt });
-  } catch (err) {
-    throw notReady(err);
-  }
-  const paymentUrl = buildPaymentUrl({
-    txnRef, cents, ip, bankCode, createdAt, expiresAt,
-    orderInfo: `Nap vi MediCare Hub ${cents / 100} VND`,
-  });
-  return { provider: 'VNPAY', purpose: PURPOSE.TOPUP, paymentUrl, txnRef, amount, expiresAt: expiresAt.toISOString() };
-}
-
-/** Bệnh nhân trả hóa đơn trực tiếp qua VNPay (không qua ví). */
+/** Bệnh nhân trả hóa đơn trực tiếp qua VNPay. */
 export async function patientPayInvoice(user, invoiceId, b, { ip } = {}) {
   if (!vnpayEnabled()) throw new AppError(503, 'PAYMENT_NOT_READY', 'Cổng VNPay chưa được cấu hình');
   const iid = v.id(invoiceId, 'id');
@@ -137,13 +127,16 @@ export async function patientPayInvoice(user, invoiceId, b, { ip } = {}) {
   try {
     const { cents, txnRef } = await withTransaction(async (conn) => {
       const [rows] = await conn.query(
-        `SELECT i.id, i.total_amount, i.payment_status
+        `SELECT i.id, i.total_amount, i.payment_status, i.status
            FROM invoice i JOIN appointment a ON a.id = i.appointment_id
           WHERE i.id = ? AND a.patient_id = ? FOR UPDATE`,
         [iid, user.patientId],
       );
       if (!rows.length) throw new AppError(404, 'INVOICE_NOT_FOUND', 'Hóa đơn không tồn tại');
       const inv = rows[0];
+      if (inv.status !== 'APPROVED') {
+        throw new AppError(409, 'INVOICE_NOT_APPROVED', 'Hóa đơn chưa được quầy tiếp đón duyệt');
+      }
       if (inv.payment_status !== PAYMENT_STATUS.UNPAID) {
         throw new AppError(409, 'INVOICE_NOT_PAYABLE', `Hóa đơn đang ở trạng thái ${inv.payment_status}`);
       }
@@ -170,26 +163,18 @@ export async function patientPayInvoice(user, invoiceId, b, { ip } = {}) {
 
 // ── Ghi nhận kết quả ────────────────────────────────────────────────────────
 
-async function creditWallet(conn, patientId, amount, invoiceId = null) {
-  const [w] = await conn.query('SELECT id FROM wallet WHERE patient_id = ? FOR UPDATE', [patientId]);
-  if (!w.length) throw new AppError(404, 'WALLET_NOT_FOUND', 'Bệnh nhân chưa có ví');
-  await conn.query('UPDATE wallet SET balance = balance + ? WHERE id = ?', [amount, w[0].id]);
-  const [[after]] = await conn.query('SELECT balance FROM wallet WHERE id = ?', [w[0].id]);
-  await conn.query(
-    "INSERT INTO wallet_transaction (wallet_id, invoice_id, type, amount, balance_after) VALUES (?, ?, 'TOPUP', ?, ?)",
-    [w[0].id, invoiceId, amount, after.balance],
-  );
-  return after.balance;
-}
-
-/** Hóa đơn → PAID/VNPAY. Nếu hóa đơn đã được trả bằng cách khác trong lúc chờ VNPay thì cộng tiền vào ví, không mất tiền. */
+/**
+ * Hóa đơn → PAID/VNPAY.
+ * Nếu hóa đơn đã được trả bằng cách khác (lễ tân thu tiền mặt tại quầy) trong lúc chờ VNPay,
+ * giao dịch được đánh dấu ALREADY — không ghi nhận trùng, không cộng tiền vào ví (đã bỏ ví).
+ */
 async function settleInvoice(conn, intent) {
   const [[inv]] = await conn.query(
-    'SELECT id, appointment_id FROM invoice WHERE id = ? FOR UPDATE', [intent.invoice_id],
+    'SELECT id, appointment_id, status FROM invoice WHERE id = ? FOR UPDATE', [intent.invoice_id],
   );
   const [u] = await conn.query(
     `UPDATE invoice SET payment_status = 'PAID', payment_method = 'VNPAY', paid_at = UTC_TIMESTAMP()
-      WHERE id = ? AND payment_status = 'UNPAID'`,
+      WHERE id = ? AND payment_status = 'UNPAID' AND status = 'APPROVED'`,
     [intent.invoice_id],
   );
   const amountText = `${new Intl.NumberFormat('vi-VN').format(Math.trunc(Number(intent.amount)))}đ`;
@@ -198,14 +183,12 @@ async function settleInvoice(conn, intent) {
       patientId: intent.patient_id, appointmentId: inv?.appointment_id ?? null, type: NOTIFICATION_TYPE.INVOICE_PAID,
       text: `Đã thanh toán hóa đơn #${intent.invoice_id} (${amountText}) qua VNPay.`,
     });
-    return { creditedToWallet: false };
+    return;
   }
-  await creditWallet(conn, intent.patient_id, intent.amount, null);
   await notify(conn, {
     patientId: intent.patient_id, type: NOTIFICATION_TYPE.INVOICE_PAID,
-    text: `Hóa đơn #${intent.invoice_id} đã được thanh toán trước đó; ${amountText} từ VNPay đã được cộng vào ví.`,
+    text: `Hóa đơn #${intent.invoice_id} đã được thanh toán trước đó tại quầy; giao dịch VNPay không được ghi nhận thêm.`,
   });
-  return { creditedToWallet: true };
 }
 
 /**
@@ -246,12 +229,8 @@ async function settle(query) {
     if (u.affectedRows !== 1) return { ...base, outcome: 'ALREADY' };
     if (!success) return { ...base, outcome: 'FAILED' };
 
-    if (intent.purpose === PURPOSE.INVOICE) {
-      const r = await settleInvoice(conn, intent);
-      return { ...base, outcome: 'PAID', ...r };
-    }
-    const balance = await creditWallet(conn, intent.patient_id, intent.amount);
-    return { ...base, outcome: 'PAID', balance };
+    const r = await settleInvoice(conn, intent);
+    return { ...base, outcome: 'PAID', ...r };
   });
 }
 

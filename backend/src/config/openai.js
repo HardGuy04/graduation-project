@@ -6,7 +6,7 @@ const env = require('./env');
 
 // Tạo axios instance gọi tới AI_SERVICE (Flask/FastAPI chạy trên :8000)
 const aiClient = axios.create({
-  baseURL: env.AI_SERVICE_URL,
+  baseURL: env.AI_RECOMMEND_URL,
   timeout: 30000, // AI model có thể mất thời gian trả lời
   headers: { 'Content-Type': 'application/json' },
 });

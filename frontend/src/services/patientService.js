@@ -76,28 +76,6 @@ export const patientService = {
     const res = unwrap(await http.get("/patient/invoices", { params: { limit: 100 } }));
     return { success: true, data: res.data.map(toUiInvoice) };
   },
-
-  async payInvoice(id) {
-    const res = unwrap(await http.post(`/patient/invoices/${id}/pay-wallet`));
-    return {
-      success: true,
-      data: {
-        invoice: toUiInvoice(res.data.invoice),
-        newBalance: Number(res.data.walletBalance),
-      },
-    };
-  },
-
-  async getWalletBalance() {
-    const res = unwrap(await http.get("/patient/wallet"));
-    return { success: true, data: { balance: Number(res.data.balance) } };
-  },
-
-  async loadBalance(_patientId, amount, { bankCode } = {}) {
-    const res = unwrap(await http.post("/patient/wallet/topup", { amount, bankCode: bankCode || undefined }));
-    return { success: true, data: res.data };
-  },
-
   async payInvoiceVnpay(id, { bankCode } = {}) {
     const res = unwrap(await http.post(`/patient/invoices/${id}/pay-vnpay`, { bankCode: bankCode || undefined }));
     return { success: true, data: res.data };

@@ -93,7 +93,7 @@ test('admin sửa hồ sơ bác sĩ', async () => {
   assert.equal(r.body.data.email, newDoctor.email);
 });
 
-test('admin tạo bệnh nhân (có ví 0đ) và xem hồ sơ bệnh nhân', async () => {
+test('admin tạo bệnh nhân và xem hồ sơ bệnh nhân', async () => {
   const r = await api('POST', '/api/admin/users', {
     token: admin.accessToken,
     body: { role: 'PATIENT', email: testEmail('pat-by-admin'), fullName: nextTestName(), password: 'Test@12345', gender: 'male' },
@@ -101,7 +101,7 @@ test('admin tạo bệnh nhân (có ví 0đ) và xem hồ sơ bệnh nhân', asy
   assert.equal(r.status, 201);
   const d = await api('GET', `/api/admin/patients/${r.body.data.patient.id}`, { token: admin.accessToken });
   assert.equal(d.status, 200);
-  assert.equal(d.body.data.walletBalance, '0.00');
+  assert.equal(d.body.data.walletBalance, undefined);
   assert.equal(d.body.data.gender, 'MALE');
 });
 

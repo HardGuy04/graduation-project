@@ -6,7 +6,6 @@ SET NAMES utf8mb4;
 SET time_zone = '+00:00';
 SET FOREIGN_KEY_CHECKS = 0;
 
-DELETE FROM `wallet_transaction`;
 DELETE FROM `notification`;
 DELETE FROM `invoice_detail`;
 DELETE FROM `invoice`;
@@ -17,7 +16,6 @@ DELETE FROM `appointment`;
 DELETE FROM `income`;
 DELETE FROM `doctor_leave`;
 DELETE FROM `doctor_schedule`;
-DELETE FROM `wallet`;
 DELETE FROM `patient`;
 DELETE FROM `doctor`;
 DELETE FROM `admin_profile`;
@@ -124,10 +122,6 @@ INSERT INTO `patient` (`id`, `user_id`, `date_of_birth`, `gender`, `address`) VA
   (14, 214, '1994-03-17', 'MALE', 'Thanh Trì, Hà Nội'),
   (15, 215, '1991-07-29', 'FEMALE', 'Bắc Từ Liêm, Hà Nội');
 
-INSERT INTO `wallet` (`patient_id`, `balance`) VALUES
-  (1, 5000000.00), (2, 12000000.00), (3, 800000.00), (4, 3200000.00), (5, 20000000.00),
-  (6, 250000.00), (7, 1500000.00), (8, 6000000.00), (9, 4500000.00), (10, 7000000.00),
-  (11, 2800000.00), (12, 9100000.00), (13, 1500000.00), (14, 4300000.00), (15, 6700000.00);
 
 INSERT INTO `doctor_schedule` (`id`, `doctor_id`, `day_of_week`, `start_time`, `end_time`, `slot_duration`, `max_patient`, `status`) VALUES
   (1, 1, 1, '08:00:00', '12:00:00', 30, 8, 'ACTIVE'),
@@ -248,7 +242,7 @@ INSERT INTO `invoice` (`id`, `appointment_id`, `total_amount`, `payment_status`,
   (901, 1001, 285000.00, 'PAID', 'CASH', DATE_SUB(TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -6 DAY), '10:00:00'), INTERVAL 7 HOUR), DATE_SUB(TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -6 DAY), '09:30:00'), INTERVAL 7 HOUR)),
   (902, 1002, 570000.00, 'PAID', 'CARD', DATE_SUB(TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -5 DAY), '16:00:00'), INTERVAL 7 HOUR), DATE_SUB(TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -5 DAY), '15:30:00'), INTERVAL 7 HOUR)),
   (903, 1003, 315000.00, 'PAID', 'TRANSFER', DATE_SUB(TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -4 DAY), '11:00:00'), INTERVAL 7 HOUR), DATE_SUB(TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -5 DAY), '14:30:00'), INTERVAL 7 HOUR)),
-  (904, 1004, 360000.00, 'PAID', 'WALLET', DATE_SUB(TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -4 DAY), '11:00:00'), INTERVAL 7 HOUR), DATE_SUB(TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -4 DAY), '10:30:00'), INTERVAL 7 HOUR)),
+  (904, 1004, 360000.00, 'PAID', 'CASH', DATE_SUB(TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -4 DAY), '11:00:00'), INTERVAL 7 HOUR), DATE_SUB(TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -4 DAY), '10:30:00'), INTERVAL 7 HOUR)),
   (905, 1005, 245000.00, 'UNPAID', NULL, NULL, DATE_SUB(TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -4 DAY), '16:00:00'), INTERVAL 7 HOUR)),
   (906, 1006, 350000.00, 'PAID', 'CASH', DATE_SUB(TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -3 DAY), '10:00:00'), INTERVAL 7 HOUR), DATE_SUB(TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -3 DAY), '09:45:00'), INTERVAL 7 HOUR)),
   (907, 1007, 430000.00, 'UNPAID', NULL, NULL, DATE_SUB(TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -3 DAY), '15:00:00'), INTERVAL 7 HOUR)),
@@ -272,13 +266,7 @@ INSERT INTO `invoice_detail` (`invoice_id`, `label`, `amount`) VALUES
   (911, 'Phí khám Tai Mũi Họng', 200000.00), (911, 'Thuốc kê đơn', 90000.00),
   (912, 'Phí khám Da liễu', 250000.00), (912, 'Thuốc / mỹ phẩm điều trị', 130000.00);
 
-INSERT INTO `wallet_transaction` (`wallet_id`, `invoice_id`, `type`, `amount`, `balance_after`, `created_at`)
-SELECT w.id, 904, 'PAYMENT', 360000.00, w.balance, DATE_SUB(TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -4 DAY), '11:00:00'), INTERVAL 7 HOUR)
-  FROM `wallet` w WHERE w.patient_id = 7;
 
-INSERT INTO `wallet_transaction` (`wallet_id`, `invoice_id`, `type`, `amount`, `balance_after`, `created_at`)
-SELECT w.id, NULL, 'TOPUP', 2000000.00, w.balance, DATE_SUB(TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -10 DAY), '12:00:00'), INTERVAL 7 HOUR)
-  FROM `wallet` w WHERE w.patient_id = 1;
 
 INSERT INTO `notification` (`patient_id`, `appointment_id`, `type`, `text`, `is_read`, `created_at`) VALUES
   (1, 1011, 'CONFIRMED', CONCAT('Lịch hẹn với BS. Nguyễn Đức Minh ngày ', CURDATE(), ' lúc 14:00 đã được xác nhận.'), 0, UTC_TIMESTAMP()),
