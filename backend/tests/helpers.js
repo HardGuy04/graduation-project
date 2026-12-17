@@ -50,8 +50,39 @@ export async function registerPatient(tag, extra = {}) {
   const res = await api('POST', '/api/auth/register', {
     body: { fullName: nextTestName(), email, phone: '0900000000', password: 'Test@12345', ...extra },
   });
-  if (res.status !== 201) throw new Error(`Đăng ký ${email} thất bại: ${res.status} ${JSON.stringify(res.body)}`);
-  return { email, password: 'Test@12345', ...res.body.data };
+  if (res.status !== 201 && res.status !== 202) {
+    throw new Error(`Đăng ký ${email} thất bại: ${res.status} ${JSON.stringify(res.body)}`);
+  }
+  // Đăng ký xong phải xác thực email bằng OTP trước khi đăng nhập.
+  // Mã không còn trả về API/console: test đọc log mail của địa chỉ thử nghiệm.
+  const code = await otpCodeFor(email);
+  const verified = await api('POST', '/api/auth/verify-email', { body: { email, code } });
+  if (verified.status !== 200) {
+    throw new Error(`Xác thực ${email} thất bại: ${verified.status} ${JSON.stringify(verified.body)}`);
+  }
+  const session = await login(email, 'Test@12345');
+  return { email, password: 'Test@12345', ...session };
+}
+
+/** Lấy mã OTP từ log mail của địa chỉ thử nghiệm (uploads/dev-mail.log). */
+export async function otpCodeFor(email) {
+  const { readDevMailLog } = await import('../src/services/mail.service.js');
+  const mails = (await readDevMailLog()).filter((m) => m.to === email);
+  const last = mails[mails.length - 1];
+  const code = last && /\b(\d{6})\b/.exec(last.text)?.[1];
+  if (!code) {
+    throw new Error(
+      `Không lấy được mã OTP của ${email} từ uploads/dev-mail.log. `
+      + 'Hãy chắc chắn backend đang chạy và email dùng miền thử nghiệm @test.medicare.vn.',
+    );
+  }
+  return code;
+}
+
+/** Yêu cầu mã mới cho tài khoản chưa xác thực. */
+export async function requestOtp(email) {
+  const r = await api('POST', '/api/auth/resend-otp', { body: { email } });
+  return { status: r.status, body: r.body };
 }
 
 // Tài khoản do `npm run seed` tạo (miền thử nghiệm @test.medicare.vn)

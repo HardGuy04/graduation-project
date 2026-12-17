@@ -22,7 +22,7 @@ async function ensureUser(conn, { email, fullName, role, phone }) {
   return getOrInsert(
     conn,
     'SELECT id FROM users WHERE email = ?', [email],
-    'INSERT INTO users (username, email, phone, password_hash, full_name, role) VALUES (?, ?, ?, ?, ?, ?)',
+    'INSERT INTO users (username, email, phone, password_hash, full_name, role, email_verified_at) VALUES (?, ?, ?, ?, ?, ?, UTC_TIMESTAMP())',
     [email, email, phone, hash, fullName, role],
   );
 }

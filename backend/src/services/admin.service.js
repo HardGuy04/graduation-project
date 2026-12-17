@@ -62,7 +62,8 @@ export async function createUser(b) {
       if (role === ROLES.PATIENT) return (await insertPatientAccount(conn, acc, profile)).userId;
 
       const [u] = await conn.query(
-        'INSERT INTO users (username, email, phone, password_hash, full_name, role) VALUES (?, ?, ?, ?, ?, ?)',
+        // Admin tạo tài khoản → coi như đã xác thực email (không gửi OTP)
+        'INSERT INTO users (username, email, phone, password_hash, full_name, role, email_verified_at) VALUES (?, ?, ?, ?, ?, ?, UTC_TIMESTAMP())',
         [acc.username, acc.email, acc.phone, await hashPassword(acc.password), acc.fullName, role],
       );
       if (role === ROLES.DOCTOR) {

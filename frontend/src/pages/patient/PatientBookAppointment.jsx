@@ -15,7 +15,7 @@ import { PageHeader } from "../../components/app/PageHeader";
 import { commonService } from "../../services/commonService";
 import { patientService } from "../../services/patientService";
 import { useAuth } from "../../context/AuthContext";
-import { formatDateLong } from "../../utils/formatters";
+import { formatDateLong, clinicToday } from "../../utils/formatters";
 
 const STEPS = ["Chuyên khoa", "Bác sĩ", "Thời gian", "Xác nhận"];
 
@@ -45,7 +45,7 @@ export default function PatientBookAppointment() {
   const [doctors, setDoctors] = useState(null);
   const [specialty, setSpecialty] = useState(null);
   const [doctor, setDoctor] = useState(null);
-  const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
+  const [date, setDate] = useState(clinicToday());
   const [slots, setSlots] = useState(null);
   const [slot, setSlot] = useState(null);
   const [reason, setReason] = useState("");

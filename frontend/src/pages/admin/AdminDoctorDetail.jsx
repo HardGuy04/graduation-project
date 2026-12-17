@@ -16,7 +16,7 @@ import { DateFieldRHF } from "../../components/app/DateField";
 import { toISODate } from "@/lib/date";
 import { ComboboxFieldRHF } from "../../components/app/ComboboxField";
 import { adminService } from "../../services/adminService";
-import { formatCurrency, formatDateLong } from "../../utils/formatters";
+import { formatCurrency, formatDateLong, clinicToday } from "../../utils/formatters";
 import { WEEKDAY_LABEL } from "../../utils/constants";
 
 export default function AdminDoctorDetail() {
@@ -239,10 +239,10 @@ function ScheduleFormModal({ open, onClose, doctorId, onSaved }) {
 
 function LeaveFormModal({ open, onClose, doctorId, onSaved }) {
   const { register, control, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm({
-    defaultValues: { date: new Date().toISOString().slice(0, 10), reason: "" },
+    defaultValues: { date: clinicToday(), reason: "" },
   });
 
-  useEffect(() => { if (open) reset({ date: new Date().toISOString().slice(0, 10), reason: "" }); }, [open]); // eslint-disable-line
+  useEffect(() => { if (open) reset({ date: clinicToday(), reason: "" }); }, [open]); // eslint-disable-line
 
   async function onSubmit(values) {
     try {

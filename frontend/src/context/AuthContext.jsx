@@ -44,10 +44,19 @@ export function AuthProvider({ children }) {
   }
 
   async function register(payload) {
+    // Đăng ký xong chưa có phiên: phải xác thực email bằng OTP trước khi đăng nhập
     const res = await authService.register(payload);
-    persist(res.data.user, res.data);
-    setUser(res.data.user);
-    return res.data.user;
+    return res.data;
+  }
+
+  async function verifyEmail(payload) {
+    const res = await authService.verifyEmail(payload);
+    return res.data;
+  }
+
+  async function resendOtp(email) {
+    const res = await authService.resendOtp(email);
+    return res.data;
   }
 
   function updateLocalUser(patch) {
@@ -68,7 +77,7 @@ export function AuthProvider({ children }) {
   }
 
   const value = useMemo(
-    () => ({ user, initializing, login, register, logout, updateLocalUser }),
+    () => ({ user, initializing, login, register, verifyEmail, resendOtp, logout, updateLocalUser }),
     [user, initializing]
   );
 

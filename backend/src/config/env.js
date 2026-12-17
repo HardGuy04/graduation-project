@@ -65,6 +65,26 @@ const env = Object.freeze({
   VNPAY_RETURN_URL: process.env.VNPAY_RETURN_URL || `http://localhost:${process.env.PORT || 5000}/api/payments/vnpay/return`,
   // Cổng thanh toán: sandbox (môi trường test) hoặc production (thật).
   VNPAY_PAY_URL: process.env.VNPAY_PAY_URL || 'https://sandbox.vnpayment.vn/paymentv2/vpcpay.html',
+
+  // ── Gửi mail (OTP xác thực email) ──
+  // Mã OTP chỉ gửi tới hộp thư người đăng ký: không in ra console, không trả về response API.
+  // Production BẮT BUỘC có SMTP (kiểm tra bên dưới).
+  SMTP_HOST: process.env.SMTP_HOST || '',
+  SMTP_PORT: Number(process.env.SMTP_PORT || 587),
+  SMTP_SECURE: process.env.SMTP_SECURE === 'true', // true với cổng 465, false với 587
+  SMTP_USER: process.env.SMTP_USER || '',
+  SMTP_PASS: process.env.SMTP_PASS || '',
+  MAIL_FROM: process.env.MAIL_FROM || 'MediCare Hub <no-reply@medicare.local>',
+  // Thời gian sống và chính sách của mã OTP
+  OTP_TTL_MINUTES: Number(process.env.OTP_TTL_MINUTES || 10),
+  OTP_MAX_ATTEMPTS: Number(process.env.OTP_MAX_ATTEMPTS || 5),
+  OTP_RESEND_SECONDS: Number(process.env.OTP_RESEND_SECONDS || 60),
+  OTP_MAX_PER_HOUR: Number(process.env.OTP_MAX_PER_HOUR || 5),
 });
+
+// Ở production không được log mã OTP ra console: thiếu SMTP thì dừng ngay lúc khởi động
+if (env.NODE_ENV === 'production' && !(env.SMTP_HOST && env.SMTP_USER && env.SMTP_PASS)) {
+  throw new Error('Thiếu cấu hình SMTP (SMTP_HOST, SMTP_USER, SMTP_PASS) ở môi trường production');
+}
 
 export default env;

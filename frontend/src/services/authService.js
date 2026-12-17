@@ -16,8 +16,17 @@ export const authService = {
     return { success: true, data: session(res.data) };
   },
   async register(payload) {
+    // Không trả session: tài khoản phải xác thực email bằng OTP trước khi đăng nhập
     const res = unwrap(await http.post("/auth/register", payload));
-    return { success: true, data: session(res.data) };
+    return { success: true, data: res.data };
+  },
+  async verifyEmail({ email, code }) {
+    const res = unwrap(await http.post("/auth/verify-email", { email, code }));
+    return { success: true, data: res.data };
+  },
+  async resendOtp(email) {
+    const res = unwrap(await http.post("/auth/resend-otp", { email }));
+    return { success: true, data: res.data };
   },
   async changePassword({ oldPassword, newPassword }) {
     const res = unwrap(await http.post("/auth/change-password", { oldPassword, newPassword }));

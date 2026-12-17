@@ -15,7 +15,7 @@ import { EmptyState, Spinner } from "../../components/ui/Feedback";
 import ConfirmDialog from "../../components/ui/ConfirmDialog";
 import { adminService } from "../../services/adminService";
 import { commonService } from "../../services/commonService";
-import { formatDate, formatDateTime } from "../../utils/formatters";
+import { formatDate, formatDateTime, clinicToday } from "../../utils/formatters";
 import { cn } from "@/lib/utils";
 
 const STATUS_TABS = [
@@ -222,7 +222,7 @@ function CreateAppointmentModal({ open, onClose, onSaved }) {
 
   useEffect(() => {
     if (!open) return;
-    reset({ date: new Date().toISOString().slice(0, 10) });
+    reset({ date: clinicToday() });
     (async () => {
       const [p, d] = await Promise.all([adminService.getPatients(), commonService.getPublicDoctors()]);
       setPatients(p.data);

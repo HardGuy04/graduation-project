@@ -15,7 +15,7 @@ import { PageHeader } from "../../components/app/PageHeader";
 import { useAuth } from "../../context/AuthContext";
 import { doctorService } from "../../services/doctorService";
 import { WEEKDAY_LABEL } from "../../utils/constants";
-import { formatDateLong } from "../../utils/formatters";
+import { formatDateLong, clinicToday } from "../../utils/formatters";
 
 const WEEK = [1, 2, 3, 4, 5, 6, 0];
 const SHIFT_STATUS_OPTIONS = [
@@ -315,7 +315,7 @@ function ShiftDialog({ shift, onClose, onSaved }) {
 
 function LeaveDialog({ open, onClose, onSaved }) {
   const { register, control, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm({ defaultValues: { date: "", reason: "" } });
-  const todayStr = new Date().toISOString().slice(0, 10);
+  const todayStr = clinicToday();
 
   useEffect(() => { if (open) reset({ date: "", reason: "" }); }, [open, reset]);
 

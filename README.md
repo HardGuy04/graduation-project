@@ -37,7 +37,7 @@ docker exec -i clinic-mysql mysql -uroot -proot clinic < backend/database/schema
 docker exec -i clinic-mysql mysql -uroot -proot clinic < backend/database/seed.sql
 ```
 
-Chạy các migration (bảng `login_attempts`, `notification`, thanh toán VNPay, hồ sơ bác sĩ):
+Chạy các migration (bảng `login_attempts`, `notification`, thanh toán VNPay, hồ sơ bác sĩ, xác thực email):
 
 ```bash
 for f in backend/database/migrations/*.sql; do
@@ -56,6 +56,25 @@ npm run dev               # http://localhost:5000
 ```
 
 Biến bắt buộc trong `backend/.env`: `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `JWT_SECRET` (>= 32 ký tự).
+
+### Gửi mail (xác thực email khi đăng ký)
+
+Đăng ký bệnh nhân mới yêu cầu nhập mã OTP 6 số gửi qua mail. Mã **chỉ** được gửi tới hộp thư của
+người đăng ký — không hiển thị trên giao diện và không in ra console. Cấu hình SMTP trong
+`backend/.env` (ví dụ Resend):
+
+```bash
+SMTP_HOST=smtp.resend.com
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER=resend
+SMTP_PASS=re_xxxxxxxx        # API key của Resend
+MAIL_FROM=MediCare Hub <onboarding@resend.dev>
+```
+
+Các biến khác (đều có mặc định): `OTP_TTL_MINUTES=10`, `OTP_MAX_ATTEMPTS=5`,
+`OTP_RESEND_SECONDS=60`, `OTP_MAX_PER_HOUR=5`. Ở `NODE_ENV=production`, backend sẽ không
+khởi động nếu thiếu cấu hình SMTP (để không lộ mã ra log).
 
 ## 3. AI Service
 

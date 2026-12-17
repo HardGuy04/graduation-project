@@ -7,6 +7,18 @@ export function formatCurrency(value) {
   }).format(value);
 }
 
+/**
+ * Ngày hôm nay dạng 'YYYY-MM-DD' theo GIỜ PHÒNG KHÁM (UTC+7), không phải UTC.
+ * new Date().toISOString() trả giờ UTC: từ 00:00 đến 07:00 giờ VN nó vẫn là "hôm qua",
+ * khiến lịch hẹn của hôm nay bị lọc mất.
+ */
+export const CLINIC_OFFSET_MINUTES = 7 * 60;
+
+export function clinicToday(offsetMinutes = CLINIC_OFFSET_MINUTES) {
+  const shifted = new Date(Date.now() + offsetMinutes * 60_000);
+  return shifted.toISOString().slice(0, 10);
+}
+
 export function formatDate(dateStr, options) {
   if (!dateStr) return "—";
   const d = new Date(dateStr);

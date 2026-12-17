@@ -6,6 +6,7 @@ import * as v from '../utils/validate.js';
 import { ROLES, USER_STATUS, GENDERS } from '../utils/constants.js';
 import { removeLocalAvatar } from './avatar.service.js';
 import { hasColumn, doctorBioSelect } from '../utils/schema.js';
+import { issueCode, sendCode } from './emailVerification.service.js';
 import {
   signAccessToken, accessTokenTtlSeconds, generateRefreshToken, hashToken, newFamilyId,
 } from '../utils/jwt.js';
@@ -80,7 +81,7 @@ export async function getUserProfile(userId, conn = pool) {
   const bio = await doctorBioSelect();
   const [rows] = await conn.query(
     `SELECT u.id, u.username, u.email, u.phone, u.full_name, u.avatar_url, u.role, u.status,
-            u.created_at, u.updated_at,
+            u.email_verified_at, u.created_at, u.updated_at,
             p.id AS patient_id, p.date_of_birth, p.gender, p.address,
             d.id AS doctor_id, d.specialty_id, s.name AS specialty_name, d.experience, d.degree, ${bio} AS bio,
             a.id AS admin_id, a.position
@@ -105,6 +106,7 @@ export function serializeUser(r) {
     avatarUrl: r.avatar_url,
     role: r.role,
     status: r.status,
+    emailVerifiedAt: v.fromMysql(r.email_verified_at),
     createdAt: v.fromMysql(r.created_at),
     updatedAt: v.fromMysql(r.updated_at),
   };
@@ -183,11 +185,12 @@ export function parsePatientInput(b) {
 }
 
 /** Chèn users + patient trên connection đang trong transaction. */
-export async function insertPatientAccount(conn, acc, pat) {
+export async function insertPatientAccount(conn, acc, pat, { verified = true } = {}) {
   const passwordHash = await bcrypt.hash(acc.password, BCRYPT_ROUNDS);
+  // verified=false: tài khoản tự đăng ký, phải xác thực email bằng OTP mới đăng nhập được
   const [u] = await conn.query(
-    `INSERT INTO users (username, email, phone, password_hash, full_name, role)
-     VALUES (?, ?, ?, ?, ?, 'PATIENT')`,
+    `INSERT INTO users (username, email, phone, password_hash, full_name, role, email_verified_at)
+     VALUES (?, ?, ?, ?, ?, 'PATIENT', ${verified ? 'UTC_TIMESTAMP()' : 'NULL'})`,
     [acc.username, acc.email, acc.phone, passwordHash, acc.fullName],
   );
   const [p] = await conn.query(
@@ -201,17 +204,30 @@ export async function hashPassword(pw) {
   return bcrypt.hash(pw, BCRYPT_ROUNDS);
 }
 
-/** Tự đăng ký: luôn là PATIENT. Trùng email/username do unique index bắt (không SELECT kiểm tra trước). */
-export async function register(input) {
+/**
+ * Tự đăng ký: luôn là PATIENT, tài khoản ở trạng thái CHƯA xác thực email.
+ * Trùng email/username do unique index bắt (không SELECT kiểm tra trước).
+ * Không trả token: người dùng phải nhập mã OTP gửi qua mail trước.
+ */
+export async function register(input, { ip } = {}) {
   const acc = parseAccountInput(input);
   const pat = parsePatientInput(input);
   try {
-    return await withTransaction(async (conn) => {
-      const { userId } = await insertPatientAccount(conn, acc, pat);
-      const tokens = await issueTokens(conn, { id: userId, role: ROLES.PATIENT });
-      const user = await getUserProfile(userId, conn);
-      return { user, ...tokens };
+    const { user, code } = await withTransaction(async (conn) => {
+      const { userId } = await insertPatientAccount(conn, acc, pat, { verified: false });
+      const user = { id: userId, email: acc.email, fullName: acc.fullName };
+      return { user, code: await issueCode(conn, user, { ip, freshUser: true }) };
     });
+    // Gửi mail sau khi commit: SMTP lỗi thì tài khoản vẫn còn, người dùng bấm "Gửi lại mã"
+    const sent = await sendCode(user, code);
+    return {
+      verificationRequired: true,
+      email: acc.email,
+      sent,
+      message: sent
+        ? 'Đã gửi mã xác thực tới email của bạn'
+        : 'Chưa gửi được mail xác thực, vui lòng kiểm tra cấu hình SMTP rồi bấm "Gửi lại mã"',
+    };
   } catch (err) {
     throw translateUserDup(err, acc);
   }
@@ -228,7 +244,7 @@ export async function login(input, ip) {
   }
 
   const [rows] = await pool.query(
-    'SELECT id, role, status, password_hash FROM users WHERE email = ? OR username = ? LIMIT 1',
+    'SELECT id, role, status, email_verified_at, password_hash FROM users WHERE email = ? OR username = ? LIMIT 1',
     [login, login],
   );
   const user = rows[0];
@@ -241,6 +257,10 @@ export async function login(input, ip) {
   // Chỉ báo khóa SAU khi mật khẩu đúng để không lộ trạng thái tài khoản cho người đoán mò
   if (user.status !== USER_STATUS.ACTIVE) {
     throw new AppError(403, 'ACCOUNT_LOCKED', 'Tài khoản đã bị khóa, vui lòng liên hệ phòng khám');
+  }
+  // Tài khoản tự đăng ký phải xác thực email trước khi đăng nhập
+  if (!user.email_verified_at) {
+    throw new AppError(403, 'EMAIL_NOT_VERIFIED', 'Email chưa được xác thực, vui lòng nhập mã đã gửi tới hộp thư của bạn');
   }
 
   return withTransaction(async (conn) => {

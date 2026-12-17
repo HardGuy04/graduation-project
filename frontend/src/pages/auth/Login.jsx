@@ -6,11 +6,14 @@ import { HiOutlineMail, HiOutlineLockClosed, HiOutlineEye, HiOutlineEyeOff } fro
 import Button from "../../components/ui/Button";
 import { FormRow, Input } from "../../components/ui/Field";
 import { useAuth } from "../../context/AuthContext";
+import OtpVerifyForm from "../../components/app/OtpVerifyForm";
 export default function Login() {
   const { login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [showPassword, setShowPassword] = useState(false);
+  // Tài khoản tồn tại nhưng chưa xác thực email → hiện form nhập OTP ngay tại đây
+  const [unverifiedEmail, setUnverifiedEmail] = useState("");
   const {
     register, handleSubmit, formState: { errors, isSubmitting },
   } = useForm({ defaultValues: { email: "", password: "" } });
@@ -22,8 +25,26 @@ export default function Login() {
       const from = location.state?.from?.pathname;
       navigate(from && from !== "/login" ? from : `/${user.role}`, { replace: true });
     } catch (err) {
+      if (err.code === "EMAIL_NOT_VERIFIED") {
+        setUnverifiedEmail(values.email);
+        return;
+      }
       toast.error(err.message || "Đăng nhập thất bại");
     }
+  }
+
+  if (unverifiedEmail) {
+    return (
+      <div className="animate-fade-in">
+        <h1 className="font-display text-3xl font-extrabold text-ink">Xác thực email</h1>
+        <OtpVerifyForm
+          email={unverifiedEmail}
+          initialCooldown={0}
+          onVerified={() => setUnverifiedEmail("")}
+          onBack={() => setUnverifiedEmail("")}
+        />
+      </div>
+    );
   }
 
   return (

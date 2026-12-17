@@ -7,6 +7,8 @@ import * as c from '../controllers/auth.controller.js';
 const router = Router();
 
 router.post('/register', c.register);
+router.post('/verify-email', c.verifyEmail);
+router.post('/resend-otp', c.resendOtp);
 router.post('/login', c.login);
 router.post('/refresh', c.refresh);
 // Không yêu cầu access token: access token có thể đã hết hạn, giữ refresh token là đủ chứng minh

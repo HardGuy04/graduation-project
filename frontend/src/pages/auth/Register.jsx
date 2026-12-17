@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
@@ -8,22 +9,42 @@ import { GENDER_OPTIONS } from "../../utils/constants";
 import { DateFieldRHF } from "../../components/app/DateField";
 import { toISODate } from "@/lib/date";
 import { useAuth } from "../../context/AuthContext";
+import OtpVerifyForm from "../../components/app/OtpVerifyForm";
 
 export default function Register() {
   const { register: registerUser } = useAuth();
   const navigate = useNavigate();
+  // Bước 1: điền form → bước 2: xác thực email bằng OTP
+  const [pendingEmail, setPendingEmail] = useState("");
   const {
     register, control, handleSubmit, watch, formState: { errors, isSubmitting },
   } = useForm({ defaultValues: { gender: "male" } });
 
   async function onSubmit(values) {
     try {
-      const user = await registerUser(values);
-      toast.success("Đăng ký thành công! Chào mừng bạn đến với MediCare Hub.");
-      navigate(`/${user.role}`, { replace: true });
+      const data = await registerUser(values);
+      setPendingEmail(data.email);
+      toast.success(
+        data.sent === false
+          ? "Đã tạo tài khoản nhưng chưa gửi được mail. Kiểm tra cấu hình SMTP rồi bấm \"Gửi lại mã\"."
+          : "Đã gửi mã xác thực tới email của bạn."
+      );
     } catch (err) {
       toast.error(err.message || "Đăng ký thất bại");
     }
+  }
+
+  if (pendingEmail) {
+    return (
+      <div className="animate-fade-in">
+        <h1 className="font-display text-3xl font-extrabold text-ink">Xác thực email</h1>
+        <OtpVerifyForm
+          email={pendingEmail}
+          onVerified={() => navigate("/login", { replace: true })}
+          onBack={() => setPendingEmail("")}
+        />
+      </div>
+    );
   }
 
   return (
