@@ -1,0 +1,120 @@
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      TZ: Asia/Ho_Chi_Minh
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_0900_ai_ci --default-time-zone=+00:00
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./backend/database/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-p${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+    networks: [appnet]
+
+  app:
+    image: ghcr.io/hardguy04/graduation-project/backend:${IMAGE_TAG:-latest}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      AI_RECOMMEND_URL: http://recommend:8000
+      AI_CHATBOT_URL: http://chatbot:8001
+      AI_SERVICE_URL: http://recommend:8000
+      API_PUBLIC_URL: https://medicareconnect.site
+      FRONTEND_URL: https://medicareconnect.site
+      CORS_ORIGIN: https://medicareconnect.site,https://www.medicareconnect.site
+      VNPAY_RETURN_URL: https://medicareconnect.site/api/payments/vnpay/return
+    expose:
+      - "5000"
+    volumes:
+      - upload_data:/app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+      recommend:
+        condition: service_started
+      chatbot:
+        condition: service_started
+    networks: [appnet]
+
+  recommend:
+    build:
+      context: .
+      dockerfile: AI_SERVICES/RECOMMEND_SYSTEM/Dockerfile
+    image: ghcr.io/hardguy04/graduation-project/recommend:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    environment:
+      HOST: 0.0.0.0
+      PORT: 8000
+      AI_INTERNAL_KEY: ${AI_INTERNAL_KEY}
+      KB_REQUIRE_REVIEWED: "false"
+      LOG_LEVEL: INFO
+    expose:
+      - "8000"
+    networks: [appnet]
+
+  chatbot:
+    build:
+      context: .
+      dockerfile: chatbot.Dockerfile
+    image: ghcr.io/hardguy04/graduation-project/chatbot:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    environment:
+      DB_MODE: mock
+      MYSQL_HOST: db
+      MYSQL_PORT: 3306
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME}
+    expose:
+      - "8001"
+    networks: [appnet]
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend.Dockerfile
+      args:
+        VITE_API_URL: /api
+    image: ghcr.io/hardguy04/graduation-project/frontend:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    expose:
+      - "80"
+    depends_on: [app]
+    networks: [appnet]
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [app, frontend]
+    networks: [appnet]
+
+volumes:
+  db_data:
+  upload_data:
+  caddy_data:
+  caddy_config:
+
+networks:
+  appnet:
+    driver: bridge
