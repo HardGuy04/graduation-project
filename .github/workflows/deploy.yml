@@ -1,0 +1,123 @@
+﻿name: Deploy to VPS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push backend
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile
+          push: true
+          tags: |
+            ghcr.io/hardguy04/graduation-project/backend:${{ github.sha }}
+            ghcr.io/hardguy04/graduation-project/backend:latest
+          cache-from: type=gha,scope=backend
+          cache-to: type=gha,mode=max,scope=backend
+
+      - name: Build and push frontend
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: frontend.Dockerfile
+          push: true
+          build-args: |
+            VITE_API_URL=/api
+          tags: |
+            ghcr.io/hardguy04/graduation-project/frontend:${{ github.sha }}
+            ghcr.io/hardguy04/graduation-project/frontend:latest
+          cache-from: type=gha,scope=frontend
+          cache-to: type=gha,mode=max,scope=frontend
+
+      - name: Build and push recommend
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: AI_SERVICES/RECOMMEND_SYSTEM/Dockerfile
+          push: true
+          tags: |
+            ghcr.io/hardguy04/graduation-project/recommend:${{ github.sha }}
+            ghcr.io/hardguy04/graduation-project/recommend:latest
+          cache-from: type=gha,scope=recommend
+          cache-to: type=gha,mode=max,scope=recommend
+
+      - name: Build and push chatbot
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: chatbot.Dockerfile
+          push: true
+          tags: |
+            ghcr.io/hardguy04/graduation-project/chatbot:${{ github.sha }}
+            ghcr.io/hardguy04/graduation-project/chatbot:latest
+          cache-from: type=gha,scope=chatbot
+          cache-to: type=gha,mode=max,scope=chatbot
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.2.0
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          IMAGE_TAG: ${{ github.sha }}
+          GITHUB_ACTOR: ${{ github.actor }}
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: ${{ secrets.SSH_PORT }}
+          envs: GHCR_TOKEN,IMAGE_TAG,GITHUB_ACTOR
+          script: |
+            set -e
+            cd /home/deploy/app
+            echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+            ./deploy.sh "$IMAGE_TAG"
+
+      - name: Notify Discord
+        if: always()
+        env:
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+          JOB_STATUS: ${{ job.status }}
+          COMMIT_SHA: ${{ github.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "$WEBHOOK_URL" ]; then
+            echo "Chua co WEBHOOK_URL, bo qua thong bao."
+            exit 0
+          fi
+          PAYLOAD=$(printf '{"content":"Deploy %s - %s\\nCommit: %s\\nLog: %s"}' "$JOB_STATUS" "$GITHUB_REPOSITORY" "$COMMIT_SHA" "$RUN_URL")
+          curl -sS -X POST -H "Content-Type: application/json" --data "$PAYLOAD" "$WEBHOOK_URL" || true
