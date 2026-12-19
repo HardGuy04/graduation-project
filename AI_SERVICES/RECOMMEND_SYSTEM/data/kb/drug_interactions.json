@@ -1,8 +1,18 @@
 [
   {
     "id": "ddi_aspirin_blood_thinners",
-    "drug1_ids": ["med_aspirin", "aspirin"],
-    "drug2_ids": ["med_blood_thinners", "blood thinners", "med_clot_dissolving_medications", "clot-dissolving medications", "med_thrombolytic_drugs", "thrombolytic drugs"],
+    "drug1_ids": [
+      "med_aspirin",
+      "aspirin"
+    ],
+    "drug2_ids": [
+      "med_blood_thinners",
+      "blood thinners",
+      "med_clot_dissolving_medications",
+      "clot-dissolving medications",
+      "med_thrombolytic_drugs",
+      "thrombolytic drugs"
+    ],
     "drug1_name": "Aspirin",
     "drug2_name": "Thuốc chống đông / Tan huyết khối (Blood thinners)",
     "severity": "contraindicated",
@@ -13,8 +23,17 @@
   },
   {
     "id": "ddi_aspirin_nsaids",
-    "drug1_ids": ["med_aspirin", "aspirin"],
-    "drug2_ids": ["med_nsaids", "nsaids", "ibuprofen", "naproxen", "diclofenac"],
+    "drug1_ids": [
+      "med_aspirin",
+      "aspirin"
+    ],
+    "drug2_ids": [
+      "med_nsaids",
+      "nsaids",
+      "ibuprofen",
+      "naproxen",
+      "diclofenac"
+    ],
     "drug1_name": "Aspirin",
     "drug2_name": "Thuốc kháng viêm không steroid (NSAIDs)",
     "severity": "major",
@@ -25,8 +44,17 @@
   },
   {
     "id": "ddi_corticosteroids_nsaids",
-    "drug1_ids": ["med_corticosteroids", "corticosteroids", "med_inhaled_corticosteroids"],
-    "drug2_ids": ["med_nsaids", "nsaids", "med_aspirin", "aspirin"],
+    "drug1_ids": [
+      "med_corticosteroids",
+      "corticosteroids",
+      "med_inhaled_corticosteroids"
+    ],
+    "drug2_ids": [
+      "med_nsaids",
+      "nsaids",
+      "med_aspirin",
+      "aspirin"
+    ],
     "drug1_name": "Corticosteroids",
     "drug2_name": "Thuốc kháng viêm không steroid (NSAIDs / Aspirin)",
     "severity": "major",
@@ -37,8 +65,16 @@
   },
   {
     "id": "ddi_methotrexate_nsaids",
-    "drug1_ids": ["med_methotrexate", "methotrexate"],
-    "drug2_ids": ["med_nsaids", "nsaids", "med_aspirin", "aspirin"],
+    "drug1_ids": [
+      "med_methotrexate",
+      "methotrexate"
+    ],
+    "drug2_ids": [
+      "med_nsaids",
+      "nsaids",
+      "med_aspirin",
+      "aspirin"
+    ],
     "drug1_name": "Methotrexate",
     "drug2_name": "Thuốc kháng viêm không steroid (NSAIDs / Aspirin)",
     "severity": "contraindicated",
@@ -49,8 +85,14 @@
   },
   {
     "id": "ddi_nsaids_ace_inhibitors",
-    "drug1_ids": ["med_nsaids", "nsaids"],
-    "drug2_ids": ["med_ace_inhibitors", "ace inhibitors"],
+    "drug1_ids": [
+      "med_nsaids",
+      "nsaids"
+    ],
+    "drug2_ids": [
+      "med_ace_inhibitors",
+      "ace inhibitors"
+    ],
     "drug1_name": "Thuốc kháng viêm NSAIDs",
     "drug2_name": "Thuốc ức chế men chuyển (ACE inhibitors)",
     "severity": "major",
@@ -61,8 +103,20 @@
   },
   {
     "id": "ddi_ace_inhibitors_diuretics_potassium",
-    "drug1_ids": ["med_ace_inhibitors", "ace inhibitors"],
-    "drug2_ids": ["med_diuretics", "diuretics"],
+    "drug1_ids": [
+      "med_ace_inhibitors",
+      "ace inhibitors",
+      "med_perindopril",
+      "med_enalapril",
+      "perindopril",
+      "enalapril"
+    ],
+    "drug2_ids": [
+      "med_diuretics",
+      "diuretics",
+      "med_spironolactone",
+      "spironolactone"
+    ],
     "drug1_name": "Thuốc ức chế men chuyển (ACE inhibitors)",
     "drug2_name": "Thuốc lợi tiểu giữ Kali (Diuretics - Spironolactone)",
     "severity": "major",
@@ -73,8 +127,14 @@
   },
   {
     "id": "ddi_beta_blockers_calcium_channel_blockers",
-    "drug1_ids": ["med_beta_blockers", "beta-blockers"],
-    "drug2_ids": ["med_calcium_channel_blockers", "calcium channel blockers"],
+    "drug1_ids": [
+      "med_beta_blockers",
+      "beta-blockers"
+    ],
+    "drug2_ids": [
+      "med_calcium_channel_blockers",
+      "calcium channel blockers"
+    ],
     "drug1_name": "Thuốc chẹn Beta (Beta-blockers)",
     "drug2_name": "Thuốc chẹn kênh Canxi (Calcium channel blockers)",
     "severity": "contraindicated",
@@ -85,8 +145,18 @@
   },
   {
     "id": "ddi_insulin_beta_blockers",
-    "drug1_ids": ["med_insulin", "insulin", "med_sulfonylureas", "sulfonylureas", "med_metformin", "metformin"],
-    "drug2_ids": ["med_beta_blockers", "beta-blockers"],
+    "drug1_ids": [
+      "med_insulin",
+      "insulin",
+      "med_sulfonylureas",
+      "sulfonylureas",
+      "med_metformin",
+      "metformin"
+    ],
+    "drug2_ids": [
+      "med_beta_blockers",
+      "beta-blockers"
+    ],
     "drug1_name": "Thuốc điều trị đái tháo đường (Insulin / Sulfonylureas)",
     "drug2_name": "Thuốc chẹn Beta (Beta-blockers)",
     "severity": "major",
@@ -97,8 +167,16 @@
   },
   {
     "id": "ddi_nitroglycerin_vasodilators",
-    "drug1_ids": ["med_nitroglycerin", "nitroglycerin"],
-    "drug2_ids": ["med_antihypertensive_medications", "antihypertensive medications", "sildenafil", "tadalafil"],
+    "drug1_ids": [
+      "med_nitroglycerin",
+      "nitroglycerin"
+    ],
+    "drug2_ids": [
+      "med_antihypertensive_medications",
+      "antihypertensive medications",
+      "sildenafil",
+      "tadalafil"
+    ],
     "drug1_name": "Nitroglycerin",
     "drug2_name": "Thuốc ức chế PDE-5 / Thuốc giãn mạch mạnh",
     "severity": "contraindicated",
@@ -109,8 +187,18 @@
   },
   {
     "id": "ddi_antacids_antibiotics",
-    "drug1_ids": ["med_antacids", "antacids"],
-    "drug2_ids": ["med_antibiotics", "antibiotics", "med_oral_antibiotics", "oral antibiotics", "ciprofloxacin", "tetracycline"],
+    "drug1_ids": [
+      "med_antacids",
+      "antacids"
+    ],
+    "drug2_ids": [
+      "med_antibiotics",
+      "antibiotics",
+      "med_oral_antibiotics",
+      "oral antibiotics",
+      "ciprofloxacin",
+      "tetracycline"
+    ],
     "drug1_name": "Thuốc kháng acid (Antacids)",
     "drug2_name": "Kháng sinh đường uống (Antibiotics - Fluoroquinolones / Tetracyclines)",
     "severity": "moderate",
@@ -121,8 +209,14 @@
   },
   {
     "id": "ddi_antacids_levothyroxine",
-    "drug1_ids": ["med_antacids", "antacids"],
-    "drug2_ids": ["med_levothyroxine", "levothyroxine"],
+    "drug1_ids": [
+      "med_antacids",
+      "antacids"
+    ],
+    "drug2_ids": [
+      "med_levothyroxine",
+      "levothyroxine"
+    ],
     "drug1_name": "Thuốc kháng acid (Antacids)",
     "drug2_name": "Hormon tuyến giáp (Levothyroxine)",
     "severity": "moderate",
@@ -133,8 +227,16 @@
   },
   {
     "id": "ddi_antacids_ppis",
-    "drug1_ids": ["med_antacids", "antacids"],
-    "drug2_ids": ["med_proton_pump_inhibitors_ppis", "proton pump inhibitors (ppis)", "med_h2_blockers", "h2 blockers"],
+    "drug1_ids": [
+      "med_antacids",
+      "antacids"
+    ],
+    "drug2_ids": [
+      "med_proton_pump_inhibitors_ppis",
+      "proton pump inhibitors (ppis)",
+      "med_h2_blockers",
+      "h2 blockers"
+    ],
     "drug1_name": "Thuốc kháng acid (Antacids)",
     "drug2_name": "Thuốc ức chế bơm Proton (PPIs) / H2 Blockers",
     "severity": "minor",
@@ -145,8 +247,19 @@
   },
   {
     "id": "ddi_fluconazole_statins_cyp3a4",
-    "drug1_ids": ["med_fluconazole", "fluconazole", "med_ketoconazole", "ketoconazole", "med_antifungal_drugs"],
-    "drug2_ids": ["statin", "atorvastatin", "simvastatin", "med_oral_medications"],
+    "drug1_ids": [
+      "med_fluconazole",
+      "fluconazole",
+      "med_ketoconazole",
+      "ketoconazole",
+      "med_antifungal_drugs"
+    ],
+    "drug2_ids": [
+      "statin",
+      "atorvastatin",
+      "simvastatin",
+      "med_oral_medications"
+    ],
     "drug1_name": "Thuốc kháng nấm nhóm Azole (Fluconazole / Ketoconazole)",
     "drug2_name": "Thuốc hạ mỡ máu nhóm Statin (CYP3A4 substrates)",
     "severity": "major",
@@ -157,8 +270,14 @@
   },
   {
     "id": "ddi_isoniazid_rifampin",
-    "drug1_ids": ["med_isoniazid", "isoniazid"],
-    "drug2_ids": ["med_rifampin", "rifampin"],
+    "drug1_ids": [
+      "med_isoniazid",
+      "isoniazid"
+    ],
+    "drug2_ids": [
+      "med_rifampin",
+      "rifampin"
+    ],
     "drug1_name": "Isoniazid",
     "drug2_name": "Rifampin",
     "severity": "moderate",
@@ -169,8 +288,16 @@
   },
   {
     "id": "ddi_antibiotics_probiotics",
-    "drug1_ids": ["med_antibiotics", "antibiotics", "med_oral_antibiotics", "oral antibiotics"],
-    "drug2_ids": ["med_probiotics", "probiotics"],
+    "drug1_ids": [
+      "med_antibiotics",
+      "antibiotics",
+      "med_oral_antibiotics",
+      "oral antibiotics"
+    ],
+    "drug2_ids": [
+      "med_probiotics",
+      "probiotics"
+    ],
     "drug1_name": "Kháng sinh đường uống (Antibiotics)",
     "drug2_name": "Men vi sinh đường ruột (Probiotics)",
     "severity": "minor",
@@ -181,8 +308,17 @@
   },
   {
     "id": "ddi_aspirin_alcohol",
-    "drug1_ids": ["med_aspirin", "aspirin", "med_nsaids", "nsaids"],
-    "drug2_ids": ["med_alcohol_cessation", "alcohol", "ruou"],
+    "drug1_ids": [
+      "med_aspirin",
+      "aspirin",
+      "med_nsaids",
+      "nsaids"
+    ],
+    "drug2_ids": [
+      "med_alcohol_cessation",
+      "alcohol",
+      "ruou"
+    ],
     "drug1_name": "Aspirin / NSAIDs",
     "drug2_name": "Rượu bia / Cồn",
     "severity": "major",
@@ -193,8 +329,16 @@
   },
   {
     "id": "ddi_antihistamines_sedatives_alcohol",
-    "drug1_ids": ["med_antihistamines", "antihistamines"],
-    "drug2_ids": ["med_alcohol_cessation", "alcohol", "ruou", "sedatives"],
+    "drug1_ids": [
+      "med_antihistamines",
+      "antihistamines"
+    ],
+    "drug2_ids": [
+      "med_alcohol_cessation",
+      "alcohol",
+      "ruou",
+      "sedatives"
+    ],
     "drug1_name": "Thuốc kháng Histamin (Antihistamines)",
     "drug2_name": "Rượu bia / Thuốc an thần ức chế thần kinh trung ương",
     "severity": "major",
@@ -202,5 +346,23 @@
     "mechanism": "Tác dụng hiệp đồng tăng cường ức chế thụ thể trên hệ thần kinh trung ương.",
     "clinical_effect": "Buồn ngủ sâu, mất tập trung, chóng mặt, suy giảm phản xạ vận động và nguy cơ ức chế hô hấp.",
     "recommendation": "Tránh dùng chung. Tuyệt đối không lái xe hoặc vận hành máy móc nguy hiểm khi đang sử dụng."
+  },
+  {
+    "id": "ddi_arb_potassium_diuretic",
+    "drug1_ids": [
+      "med_losartan",
+      "losartan"
+    ],
+    "drug2_ids": [
+      "med_spironolactone",
+      "spironolactone"
+    ],
+    "drug1_name": "Chẹn thụ thể angiotensin (ARB - Losartan)",
+    "drug2_name": "Lợi tiểu giữ Kali (Spironolactone)",
+    "severity": "major",
+    "severity_label": "Cảnh báo mức độ nặng",
+    "mechanism": "ARB ức chế tác dụng của angiotensin II, giảm tiết aldosterone ở vỏ thượng thận; Spironolactone đối kháng thụ thể aldosterone. Cả hai cùng làm giảm thải kali ở ống lượn xa.",
+    "clinical_effect": "Tăng kali máu (Hyperkalemia) có thể gây rối loạn dẫn truyền tim, xoắn đỉnh và ngừng tim, đặc biệt nguy hiểm ở bệnh nhân suy thận.",
+    "recommendation": "Theo dõi sát Kali máu và Creatinine sau khi bắt đầu hoặc tăng liều phối hợp; dặn bệnh nhân không tự bổ sung kali hoặc dùng muối thay thế chứa kali."
   }
 ]

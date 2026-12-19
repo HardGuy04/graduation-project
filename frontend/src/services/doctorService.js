@@ -1,4 +1,4 @@
-import http, { unwrap } from "../api/http";
+import http, { unwrap, cleanParams } from "../api/http";
 import {
   toUiAppointment, toUiRecord, toUiSchedule, toUiLeave, toUiPrescription, toUiInvoice,
   apptStatusToApi, dowToApi,
@@ -18,12 +18,12 @@ async function attachRecord(appt) {
 export const doctorService = {
   async getMyAppointments(_doctorId, filters = {}) {
     const res = unwrap(await http.get("/appointments", {
-      params: {
+      params: cleanParams({
         status: apptStatusToApi(filters.status),
         date: filters.date,
         limit: 100,
         sort: "asc",
-      },
+      }),
     }));
     return { success: true, data: res.data.map(toUiAppointment) };
   },
@@ -88,7 +88,7 @@ export const doctorService = {
     // filters.status = trạng thái duyệt (UI lowercase → API uppercase)
     const status = filters.status ? String(filters.status).toUpperCase() : undefined;
     const res = unwrap(await http.get("/doctor/invoices", {
-      params: { status, appointmentId: filters.appointmentId, limit: 100 },
+      params: cleanParams({ status, appointmentId: filters.appointmentId, limit: 100 }),
     }));
     return { success: true, data: res.data.map(toUiInvoice) };
   },

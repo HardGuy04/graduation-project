@@ -188,7 +188,12 @@ export default function AppShell({ navItems, roleLabel, profileHref, routeHeader
         </div>
       </header>
 
-      <main id="main" tabIndex={-1} className="mx-auto w-full max-w-[1240px] flex-1 px-4 pb-10 pt-8 outline-none scroll-mt-20 sm:px-6 sm:pt-10 lg:px-8">
+      {/*
+        min-h để vùng nội dung luôn chiếm trọn màn hình đầu tiên (trừ header 72px),
+        nhờ vậy footer không bao giờ lộ lên khi trang ngắn - phải kéo xuống mới thấy.
+        flex-1 + mt-auto ở Footer giữ footer ở đáy khi trang dài.
+      */}
+      <main id="main" tabIndex={-1} className="mx-auto w-full max-w-[1240px] flex-1 min-h-[calc(100dvh-72px)] px-4 pb-10 pt-8 outline-none scroll-mt-20 sm:px-6 sm:pt-10 lg:px-8">
         <Fade key={pathname}>
           {routeHeader && title && !handle?.hero && <PageHeader title={title} description={handle?.subtitle} />}
           <Outlet />

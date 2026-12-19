@@ -4,7 +4,8 @@ import AppError from './AppError.js';
 import env from '../config/env.js';
 
 const bad = (message) => new AppError(400, 'INVALID_INPUT', message);
-const isBlank = (v) => v === undefined || v === null || (typeof v === 'string' && v.trim() === '');
+const isBlank = (v) => v === undefined || v === null
+  || (typeof v === 'string' && (v.trim() === '' || /^(undefined|null|nan)$/i.test(v.trim())));
 
 // PATCH cần phân biệt "không gửi" (giữ nguyên) với "gửi null" (xóa giá trị)
 export const has = (obj, key) => obj != null && Object.prototype.hasOwnProperty.call(obj, key);

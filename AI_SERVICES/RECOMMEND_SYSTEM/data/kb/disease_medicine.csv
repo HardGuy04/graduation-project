@@ -49,11 +49,6 @@ bronchial_asthma,med_inhaled_corticosteroids,0.9,1,Thuốc gợi ý dòng 1 từ
 bronchial_asthma,med_leukotriene_modifiers,0.8,2,Thuốc gợi ý dòng 2 từ dataset,dataset/medications.csv,false
 bronchial_asthma,med_mast_cell_stabilizers,0.7,2,Thuốc gợi ý dòng 2 từ dataset,dataset/medications.csv,false
 bronchial_asthma,med_anticholinergics,0.6,2,Thuốc gợi ý dòng 2 từ dataset,dataset/medications.csv,false
-hypertension,med_antihypertensive_medications,1.0,1,Thuốc gợi ý dòng 1 từ dataset,dataset/medications.csv,false
-hypertension,med_diuretics,0.9,1,Thuốc gợi ý dòng 1 từ dataset,dataset/medications.csv,false
-hypertension,med_beta_blockers,0.8,2,Thuốc gợi ý dòng 2 từ dataset,dataset/medications.csv,false
-hypertension,med_ace_inhibitors,0.7,2,Thuốc gợi ý dòng 2 từ dataset,dataset/medications.csv,false
-hypertension,med_calcium_channel_blockers,0.6,2,Thuốc gợi ý dòng 2 từ dataset,dataset/medications.csv,false
 migraine,med_analgesics,1.0,1,Thuốc gợi ý dòng 1 từ dataset,dataset/medications.csv,false
 migraine,med_triptans,0.9,1,Thuốc gợi ý dòng 1 từ dataset,dataset/medications.csv,false
 migraine,med_ergotamine_derivatives,0.8,2,Thuốc gợi ý dòng 2 từ dataset,dataset/medications.csv,false
@@ -144,11 +139,6 @@ dimorphic_hemmorhoids_piles,med_aspirin,0.9,1,Thuốc gợi ý dòng 1 từ data
 dimorphic_hemmorhoids_piles,med_beta_blockers,0.8,2,Thuốc gợi ý dòng 2 từ dataset,dataset/medications.csv,false
 dimorphic_hemmorhoids_piles,med_calcium_channel_blockers,0.7,2,Thuốc gợi ý dòng 2 từ dataset,dataset/medications.csv,false
 dimorphic_hemmorhoids_piles,med_thrombolytic_drugs,0.6,2,Thuốc gợi ý dòng 2 từ dataset,dataset/medications.csv,false
-heart_attack,med_compression_stockings,1.0,1,Thuốc gợi ý dòng 1 từ dataset,dataset/medications.csv,false
-heart_attack,med_exercise,0.9,1,Thuốc gợi ý dòng 1 từ dataset,dataset/medications.csv,false
-heart_attack,med_elevating_the_legs,0.8,2,Thuốc gợi ý dòng 2 từ dataset,dataset/medications.csv,false
-heart_attack,med_sclerotherapy,0.7,2,Thuốc gợi ý dòng 2 từ dataset,dataset/medications.csv,false
-heart_attack,med_laser_treatments,0.6,2,Thuốc gợi ý dòng 2 từ dataset,dataset/medications.csv,false
 varicose_veins,med_levothyroxine,1.0,1,Thuốc gợi ý dòng 1 từ dataset,dataset/medications.csv,false
 varicose_veins,med_antithyroid_medications,0.9,1,Thuốc gợi ý dòng 1 từ dataset,dataset/medications.csv,false
 varicose_veins,med_beta_blockers,0.8,2,Thuốc gợi ý dòng 2 từ dataset,dataset/medications.csv,false
@@ -204,3 +194,16 @@ impetigo,med_oral_antibiotics,0.9,1,Thuốc gợi ý dòng 1 từ dataset,datase
 impetigo,med_antiseptics,0.8,2,Thuốc gợi ý dòng 2 từ dataset,dataset/medications.csv,false
 impetigo,med_ointments,0.7,2,Thuốc gợi ý dòng 2 từ dataset,dataset/medications.csv,false
 impetigo,med_warm_compresses,0.6,2,Thuốc gợi ý dòng 2 từ dataset,dataset/medications.csv,false
+heart_attack,med_aspirin,1.0,1,"Chống kết tập tiểu cầu, dùng ngay khi nghi nhồi máu",bo_sung_tay:thuoc_tim_mach_2026-12-18,true
+heart_attack,med_clopidogrel,0.9,1,Phối hợp aspirin sau nhồi máu / đặt stent,bo_sung_tay:thuoc_tim_mach_2026-12-18,true
+heart_attack,med_atorvastatin,0.9,1,"Statin, ổn định mảng xơ vữa",bo_sung_tay:thuoc_tim_mach_2026-12-18,true
+heart_attack,med_bisoprolol,0.8,2,"Chẹn beta, giảm nhu cầu oxy cơ tim",bo_sung_tay:thuoc_tim_mach_2026-12-18,true
+heart_attack,med_nitroglycerin,0.8,2,"Giãn mạch, cắt cơn đau thắt ngực",bo_sung_tay:thuoc_tim_mach_2026-12-18,true
+heart_attack,med_perindopril,0.8,2,"ACEi, bảo vệ cơ tim sau nhồi máu",bo_sung_tay:thuoc_tim_mach_2026-12-18,true
+heart_attack,med_furosemide,0.6,3,Lợi tiểu khi có suy tim / ứ dịch,bo_sung_tay:thuoc_tim_mach_2026-12-18,true
+hypertension,med_amlodipine,1.0,1,"Chẹn kênh canxi, hạ huyết áp",bo_sung_tay:thuoc_tim_mach_2026-12-18,true
+hypertension,med_perindopril,0.9,1,"ACEi, bảo vệ tim và thận",bo_sung_tay:thuoc_tim_mach_2026-12-18,true
+hypertension,med_losartan,0.9,2,"ARB, thay thế khi ho do ACEi",bo_sung_tay:thuoc_tim_mach_2026-12-18,true
+hypertension,med_bisoprolol,0.8,2,"Chẹn beta, giảm nhịp tim",bo_sung_tay:thuoc_tim_mach_2026-12-18,true
+hypertension,med_spironolactone,0.7,3,"Lợi tiểu giữ kali, tăng huyết áp kháng trị",bo_sung_tay:thuoc_tim_mach_2026-12-18,true
+hypertension,med_furosemide,0.7,3,Lợi tiểu quai khi có phù / suy tim,bo_sung_tay:thuoc_tim_mach_2026-12-18,true

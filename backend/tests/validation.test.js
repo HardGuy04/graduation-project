@@ -109,6 +109,15 @@ test('email(): chuẩn hoá chữ thường, chặn định dạng sai', () => {
   rejects(() => v.email('a b@c.com'));
 });
 
+test('optionalId()/oneOf(): bỏ qua giá trị rác từ query string, vẫn chặn id sai', () => {
+  for (const empty of ['', '   ', undefined, null, 'undefined', 'null', 'NaN']) {
+    assert.equal(v.optionalId(empty, 'patientId'), null, String(empty));
+    assert.equal(v.oneOf(empty, 'status', ['PENDING'], { required: false }), null, String(empty));
+  }
+  assert.equal(v.optionalId('12', 'patientId'), 12);
+  for (const bad of ['0', '-1', '1e3', ' 1', '1.0', 'abc']) rejects(() => v.optionalId(bad, 'patientId'), bad);
+});
+
 test('oneOf()/bool(): chuẩn hoá và chặn giá trị lạ', () => {
   assert.equal(v.oneOf('male', 'gender', ['MALE', 'FEMALE']), 'MALE');
   rejects(() => v.oneOf('GAY', 'gender', ['MALE', 'FEMALE']));

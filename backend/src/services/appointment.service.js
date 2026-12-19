@@ -143,8 +143,13 @@ export async function get(user, id) {
 function parseBooking(user, b) {
   const isAdmin = user.role === ROLES.ADMIN;
   const doctorId = v.id(b.doctorId, 'doctorId');
-  // Bệnh nhân luôn đặt cho chính mình: bỏ qua patientId/roomId trong body
-  const patientId = isAdmin ? v.id(b.patientId, 'patientId') : user.patientId;
+  // Bệnh nhân LUÔN đặt cho chính mình: patientId lấy từ token (không đọc từ body,
+  // kể cả khi client gửi nhầm). Chỉ admin mới được chọn bệnh nhân trong body.
+  const patientId = isAdmin
+    ? v.id(b.patientId, 'patientId')
+    : (Number.isSafeInteger(user.patientId) && user.patientId > 0
+        ? user.patientId
+        : (() => { throw new AppError(401, 'PATIENT_PROFILE_MISSING', 'Tài khoản chưa có hồ sơ bệnh nhân. Vui lòng đăng nhập lại.'); })());
   const roomId = isAdmin ? v.optionalId(b.roomId, 'roomId') : null;
   const start = v.isoDateTime(b.startAt, 'startAt');
   const end = b.endAt == null || b.endAt === '' ? null : v.isoDateTime(b.endAt, 'endAt');

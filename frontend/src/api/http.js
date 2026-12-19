@@ -55,6 +55,17 @@ http.interceptors.response.use(
   }
 );
 
+/** Bỏ các giá trị rỗng/undefined/"undefined" trước khi đưa vào query string. */
+export function cleanParams(params = {}) {
+  return Object.fromEntries(
+    Object.entries(params).filter(([, value]) => {
+      if (value === undefined || value === null) return false;
+      if (typeof value === "string" && (value.trim() === "" || /^(undefined|null|nan)$/i.test(value.trim()))) return false;
+      return true;
+    }),
+  );
+}
+
 export const unwrap = (res) => ({ success: true, data: res.data.data, pagination: res.data.pagination });
 
 export default http;

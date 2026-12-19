@@ -1,4 +1,4 @@
-import http, { unwrap } from "../api/http";
+import http, { unwrap, cleanParams } from "../api/http";
 import {
   toUiAppointment, toUiRecord, toUiInvoice, toUiNotification,
   apptStatusToApi, clinicIso,
@@ -22,7 +22,7 @@ export const patientService = {
   updateProfile: (id, payload) => import("./profileService").then((m) => m.profileService.updateProfile(id, payload)),
 
   async getDoctorSlots(doctorId, date) {
-    const res = unwrap(await http.get(`/doctors/${doctorId}/slots`, { params: { date } }));
+    const res = unwrap(await http.get(`/doctors/${doctorId}/slots`, { params: cleanParams({ date }) }));
     return {
       success: true,
       data: {
@@ -47,7 +47,7 @@ export const patientService = {
 
   async getMyAppointments(_patientId, filters = {}) {
     const res = unwrap(await http.get("/appointments", {
-      params: { status: apptStatusToApi(filters.status), limit: 100, sort: "desc" },
+      params: cleanParams({ status: apptStatusToApi(filters.status), limit: 100, sort: "desc" }),
     }));
     return { success: true, data: res.data.map(toUiAppointment) };
   },

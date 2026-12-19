@@ -1,4 +1,4 @@
-import http, { unwrap } from "../api/http";
+import http, { unwrap, cleanParams } from "../api/http";
 import { toUiDoctor } from "../api/adapters";
 
 export const commonService = {
@@ -7,7 +7,7 @@ export const commonService = {
     return { success: true, data: res.data };
   },
   async getPublicDoctors(filters = {}) {
-    const res = unwrap(await http.get("/doctors", { params: { ...filters, limit: 100 } }));
+    const res = unwrap(await http.get("/doctors", { params: cleanParams({ ...filters, limit: 100 }) }));
     return { success: true, data: res.data.map(toUiDoctor) };
   },
 };

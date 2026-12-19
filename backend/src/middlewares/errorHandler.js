@@ -5,8 +5,14 @@ import AppError from '../utils/AppError.js';
  * Format lỗi: { "error": { "code": "...", "message": "..." } }
  */
 // eslint-disable-next-line no-unused-vars
-export default function errorHandler(err, _req, res, _next) {
+export default function errorHandler(err, req, res, _next) {
   if (err instanceof AppError) {
+    if (err.status === 400) {
+      console.warn('[invalid-input]', req.method, req.originalUrl.split('?')[0], {
+        params: Object.keys(req.query || {}),
+        message: err.message,
+      });
+    }
     return res.status(err.status).json({ error: { code: err.code, message: err.message } });
   }
 

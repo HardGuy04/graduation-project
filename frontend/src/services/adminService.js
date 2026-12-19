@@ -1,4 +1,4 @@
-import http, { unwrap } from "../api/http";
+import http, { unwrap, cleanParams } from "../api/http";
 import {
   toUiDoctor, toUiPatient, toUiAppointment, toUiInvoice, toUiSchedule, toUiLeave, toUiRecord,
   apptStatusToApi, clinicIso, dowToApi,
@@ -17,7 +17,7 @@ const lastMonths = (n) => {
 
 export const adminService = {
   async getDoctors(filters = {}) {
-    const res = unwrap(await http.get("/admin/doctors", { params: { ...filters, limit: 100 } }));
+    const res = unwrap(await http.get("/admin/doctors", { params: cleanParams({ ...filters, limit: 100 }) }));
     return { success: true, data: res.data.map(toUiDoctor) };
   },
   async getDoctorDetail(id) {
@@ -123,7 +123,7 @@ export const adminService = {
   },
 
   async getLeaves(filters = {}) {
-    const res = unwrap(await http.get("/admin/leaves", { params: { ...filters, limit: 100 } }));
+    const res = unwrap(await http.get("/admin/leaves", { params: cleanParams({ ...filters, limit: 100 }) }));
     return { success: true, data: res.data.map(toUiLeave) };
   },
   async createLeave(payload) {
@@ -140,7 +140,7 @@ export const adminService = {
 
   async getAppointments(filters = {}) {
     const res = unwrap(await http.get("/appointments", {
-      params: {
+      params: cleanParams({
         status: apptStatusToApi(filters.status),
         doctorId: filters.doctorId,
         date: filters.date,
@@ -148,7 +148,7 @@ export const adminService = {
         limit: 100,
         sort: filters.sort || "desc",
         sortBy: filters.sortBy,
-      },
+      }),
     }));
     return { success: true, data: res.data.map(toUiAppointment) };
   },
@@ -185,12 +185,12 @@ export const adminService = {
   },
 
   async getPatients(filters = {}) {
-    const res = unwrap(await http.get("/admin/patients", { params: { ...filters, limit: 100 } }));
+    const res = unwrap(await http.get("/admin/patients", { params: cleanParams({ ...filters, limit: 100 }) }));
     return { success: true, data: res.data.map(toUiPatient) };
   },
   async getPatientDetail(id) {
     const p = unwrap(await http.get(`/admin/patients/${id}`));
-    const apps = unwrap(await http.get("/appointments", { params: { patientId: id, limit: 100 } }));
+    const apps = unwrap(await http.get("/appointments", { params: cleanParams({ patientId: id, limit: 100 }) }));
     return {
       success: true,
       data: {
@@ -213,7 +213,7 @@ export const adminService = {
     const approval = filters.status ? String(filters.status).toUpperCase() : undefined;
     const payment = filters.paymentStatus ? String(filters.paymentStatus).toUpperCase() : undefined;
     const res = unwrap(await http.get("/admin/invoices", {
-      params: { status: approval, paymentStatus: payment, limit: 100 },
+      params: cleanParams({ status: approval, paymentStatus: payment, limit: 100 }),
     }));
     return { success: true, data: res.data.map(toUiInvoice) };
   },
