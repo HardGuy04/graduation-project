@@ -79,8 +79,8 @@ export default {
         },
       },
       fontFamily: {
-        display: ["Inter", "system-ui", "sans-serif"],
-        sans: ["Inter", "system-ui", "sans-serif"],
+        display: ["'Be Vietnam Pro'", "'Segoe UI'", "system-ui", "sans-serif"],
+        sans: ["'Be Vietnam Pro'", "'Segoe UI'", "system-ui", "sans-serif"],
       },
       fontSize: {
         "display-lg": ["3rem", { lineHeight: "1.05", letterSpacing: "-0.035em", fontWeight: "700" }],

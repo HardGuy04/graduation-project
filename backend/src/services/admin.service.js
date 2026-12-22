@@ -67,10 +67,23 @@ export async function createUser(b) {
         [acc.username, acc.email, acc.phone, await hashPassword(acc.password), acc.fullName, role],
       );
       if (role === ROLES.DOCTOR) {
-        await conn.query(
+        const [doc] = await conn.query(
           'INSERT INTO doctor (user_id, specialty_id, experience, degree) VALUES (?, ?, ?, ?)',
           [u.insertId, profile.specialtyId, profile.experience, profile.degree],
         );
+        // Mặc định fulltime T2–T6, 2 ca/ngày (sáng + chiều). Ngày nghỉ được đăng ký riêng qua doctor_leave.
+          const shifts = [
+            ['08:00:00', '12:00:00', 30, 8],
+          ];
+        for (let dow = 1; dow <= 5; dow++) {
+          for (const [startTime, endTime, slotDuration, maxPatient] of shifts) {
+            await conn.query(
+              `INSERT INTO doctor_schedule (doctor_id, day_of_week, start_time, end_time, slot_duration, max_patient, status)
+               VALUES (?, ?, ?, ?, ?, ?, 'ACTIVE')`,
+              [doc.insertId, dow, startTime, endTime, slotDuration, maxPatient],
+            );
+          }
+        }
       } else {
         await conn.query('INSERT INTO admin_profile (user_id, position) VALUES (?, ?)', [u.insertId, profile.position]);
       }

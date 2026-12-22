@@ -289,8 +289,8 @@ export const adminService = {
       },
     };
   },
-  async getStatsAppointments() {
-    const res = unwrap(await http.get("/admin/stats/visits", { params: { groupBy: "day" } }));
+  async getStatsAppointments(filters = {}) {
+    const res = unwrap(await http.get("/admin/stats/visits", { params: cleanParams({ groupBy: "day", ...filters }) }));
     return {
       success: true,
       data: (res.data.rows || []).map((r) => ({
@@ -298,15 +298,15 @@ export const adminService = {
       })),
     };
   },
-  async getStatsRevenue() {
-    const res = unwrap(await http.get("/admin/stats/revenue", { params: { groupBy: "day" } }));
+  async getStatsRevenue(filters = {}) {
+    const res = unwrap(await http.get("/admin/stats/revenue", { params: cleanParams({ groupBy: "day", ...filters }) }));
     return {
       success: true,
       data: (res.data.rows || []).map((r) => ({ date: r.period, revenue: Number(r.amount) })),
     };
   },
-  async getStatsByDoctor() {
-    const res = unwrap(await http.get("/admin/stats/by-doctor"));
+  async getStatsByDoctor(filters = {}) {
+    const res = unwrap(await http.get("/admin/stats/by-doctor", { params: cleanParams(filters) }));
     return {
       success: true,
       data: (res.data.rows || []).map((r) => ({
